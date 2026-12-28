@@ -1,0 +1,10 @@
+#somMare{position:fixed;right:8px;bottom:8px;z-index:20;color:#e7d7ba;font:16px Georgia,serif}
+#somMare button,#somMare section{background:#142231f5;border:1px solid #ac8452;color:#f6d49b;box-shadow:0 4px 15px #0008}
+#somMare button{font:15px Georgia;padding:6px 11px;cursor:pointer}
+#somMare button:hover,#somMare button:focus-visible{background:#384556}
+#somMare section{position:absolute;bottom:38px;right:0;padding:20px;width:min(240px,75vw);max-height:65vh;overflow:auto}
+#somMare strong{letter-spacing:3px;font-size:14px}
+#somMare label{display:block;margin-top:15px}
+#somMare output,#somMare input[type=checkbox]{float:right;color:#f5c383}
+#somMare input{accent-color:#dfad62;cursor:pointer}
+#somMare input[type=range]{width:100%;display:block;margin:6px 0 0}
