@@ -3,12 +3,21 @@ Alfa • campanha 02–06
 
 No pacote offline, extraia toda a pasta e abra mare.html mantendo Audio ao lado.
 No tablet, abra o site em paisagem ou retrato. A primeira carga requer internet.
-Na versão anterior, uma vitória no 05 mantinha o registro da entrada.
+Nas versões até D4, uma vitória no 05 mantinha o registro da entrada.
 Se já venceu, escolha Já venci o 05 no título para levar o grupo salvo ao 06.
 Continuar preserva a opção de jogar o 05. Na campanha nova, use a escada.
 O andar 01 é um laboratório. Saltar de andar manualmente desativa a gravação.
 O progresso fica no navegador e no dispositivo de origem. O site e o arquivo
 local têm salvamentos separados. Navegação privada pode descartar o progresso.
+
+Percursos
+No título, escolha Brasa (1), Ferro (2), Cinza (3) ou sorteie a semente.
+Original mantém os mapas da E1. Continuar usa o percurso salvo. Registros
+antigos sem semente continuam no Original. A escolha só vale ao começar
+uma campanha nova, que substitui o salvamento após confirmação.
+No 03, investigue a marca no pátio. No 04 e no 05, observe as rondas dos
+guardas. Procure a mesma marca na Toca dos Lobos no 06. A semente define
+essas variações. Os sorteios de baús comuns continuam independentes.
 
 Como jogar
 Escolha um retrato. Toque ou clique em uma casa para mover ou em um inimigo

@@ -133,6 +133,9 @@ const tempoJogo=(()=>{
    <strong id="pisoSalvo"></strong><p id="infoSalvo"></p>
    <button class="acao destaque" id="continuarCampanha">Continuar</button>
    <button class="acao" id="migrar05" hidden>Já venci o 05 · Ir ao Ossuário</button>
+   <label id="escolhaCaminho" class="mov">Percurso da nova campanha
+    <select id="sementeNova" style="min-height:44px"><option value="sorteio">Sortear entre 3 sementes</option><option value="1">1 · Brasa</option><option value="2">2 · Ferro</option><option value="3">3 · Cinza</option><option value="0">Original</option></select>
+   </label>
    <button class="acao" id="novaCampanha">Nova campanha</button>
    <button class="acao" id="reiniciarPiso">Reiniciar andar</button>
    <button class="acao" id="configurar">Configurações</button>
@@ -735,6 +738,63 @@ cenaAndar05.estruturas={alcance:5,emboscadas:true,pontes:[[[6,7],[6,8]]],lustres
 cenaAndar05.elementos={...cenaAndar02.elementos,duracaoFogo:1,oleo:[[18,8],[19,8]]}
 cenaAndar05.furtividade=cenaEntrada.furtividade
 cenaAndar05.vigilancia={...cenaEntrada.vigilancia,rotas:[],pistas:{rastros:cenaEntrada.vigilancia.pistas.rastros}}
+// Os números são persistentes. Reservar 0 para a campanha original sem semente.
+const caminhosCampanha=[
+ {nome:'Original'},
+ {nome:'Brasa',casa:[9,9],evento:'A brasa da forja',fala:'Ainda há calor na bigorna. Alguém deixou uma poção sob o avental.',item:'pocao_cura',quantidade:1,
+  torre:[[22,2],[22,3]],trono:[[21,7],[21,6]],pista:[13,12],reliquia:[19,14],sinal:'onde duas tochas deixaram fuligem',marca:'I'},
+ {nome:'Ferro',casa:[12,10],evento:'O rebite partido',fala:'Maren reconhece a marca da forja do pai. Quatro fragmentos de ferro ainda servem.',item:'fragmento_ferro',quantidade:4,
+  torre:[[23,3],[23,4]],trono:[[21,9],[21,10]],pista:[8,14],reliquia:[18,13],sinal:'ao lado dos ossos roídos',marca:'II'},
+ {nome:'Cinza',casa:[13,8],evento:'A chave inacabada',fala:'Sob a cinza, Ivo encontra uma gazua de ferro. O cabo traz o selo da guarda.',item:'gazua_ferro',quantidade:1,
+  torre:[[24,2],[24,1]],trono:[[21,7],[20,7]],pista:[12,15],reliquia:[20,14],sinal:'junto à última fileira de nichos',marca:'III'}
+]
+let sementeCampanha=0
+function nomeCaminho(n){return n?'Semente '+n+' · '+caminhosCampanha[n].nome:'Original'}
+function escolherCaminho(valor,anterior){
+ if(valor!=='sorteio')return Number(valor)
+ const opcoes=[1,2,3].filter(n=>n!==anterior)
+ return opcoes[Math.floor(Math.random()*opcoes.length)]
+}
+function cenaDaCampanha(base){
+ const n=base.numero,v=caminhosCampanha[sementeCampanha]
+ if(!sementeCampanha||n<3)return base
+ // Copiar só os dados alterados, sem trocar as referências dos mapas autorais.
+ if(n===3)return {...base,achadoQuartel:{...v,usado:false},
+  falas:{...base.falas,entrada:[...base.falas.entrada,['Maren','Se virem a marca '+v.marca+' no pátio central, investiguem. Era assim que escondíamos provisões.']]}}
+ if(n===4||n===5){
+  const rotas=base.vigilancia.rotas.slice()
+  rotas[n===4?9:5]=n===4?v.torre:v.trono
+  return {...base,vigilancia:{...base.vigilancia,rotas}}
+ }
+ if(n===6){
+  const ocultas=base.exploracao.ocultas.map(s=>s.item==='elixir_solar'?{...s,pista:v.pista,reliquia:v.reliquia,marca:v.marca}:s)
+  const gatilhos=base.falas.gatilhos.map(g=>g.area[0]===7&&g.area[1]===12?
+   {...g,falas:[['*','Três lobos separam os ossos. Uma alavanca brilha '+v.sinal+'.'],['Ivo','Eles não estão comendo. Estão… entregando.'],['Lira','A marca '+v.marca+' de novo. Investiguem ali.']]}:g)
+  return {...base,exploracao:{...base.exploracao,ocultas},falas:{...base.falas,gatilhos}}
+ }
+ return base
+}
+function investigarCaminho(perto){
+ const a=cenaAtual.achadoQuartel
+ if(!a||treino||a.usado||!perto.has(tile(...a.casa)))return ''
+ a.usado=true
+ darItem(a.item,a.quantidade)
+ iniciarDialogo([['#',a.evento],['*',a.fala],['Ivo','A mesma marca aparece no mapa do Ossuário, '+a.sinal+'.']])
+ return a.quantidade+' × '+ITENS_POR_ID.get(a.item).nome
+}
+function mostrarMarcaCaminho(){
+ if(treino||!sementeCampanha)return
+ const a=cenaAtual.achadoQuartel
+ const s=exploracao?.salas.find(r=>r.marca&&!r.aberta)
+ const t=a&&!a.usado?tile(...a.casa):s?.pista
+ if(!t||!emVista(t)||!noQuadro(t))return
+ const y=t.y-(at(t)?104:36)
+ diamond(t,'#d59c3838','#ffdf94',2,33)
+ const texto=dist(hero.t,t)<=2?'Investigar · '+(a||s).marca:(a||s).marca
+ const w=texto.length>3?132:40
+ rect(t.x-w/2,y-17,w,24,'#1f1821ef')
+ label(texto,t.x,y,16,'#ffe2a4','Georgia','center')
+}
 
 // ===== Falas do Estrato I (Andares 01–05). Texto-fonte: jogo/ROTEIRO-ANDARES-01-05.md =====
 // ['#','TÍTULO'] cartão de cena  •  ['*','texto'] narração  •  ['Nome','texto'] fala
@@ -4647,7 +4707,7 @@ function investigar(){
  for(const a of perigos.values())if(a.ativo&&perto.has(a.t)){
   a.revelada=true;n++
  }
- const pistas=[investigarOficio(perto),descobrirSalas(perto),descobrirPortas(perto)].filter(Boolean)
+ const pistas=[investigarCaminho(perto),investigarOficio(perto),descobrirSalas(perto),descobrirPortas(perto)].filter(Boolean)
  guia02.investigou(n>0||pistas.length>0)
  informar(pistas.join(" / ")||(n?'Armadilhas próximas  •  '+n:'Nenhum sinal em duas casas'))
 }
@@ -12424,7 +12484,7 @@ function carregarAndar(indice,heroisAnteriores=null,origem='salto'){
  for(const tela of [bg,mundoLeve])tela.width=0
  limparMarchas()
  andarAtual=indice
- cenaAtual=andares[andarAtual]
+ cenaAtual=cenaDaCampanha(andares[andarAtual])
  construirMapa()
  construirIluminacao()
  if(typeof construirMundoLeve==='function')construirMundoLeve()
@@ -15010,6 +15070,7 @@ pendulos(now)
 if(raio)tempestade(fx,segundos,false)
 else if(fx?.m)especialVFX(fx,segundos,false)
 if(fx?.v&&!fx.m)cenaAtaque(fx,tempoCena(now))
+mostrarMarcaCaminho()
 mostrarOssos()
 brilhoCombate(now)
 c.restore()
@@ -17476,11 +17537,12 @@ const campanhaLocal=(()=>{
    name:u.name,trilha:u.trilha??null,melhoria:u.melhoria??null,
    equip:Object.fromEntries(SLOTS_EQUIP.map(s=>[s,itemSalvo(u.equip[s])]))
   }))
-  return JSON.stringify({versao:1,estratoII:true,andar:cenaAtual.numero,pistaAda:!!units[0].pistaAda,vigor:hero.vigor,grupo,mochila:inventario.map(itemSalvo)})
+  return JSON.stringify({versao:1,estratoII:true,semente:sementeCampanha||undefined,andar:cenaAtual.numero,pistaAda:!!units[0].pistaAda,vigor:hero.vigor,grupo,mochila:inventario.map(itemSalvo)})
  }
  function decodificar(texto){
   const d=JSON.parse(texto)
   verificar(d.versao===1&&Number.isInteger(d.andar)&&d.andar>=2&&d.andar<=andares.length)
+  verificar(d.semente===undefined||Number.isInteger(d.semente)&&d.semente>0&&d.semente<caminhosCampanha.length)
   const cena=andares[d.andar-1]
   verificar(cena.numero===d.andar&&[0,3].includes(d.vigor))
   verificar(Array.isArray(d.grupo)&&d.grupo.length===(cena.herois||3)&&Array.isArray(d.mochila))
@@ -17497,12 +17559,13 @@ const campanhaLocal=(()=>{
    }
    return {name:u.name,melhoria:u.melhoria??null,pistaAda:k===0&&!!d.pistaAda,equip,trilha:u.trilha??undefined,vigor:d.vigor,nivel:curvaAndar(d.andar).nivel}
   })
-  return {cena,grupo,legado05:d.andar===5&&d.estratoII===undefined,mochila:d.mochila.map(lerItem)}
+  return {cena,grupo,semente:d.semente??0,legado05:!d.semente&&d.andar===5&&d.estratoII===undefined,mochila:d.mochila.map(lerItem)}
  }
  function valido(texto){
   try{return decodificar(texto)}catch{return null}
  }
  function restaurar(d){
+  sementeCampanha=d.semente
   inventario=d.mochila;itemSelecionadoIdx=0;inventarioAberto=false
   carregarAndar(d.cena.numero-1,d.grupo,'retomada')
  }
@@ -17555,6 +17618,7 @@ const campanhaLocal=(()=>{
  }
  function migrar05(dados){
   if(!dados?.legado05)return
+  sementeCampanha=0
   inventario=dados.mochila;itemSelecionadoIdx=0;inventarioAberto=false
   carregarAndar(5,dados.grupo,'escada')
   ativa=true
@@ -17564,12 +17628,12 @@ const campanhaLocal=(()=>{
   ativa=true
   gravar()
  }
- return {consultar,continuar,migrar05,nova,gravar,gravarMelhoria,isolar(){ativa=false;entrada=null},
+ return {consultar,continuar,migrar05,nova,gravar,gravarMelhoria,isolar(){sementeCampanha=0;ativa=false;entrada=null},
   get ativa(){return ativa},
   reiniciar(){
    if(!ativa||treino||!entrada)return false
    const dados=valido(entrada)
-   if(!dados||dados.cena!==cenaAtual)return false
+   if(!dados||dados.cena.numero!==cenaAtual.numero)return false
    restaurar(dados)
    return true
   }}
@@ -17767,7 +17831,7 @@ const menuJogo=(()=>{
  function principal(){
   pagina('acoesMenu',inicio?'':end||'Jogo pausado')
   id('migrar05').hidden=!inicio||!registro?.dados?.legado05
-  nova.hidden=!inicio
+  id('escolhaCaminho').hidden=nova.hidden=!inicio
   titulo.hidden=reiniciar.hidden=inicio
   continuar.hidden=inicio?!registro.dados&&!registro.existe:!!end
   nova.classList.toggle('destaque',continuar.hidden)
@@ -17776,6 +17840,7 @@ const menuJogo=(()=>{
    const {dados,existe,indisponivel,recuperada}=registro
    continuar.textContent=dados?'Continuar':'Jogar sem salvar'
    piso.textContent=dados?dados.cena.titulo+' · '+dados.cena.subtitulo:existe?'Registro incompatível':''
+   if(dados)piso.textContent+=' · '+nomeCaminho(dados.semente)
    info.textContent=dados?(recuperada?'Registro danificado. Cópia anterior disponível. ':'')+
     'Você voltará à entrada deste andar. O progresso dentro dele será reiniciado.':
     indisponivel?'Armazenamento indisponível. A partida não será salva.':
@@ -17785,6 +17850,7 @@ const menuJogo=(()=>{
    continuar.textContent='Retomar jogo'
    reiniciar.textContent=treino?'Reiniciar treino':'Reiniciar andar'
    piso.textContent=cenaAtual.titulo+' · '+cenaAtual.subtitulo
+   if(campanhaLocal.ativa)piso.textContent+=' · '+nomeCaminho(sementeCampanha)
    info.textContent=treino?'Treino livre · A campanha está protegida.':
     !campanhaLocal.ativa?'Sessão sem salvamento.':
     end==='Vitória'?'Campanha concluída. A entrada do último andar foi mantida.':
@@ -17858,6 +17924,7 @@ const menuJogo=(()=>{
  })
  nova.onclick=()=>{
   const comecar=()=>{
+   sementeCampanha=escolherCaminho(id('sementeNova').value,registro.dados?.semente)
    if(!registro.indisponivel)campanhaLocal.nova()
    fechar()
   }
