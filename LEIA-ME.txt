@@ -1,0 +1,24 @@
+MARÉ DE CINZAS   /   ÁTRIO DO SOL
+Alfa • campanha 02–05
+
+No pacote offline, extraia toda a pasta e abra mare.html mantendo Audio ao lado.
+No tablet, abra o site em paisagem ou retrato. A primeira carga requer internet.
+O andar 01 é um laboratório. Saltar de andar manualmente desativa a gravação.
+O progresso fica no navegador e no dispositivo de origem. O site e o arquivo
+local têm salvamentos separados. Navegação privada pode descartar o progresso.
+
+Como jogar
+Escolha um retrato. Toque ou clique em uma casa para mover ou em um inimigo
+ao alcance para atacar. Use 1 a 8 para selecionar uma habilidade, marque o
+alvo e confirme com Enter ou novo toque. Esc cancela. Use F para investigar,
+E para desarmar, Espaço para interagir e I para abrir a mochila.
+Ajuste o zoom com a roda do mouse, os botões ou a pinça no tablet.
+Pausa ou F10 abre o menu. Em Configurações, ajuste áudio e movimento.
+No andar 05, as chamas no piso se apagam na virada da rodada.
+
+Créditos
+Efeitos OGG de Kenney (kenney.nl), CC0 1.0. RPG Audio, Impact Sounds e
+Sci-Fi Sounds. Inclui miss.ogg e kill.ogg do conjunto RPG Audio.
+As três licenças acompanham o jogo em Audio/Licencas.
+Músicas, ambientes e efeitos WAV gerados para este projeto com OpenAI Sound.
+A indicação CC0 se aplica apenas aos efeitos de Kenney.

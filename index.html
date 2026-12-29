@@ -142,6 +142,12 @@ const tempoJogo=(()=>{
    <label class="mov">Movimento das animações
     <select id="movimentoMenu"><option value="sistema">Usar preferência do sistema</option><option value="reduzir">Reduzido</option><option value="normal">Normal</option></select>
    </label>
+   <details style="margin:12px 0;color:#ffe6b6;font:15px/1.45 system-ui">
+    <summary style="cursor:pointer;padding:8px 0">Controles e créditos</summary>
+    Escolha um retrato e uma casa. Para usar uma habilidade, marque o alvo e confirme. Use a pinça ou a roda do mouse para ajustar o zoom.<br>
+    Efeitos OGG de Kenney (CC0). Áudio WAV gerado com OpenAI Sound.
+    <a href="LEIA-ME.txt" target="_blank" rel="noopener" style="color:#acf2ff">Guia e créditos completos</a>
+   </details>
    <button class="acao destaque" id="voltarMenu">Voltar</button>
   </div>
   <div id="confirmacao" hidden>
@@ -706,7 +712,7 @@ cenaAndar04.segredos={
 cenaAndar04.oficio.portas=[{porta:'Portão das Celas',fechadura:{tipo:'reforcada',conservacao:'gasta',chave:'porta',permiteForcar:true}}]
 cenaAndar05.portas=[{nome:'Grade do trono',vao:[[14,7],[14,8]],controle:[13,8],corrente:true,levantada:true}]
 cenaAndar05.estruturas={alcance:5,emboscadas:true,pontes:[[[6,7],[6,8]]],lustres:[[18,8]],dano:7,tubos:[[20,5]],paredes:[],estantes:[],estatuas:[]}
-cenaAndar05.elementos={...cenaAndar02.elementos,oleo:[[18,8],[19,8]]}
+cenaAndar05.elementos={...cenaAndar02.elementos,duracaoFogo:1,oleo:[[18,8],[19,8]]}
 cenaAndar05.furtividade=cenaEntrada.furtividade
 cenaAndar05.vigilancia={...cenaEntrada.vigilancia,rotas:[],pistas:{rastros:cenaEntrada.vigilancia.pistas.rastros}}
 
@@ -6543,7 +6549,7 @@ function reagirElementos(tipo,casas){
    // O óleo continua queimando sobre a água funda.
    if(p.agua&&!(p_oleo&&alagada(t))){impacto(t,'vapor',n);delete p.fogo;p.vapor=regrasAgua.vapor}
    else if(combustivel||k==='fogo'){
-    p.fogo=cfg.duracao;acesas++;impacto(t,'fogo',n)
+    p.fogo=cfg.duracaoFogo??cfg.duracao;acesas++;impacto(t,'fogo',n)
    }
   }
   if(Object.keys(p).length)e.piso.set(t,p)
