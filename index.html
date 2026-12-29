@@ -12616,6 +12616,166 @@ function efeitoInimigo(g,ms){
  c.restore()
 }
 
+// O roteiro define quem está disponível. A ordem das fichas não é a ordem de combate.
+const elencoCampanha=(()=>{
+ const limite=5
+ const osso={nome:'Osso',pv:22,ataque:5,alcance:1,arma:'Espada Reta',retorno:3,cura:2}
+ function disponiveis(n,{tikoFica=false,saelSai=false,ressaAliada=false}={}){
+  const nomes=['Lira','Noa','Ivo']
+  if(n>=3&&n<10)nomes.push('Maren')
+  if(n>=7)nomes.push('Osso')
+  if(n>=13&&!(n>=23&&saelSai))nomes.push('Sael')
+  if(n>=18&&!(n>=20&&tikoFica))nomes.push('Tiko')
+  if(n>=29&&ressaAliada)nomes.push('Ressa')
+  return nomes
+ }
+ function validar(nomes,ativos){
+  return Array.isArray(ativos)&&ativos[0]==='Lira'&&ativos.length>=3&&ativos.length<=limite&&
+   new Set(ativos).size===ativos.length&&ativos.every(n=>nomes.includes(n))
+ }
+ function transicao(nomes,anteriores=[],ativos=[]){
+  const ordem=ativos.filter(n=>nomes.includes(n))
+  for(const n of nomes)if(!anteriores.includes(n)&&!ordem.includes(n))ordem.push(n)
+  for(const n of nomes)if(ordem.length<3&&!ordem.includes(n))ordem.push(n)
+  return ordem.slice(0,limite)
+ }
+ // Simula os roteiros ainda sem mapa. A ficha de quem saiu continua no histórico.
+ function etapa(estado,n,nivel,escolhas={}){
+  const nomes=disponiveis(n,escolhas)
+  const fichas={...estado?.fichas}
+  for(const nome of nomes){
+   const anterior=fichas[nome]||{nome,nos:[],equip:{}}
+   fichas[nome]={...anterior,nivel,livres:nivel-1-anterior.nos.length}
+  }
+  const ativos=transicao(nomes,estado?.nomes,estado?.ativos)
+  return {nomes,ativos,fichas,reserva:nomes.filter(n=>!ativos.includes(n)),
+   convidado:n===12?'Caedmon':null,companheiro:ativos.includes('Tiko')?'Fole':null}
+ }
+ function duelo(pv,acao){
+  if(acao==='golpe')return {pv:Math.min(osso.pv,pv+osso.cura),dano:osso.ataque}
+  if(acao==='corpo')return {pv:Math.max(0,pv-4),dano:osso.retorno}
+  return {pv,dano:0}
+ }
+ return {limite,osso,disponiveis,validar,transicao,etapa,duelo}
+})()
+
+let bancoGrupo=[],postosGrupo=[],painelGrupo=null
+const nomesDoMapa=cena=>cena.grupo.slice(0,cena.herois||3).map(a=>a[0])
+const ativosGrupo=()=>units.filter(u=>!u.evil).map(u=>u.name)
+function grupoCompleto(){
+ const grupo=units.filter(u=>!u.evil).concat(bancoGrupo)
+ const nomes=nomesDoMapa(cenaAtual)
+ return grupo.sort((a,b)=>nomes.indexOf(a.name)-nomes.indexOf(b.name))
+}
+function posicionarGrupo(ordem){
+ const todos=grupoCompleto(),inimigos=units.filter(u=>u.evil)
+ const ativos=ordem.map(n=>todos.find(u=>u.name===n))
+ bancoGrupo=todos.filter(u=>!ativos.includes(u))
+ for(const [k,u] of ativos.entries())u.t=postosGrupo[k]
+ units=ativos.concat(inimigos)
+}
+function editarGrupo(){
+ return campanhaLocal.ativa&&!treino&&!busy&&!end&&podeRedistribuir()&&
+  units.filter(u=>!u.evil).every((u,i)=>u.t===postosGrupo[i]&&u.hp>0)
+}
+function abrirGrupo(){
+ if(!campanhaLocal.ativa||treino||busy||end)return
+ previaRamo=null
+ painelGrupo={ordem:ativosGrupo(),escolha:null,duelo:null}
+ vendoEvolucao='grupo'
+}
+function operarGrupo(acao){
+ const p=painelGrupo
+ if(!p)return
+ if(acao==='voltar'){vendoEvolucao=false;painelGrupo=null;return}
+ if(acao==='osso'){p.duelo=p.duelo?null:{pv:16,dano:0};return}
+ if(p.duelo){
+  if(['golpe','corpo','noa'].includes(acao)){
+   if(!p.duelo.pv)p.duelo.pv=16
+   p.duelo={...elencoCampanha.duelo(p.duelo.pv,acao),acao}
+  }
+  return
+ }
+ if(!editarGrupo())return
+ const ordem=p.ordem,nomes=nomesDoMapa(cenaAtual)
+ if(acao==='salvar'){
+  if(!elencoCampanha.validar(nomes,ordem))return
+  posicionarGrupo(ordem)
+  if(!units.includes(hero))hero=units[0]
+  cancel();foco(hero.t);atualizarVisao()
+  campanhaLocal.gravarFormacao(ordem)
+  ultimoPainel='';operarGrupo('voltar')
+  return
+ }
+ if(acao==='banco'){
+  const i=ordem.indexOf(p.escolha)
+  if(i>0&&ordem.length>3)ordem.splice(i,1)
+  else if(i<0&&p.escolha&&ordem.length<elencoCampanha.limite)ordem.push(p.escolha)
+  p.escolha=null
+  return
+ }
+ if(!nomes.includes(acao)||acao==='Lira')return
+ if(!p.escolha){p.escolha=acao;return}
+ const i=ordem.indexOf(p.escolha),j=ordem.indexOf(acao)
+ if(i>=0)ordem[i]=acao
+ if(j>=0)ordem[j]=p.escolha
+ p.escolha=null
+}
+const alturaFilaGrupo=()=>Math.min(63,Math.floor(252/(cenaAtual.herois||3)))
+function toqueGrupo(x,y){
+ const p=painelGrupo
+ if(!p)return
+ if(y>=586&&y<645&&x>=265&&x<1015){
+  const i=Math.floor((x-265)/187.5)
+  return operarGrupo((p.duelo?['voltar','corpo','golpe','noa']:['voltar','osso','banco','salvar'])[i])
+ }
+ if(!p.duelo&&x>=266&&x<1014&&y>=259&&y<511){
+  const nomes=[...p.ordem,...nomesDoMapa(cenaAtual).filter(n=>!p.ordem.includes(n))]
+  operarGrupo(nomes[Math.floor((y-259)/alturaFilaGrupo())])
+ }
+}
+function desenharGrupo(){
+ const p=painelGrupo
+ if(!p)return
+ const o=elencoCampanha.osso,d=p.duelo,livre=editarGrupo()
+ label(d?'PRÉVIA   /   ANDAR 07':'FORMAÇÃO   /   '+p.ordem.length+' EM CAMPO',268,216,21,gold,'Georgia')
+ const botao=(i,t,ativo=true)=>{
+  const x=265+i*187.5
+  rect(x,586,180,57,ativo?i===3?'#376858':'#324662':'#202939')
+  label(t,x+90,621,17,ativo?'white':'#8493a6','Arial','center')
+ }
+ botao(0,'Voltar')
+ if(d){
+  label('Osso   ·   Cavaleiro esqueleto   /   5ª vaga no grupo',270,277,26,'#f4dfbd','Georgia')
+  label(o.arma+'    /    ATQ '+o.ataque+'    /    ALC '+o.alcance+'    /    Nível do grupo na entrada',270,316,17,blue,'Arial')
+  rect(270,337,480,12,'#402830');rect(270,337,480*d.pv/o.pv,12,'#7ad3b1')
+  label(d.pv+' / '+o.pv+' PV',775,351,18,'white','Arial')
+  label('Receber golpe: perde 4 PV e devolve 3 ao agressor adjacente.',270,399,18,'white','Arial')
+  label('Atacar: causa 5 e recupera 2 PV. A cura de Noa não funciona nele.',270,433,18,'white','Arial')
+  label(!d.pv?'Osso caiu. Toque numa ação para repetir.':!d.acao?'Experimente as três ações abaixo.':d.acao==='noa'?'A luz atravessa os ossos. PV inalterados.':'Dano causado: '+d.dano+'   ·   Vida atual: '+d.pv,270,495,19,gold,'Arial')
+  label('Simulação com 16 PV iniciais. O andar 07 ainda não está disponível.',270,551,16,blue,'Arial')
+  botao(1,'Receber golpe');botao(2,'Atacar');botao(3,'Cura de Noa')
+  return
+ }
+ const fichas=grupoCompleto(),altura=alturaFilaGrupo(),h=altura-6
+ const nomes=[...p.ordem,...fichas.filter(u=>!p.ordem.includes(u.name)).map(u=>u.name)]
+ label(livre?'Toque em dois nomes para trocar posições ou escolha um e use Reserva.':'Formação bloqueada após a primeira ação. Troque na próxima entrada.',268,245,16,blue,'Arial')
+ for(const [i,n] of nomes.entries()){
+  const u=fichas.find(a=>a.name===n),y=259+altura*i,ativo=p.ordem.includes(n)
+  rect(266,y,748,h,n===p.escolha?'#43516a':ativo?'#203649':'#28263a')
+  rect(266,y,5,h,n===p.escolha?gold:ativo?'#7bdabe':'#ae95e8')
+  label(!i?'Líder':ativo?'Posição '+(i+1):'Reserva',287,y+h/2+7,16,gold,'Arial')
+  label(n,401,y+h/2+7,21,'white','Georgia')
+  label('Nv. '+u.nivel+'    '+u.hp+'/'+u.max+' PV    ATQ '+u.pow+'    DEF '+u.def,550,y+h/2+7,16,blue,'Arial')
+  label(u.trilha==null?'Sem trilha':trilhas[n]?.[u.trilha]?.[0]||'Especialização',991,y+h/2+7,15,'white','Arial','right')
+ }
+ const voltar=p.escolha&&!p.ordem.includes(p.escolha)
+ label('Lira lidera. Mínimo de 3 em campo. A reserva mantém XP e equipamento.',268,540,16,'white','Arial')
+ label('Osso entra no 07. Teste o contragolpe na prévia.',268,566,15,blue,'Arial')
+ botao(1,'Prévia de Osso')
+ botao(2,voltar?'Convocar':'Reserva',livre&&p.escolha&&(voltar||p.ordem.length>3))
+ botao(3,'Confirmar',livre)
+}
 let destrutiveis=new Set(adornos.filter(a=>a.material&&a.material!=='pedra').map(a=>a.t))
 let estatuas=new Set(adornos.filter(a=>a.tipo===estatua).map(a=>a.t))
 let bau=tile(...cenaAtual.bau)
@@ -12624,7 +12784,11 @@ function atualizarReferenciasAndar(){
  estatuas=new Set(adornos.filter(a=>a.tipo===estatua).map(a=>a.t))
  bau=tile(...cenaAtual.bau)
 }
-function carregarAndar(indice,heroisAnteriores=null,origem='salto'){
+function carregarAndar(indice,heroisAnteriores=null,origem='salto',ordem=null){
+ if(origem==='escada'&&heroisAnteriores&&!ordem){
+  const nomes=nomesDoMapa(andares[indice])
+  ordem=elencoCampanha.transicao(nomes,heroisAnteriores.map(u=>u.name),ativosGrupo())
+ }
  if(origem==='salto'){campanhaLocal.isolar();guia02.isolar()}
  if(decoracaoFixa)decoracaoFixa.tela.width=0
  decoracaoFixa=null
@@ -12649,16 +12813,21 @@ function carregarAndar(indice,heroisAnteriores=null,origem='salto'){
  construirIluminacao()
  if(typeof construirMundoLeve==='function')construirMundoLeve()
  atualizarReferenciasAndar()
- init(heroisAnteriores)
+ init(heroisAnteriores,ordem)
  if(origem==='retomada')guia02.iniciar()
  if(typeof ultimoFundo!=='undefined')ultimoFundo=''
  if(typeof ultimoPainel!=='undefined')ultimoPainel=''
  const subiu=heroisAnteriores?.length&&hero.nivel>heroisAnteriores[0].nivel
  informar(subiu?'Nível '+hero.nivel+'  •  +1 ponto por herói':cenaAtual.titulo+'  •  '+cenaAtual.subtitulo)
+ if(origem==='escada'&&heroisAnteriores){
+  const novos=grupoCompleto().filter(u=>!heroisAnteriores.some(a=>a.name===u.name))
+  if(novos.length)informar(novos.map(u=>u.name).join(', ')+' entrou no grupo  •  Nível '+hero.nivel+'  •  Inventário › Formação')
+ }
  if(typeof iniciarFalasAndar==='function')iniciarFalasAndar()
 }
 // Quantidade de heróis do andar (Maren entra no Andar 03). Os inimigos vêm depois deles no grupo.
-const herois=()=>cenaAtual.herois||3
+const herois=()=>units.filter(u=>!u.evil).length
+const passoRetratoGrupo=()=>herois()>=5?46:herois()===4?58:70
 let quebradas,inicioTampa
 // Só o que pode ser destruído. objetoEm (colisao.js) inclui também as peças de pedra.
 function objetoInteiro(t){const o=objetoEm(t);return !!o&&o.material!=='pedra'}
@@ -12674,7 +12843,7 @@ function recolherBau(){
  const ganhos=cenaAtual.numero===6?[novoItem('cota_ferro'),novoItem('pocao_cura')]:sortearLootBau()
  for(const it of ganhos)inventario.push(it)
  if(treino){informar('Baú aberto  •  +'+ganhos.map(g=>g.nome).join(', '));return}
- for(const a of units.slice(0,herois()))if(a.hp){
+ for(const a of grupoCompleto())if(a.hp){
   if(!a.vigor){a.vigor=3;a.baseMax+=3;recalcularAtributos(a);a.hp=a.max}
   else a.hp=Math.min(a.max,a.hp+4)
  }
@@ -12764,7 +12933,7 @@ function explorar(u){
  if(u.t===tile(...cenaAtual.saida)){
   if(units.some(a=>a.hp&&cenaAtual.obrigatorios.includes(a.sala)))informar(cenaAtual.avisoSaida)
   else{
-   const grupoAtual=units.slice(0,herois())
+   const grupoAtual=grupoCompleto()
    const seguir=()=>{
     campanhaLocal.concluirXP()
     if(andarAtual+1>=andares.length){end='Vitória';return}
@@ -12818,9 +12987,9 @@ const ARMA_INICIAL_POR_NOME={Lira:'espada_ferro',Noa:'cajado_simples',Ivo:'arco_
 // O Vael ainda não está no grupo da história: mare.html?heroi=Vael o põe no lugar da Lira, só para testes.
 const HEROI_DE_TESTE=new URLSearchParams(location.search).get('heroi')
 let impactosCena=[],vestigios=[]
-function init(heroisAnteriores=null){impactosCena=[];vestigios=[];ambienteVivo=null;cancel();
+function init(heroisAnteriores=null,ordem=null){impactosCena=[];vestigios=[];ambienteVivo=null;cancel();
 somMare.limpar();epoch++;round=1;end=fx=busy=null
-const H=herois()
+const H=cenaAtual.herois||3
 vendoEvolucao=false
 const vigor=heroisAnteriores?.some(a=>a.vigor)?3:0
 iniciarDefesa();iniciarElementos();iniciarEstruturas()
@@ -12852,6 +13021,11 @@ units.slice(H).forEach((u,k)=>{
   if(u.ponto)olhar(u,u.rota[1])
  }
 })
+if(!treino){
+ bancoGrupo=[];painelGrupo=null
+ postosGrupo=units.slice(0,H).map(u=>u.t)
+ if(ordem&&elencoCampanha.validar(nomesDoMapa(cenaAtual),ordem))posicionarGrupo(ordem)
+}
 quebradas=new Map();iniciarFisica();inicioTampa=0;prepararPortas();trocarLuzes(new Set());prepararExploracao();prepararPerigos();iniciarEngenhos();aberto=false;ate=0;hero=units[0];iniciarOficio();foco(hero.t)
  // A barra inferior ocupa mais espaço do que o cabeçalho. Na abertura,
  // deixa espaço para a aproximação dos inimigos sem cortar os aliados.
@@ -14113,6 +14287,15 @@ onkeydown=e=>{
  const k=e.key.toLowerCase()
  if(k==='escape')fxSom('erro',.27);else if(k==='enter'&&!dialogo)fxSom('botao',.32)
  if(typeof dialogo!=="undefined"&&dialogo){if(k==="escape")avancarDialogo(true);else if(k==="enter"||k===" ")avancarDialogo();return}
+ if(inventarioAberto&&k==='g'){abrirGrupo();return}
+ if(inventarioAberto&&vendoEvolucao==='grupo'){
+  if(k==='escape')operarGrupo('voltar')
+  else if(k==='enter'&&!painelGrupo.duelo)operarGrupo('salvar')
+  else if(k==='r')operarGrupo('banco')
+  else if(k==='o')operarGrupo('osso')
+  else if(/^[1-5]$/.test(k))operarGrupo(nomesDoMapa(cenaAtual)[Number(k)-1])
+  return
+ }
  if(inventarioAberto&&k==='e'){previaRamo=null;vendoEvolucao=true;return}
  if(inventarioAberto&&vendoEvolucao===true&&(campanhaLocal.ativa||treino)){
   if(['1','2','r'].includes(k))return preverRamo(k==='r'?-1:Number(k)-1)
@@ -14179,6 +14362,8 @@ let {x,y,t}=pointer(e)
 if(x<220||y>740||inventarioAberto)fxSom('botao',.24)
 if(inventarioAberto){
  if(x>=984&&x<=1024&&y>=116&&y<=148){inventarioAberto=false;ultimoPainel='';return}
+ if(x>=550&&x<=738&&y>=155&&y<=191&&campanhaLocal.ativa&&!treino)return abrirGrupo()
+ if(vendoEvolucao==='grupo'){toqueGrupo(x,y);return}
  if(cliqueProvador(x,y))return
  if(x<240||x>1040||y<104||y>684){inventarioAberto=false;ultimoPainel='';return}
  if(x>=550&&x<=738&&y>=116&&y<=152){abrirMelhorias();return}
@@ -14254,7 +14439,7 @@ if(x<220&&y>=238&&y<269){alternarEfeitos();return}
 if(y>=800){choose(papeisEquipe[hero.name]?Math.floor(x/320):Math.floor(x/320)+(y>=856?4:0));return}
 if(pick<0&&y>=715&&y<800&&x>=811&&x<=1030&&magiasNivel[hero.name]&&hero.nivel>=3)return escolherEquipe(4)
 if(y>709&&x>1030){if(pick>=0)return locked?cast():cancel();return treino?alternarTreino():passarHeroi()}
-if(y>709&&x<8+herois()*(herois()>3?58:70)){let u=units.slice(0,herois())[Math.floor(x/(herois()>3?58:70))];if(u?.hp&&u.ap){hero=u;foco(u.t);cancel()};return}
+if(y>709&&x<8+herois()*passoRetratoGrupo()){let u=units.slice(0,herois())[Math.floor(x/passoRetratoGrupo())];if(u?.hp&&u.ap){hero=u;foco(u.t);cancel()};return}
 if(y<85)return
 if(x<222&&y<242){
  const esc=cenaAtual.largura>25?7:8
@@ -15415,7 +15600,7 @@ if(cela){
 label(treino?'EXPLORAÇÃO':'RODADA   '+String(round).padStart(2,'0'),1015,32,15,gold,'Arial')
 label(treino?'Sem turnos':end|| (busy=='enemy'?'Turno inimigo':'Seu turno'),1014,61,23)
 rect(0,706,1280,94,ink);rect(0,706,1280,1,gold)
-units.slice(0,herois()).forEach((u,i)=>{const P=herois()>3?58:70,L=P-8;let x=i*P+8;rect(x,723,L,L,u==hero?'#bf8c50':'#394458');const rosto=quadroDe(u,1);c.filter=rosto?'none':'hue-rotate('+u.hue+'deg)';c.globalAlpha=u.hp&&u.ap?1:0.35;if(rosto)c.drawImage(rosto,RETRATO_FACE[0]+(u.equip?.aparencia==='maren'?5:0),RETRATO_FACE[1]+({clerigo:12,arqueira:7,vael:12,maren:14}[u.equip?.aparencia]??15),RETRATO_FACE[2],RETRATO_FACE[2],x,723,L,L);c.globalAlpha=1;c.filter='none'})
+units.slice(0,herois()).forEach((u,i)=>{const P=passoRetratoGrupo(),L=P-8;let x=i*P+8;rect(x,723,L,L,u==hero?'#bf8c50':'#394458');const rosto=quadroDe(u,1);c.filter=rosto?'none':'hue-rotate('+u.hue+'deg)';c.globalAlpha=u.hp&&u.ap?1:0.35;if(rosto)c.drawImage(rosto,RETRATO_FACE[0]+(u.equip?.aparencia==='maren'?5:0),RETRATO_FACE[1]+({clerigo:12,arqueira:7,vael:12,maren:14}[u.equip?.aparencia]??15),RETRATO_FACE[2],RETRATO_FACE[2],x,723,L,L);c.globalAlpha=1;c.filter='none'})
 let v=at(hover)
 if(!v?.evil)v=hero
 // nome comprido encolhe para não passar por cima do texto ao lado
@@ -15497,6 +15682,11 @@ function desenharInventario(){
  label(vendoEvolucao==='melhorias'?'Voltar à mochila':'M · Melhorias'+(podeMelhorar(hero)?'  ◆ 1':''),644,140,16,gold,'Arial','center')
  rect(752,116,216,36,vendoEvolucao===true?'#354961':'#204542')
  label(vendoEvolucao===true?'Voltar à mochila':'Evolução  ·  Nível '+hero.nivel+(hero.grau&&hero.trilha==null?'  ◆':''),860,140,16,gold,'Arial','center')
+ if(campanhaLocal.ativa&&!treino){
+  rect(550,155,188,36,'#304565')
+  label('G · Formação',644,179,16,'white','Arial','center')
+ }
+ if(vendoEvolucao==='grupo'){desenharGrupo();return}
  if(vendoEvolucao==='melhorias'){painelMelhorias();return}
  if(vendoEvolucao){painelEvolucao();return}
  // Slots equipados do herói (esquerda)
@@ -16840,8 +17030,8 @@ function cliqueAgua(x,y){
   if(typeof base!=='function')throw Error('Função ausente para a água: '+nome)
   window[nome]=criar(base)
  }
- envolver('init',base=>function(h=null){
-  pararOndas();soltarLigacoes();hidro=null;base(h);iniciarHidro();respingos.length=pegadas.length=0
+ envolver('init',base=>function(...args){
+  pararOndas();soltarLigacoes();hidro=null;base(...args);iniciarHidro();respingos.length=pegadas.length=0
  })
  envolver('alternarTreino',base=>function(){
   pararOndas()
@@ -17774,7 +17964,7 @@ const campanhaLocal=(()=>{
  }
  // E3.2: os conjuntos básicos continuam definidos pelo combate. Só os
  // desbloqueios adicionais entram em habilidades quando o catálogo for lançado.
- const ids=new Map([['Lira','lira'],['Noa','noa'],['Ivo','ivo'],['Maren','maren']])
+ const ids=new Map([['Lira','lira'],['Noa','noa'],['Ivo','ivo'],['Maren','maren'],['Osso','osso']])
  const nivelXP=xp=>xp<100?1:2+Math.floor((xp-100)/300)
  // Os pagamentos pertencem à tentativa atual. Só o total da entrada cruza a escada.
  let sessao=null
@@ -17794,7 +17984,7 @@ const campanhaLocal=(()=>{
   s.ate=agora+3200
   const nivel=nivelXP(s.xp)
   if(nivel>hero.nivel&&fonte!=='saida'){
-   for(const u of units.slice(0,herois())){
+   for(const u of grupoCompleto()){
     const a=curvaAndar(u.nivel*3),b=curvaAndar(nivel*3)
     u.baseMax+=b.pv-a.pv
     u.basePow+=b.ataque-a.ataque
@@ -17858,11 +18048,13 @@ const campanhaLocal=(()=>{
   return {...d,versao:2,progressao:progressao(d,xp)}
  }
  function capturar(){
-  const grupo=units.slice(0,herois()).map(u=>({
+  const grupo=grupoCompleto().map(u=>({
    name:u.name,segundo:u.segundo,trilha:u.trilha??null,melhoria:u.melhoria??null,
    equip:Object.fromEntries(SLOTS_EQUIP.map(s=>[s,itemSalvo(u.equip[s])]))
   }))
   const d={estratoII:true,semente:sementeCampanha||undefined,andar:cenaAtual.numero,pistaAda:!!units[0].pistaAda,vigor:hero.vigor,grupo,mochila:inventario.map(itemSalvo)}
+  const ordem=ativosGrupo()
+  if(ordem.length!==grupo.length||ordem.some((n,i)=>grupo[i].name!==n))d.formacao=ordem
   const xp=sessao?.xp??100*(d.andar-2)
   return JSON.stringify(converter(d,xp))
  }
@@ -17874,6 +18066,7 @@ const campanhaLocal=(()=>{
   verificar(cena.numero===d.andar&&[0,3].includes(d.vigor))
   verificar(Array.isArray(d.grupo)&&d.grupo.length===(cena.herois||3)&&Array.isArray(d.mochila))
   verificar(d.pistaAda===undefined||typeof d.pistaAda==='boolean'&&(!d.pistaAda||d.andar>=5))
+  if(d.formacao!==undefined)verificar(d.versao===2&&elencoCampanha.validar(nomesDoMapa(cena),d.formacao))
   const grupo=d.grupo.map((u,k)=>{
    verificar(u.name===cena.grupo[k][0]&&(u.trilha===null||d.andar>=3&&[0,1].includes(u.trilha)))
    verificar(u.melhoria==null||liberaMelhoria(d.andar,curvaAndar(d.andar).nivel)&&melhorias.some(m=>m.id===u.melhoria))
@@ -17897,13 +18090,20 @@ const campanhaLocal=(()=>{
  function restaurar(d){
   sementeCampanha=d.semente
   inventario=d.mochila;itemSelecionadoIdx=0;inventarioAberto=false
-  carregarAndar(d.cena.numero-1,d.grupo,'retomada')
+  carregarAndar(d.cena.numero-1,d.grupo,'retomada',d.registro.formacao)
   iniciarXP(d.registro.progressao.xp)
  }
  function gravar(){
   if(!ativa||treino||andarAtual<1||andarAtual>=andares.length)return
   entrada=capturar()
   iniciarXP(JSON.parse(entrada).progressao.xp)
+  persistir()
+ }
+ function gravarFormacao(ordem){
+  if(!ativa||treino||!entrada||!elencoCampanha.validar(nomesDoMapa(cenaAtual),ordem))return
+  const d=JSON.parse(entrada)
+  if(d.andar!==cenaAtual.numero)return
+  entrada=JSON.stringify({...d,formacao:ordem})
   persistir()
  }
  function gravarArvore(u){
@@ -17972,7 +18172,7 @@ const campanhaLocal=(()=>{
   sementeCampanha=0
   inventario=dados.mochila;itemSelecionadoIdx=0;inventarioAberto=false
   sessao=null
-  carregarAndar(5,dados.grupo,'escada')
+  carregarAndar(5,dados.grupo,'escada',dados.registro.formacao||dados.grupo.map(u=>u.name))
   ativa=true
   gravar()
  }
@@ -17982,7 +18182,7 @@ const campanhaLocal=(()=>{
   ativa=true
   gravar()
  }
- return {gravarArvore,get agiu(){return !!sessao?.agiu},agir(){if(sessao&&!treino)sessao.agiu=true},explorarXP,conferirXP,concluirXP,painelXP,consultar,continuar,migrar05,nova,gravar,gravarMelhoria,isolar(){sessao=null;sementeCampanha=0;ativa=false;entrada=null},
+ return {gravarFormacao,gravarArvore,get agiu(){return !!sessao?.agiu},agir(){if(sessao&&!treino)sessao.agiu=true},explorarXP,conferirXP,concluirXP,painelXP,consultar,continuar,migrar05,nova,gravar,gravarMelhoria,isolar(){sessao=null;sementeCampanha=0;ativa=false;entrada=null},
   get ativa(){return ativa},
   reiniciar(){
    if(!ativa||treino||!entrada)return false
