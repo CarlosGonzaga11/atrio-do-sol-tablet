@@ -1,8 +1,11 @@
 MARÉ DE CINZAS   /   ÁTRIO DO SOL
-Alfa • campanha 02–05
+Alfa • campanha 02–06
 
 No pacote offline, extraia toda a pasta e abra mare.html mantendo Audio ao lado.
 No tablet, abra o site em paisagem ou retrato. A primeira carga requer internet.
+Na versão anterior, uma vitória no 05 mantinha o registro da entrada.
+Se já venceu, escolha Já venci o 05 no título para levar o grupo salvo ao 06.
+Continuar preserva a opção de jogar o 05. Na campanha nova, use a escada.
 O andar 01 é um laboratório. Saltar de andar manualmente desativa a gravação.
 O progresso fica no navegador e no dispositivo de origem. O site e o arquivo
 local têm salvamentos separados. Navegação privada pode descartar o progresso.
@@ -15,6 +18,9 @@ E para desarmar, Espaço para interagir e I para abrir a mochila.
 Ajuste o zoom com a roda do mouse, os botões ou a pinça no tablet.
 Pausa ou F10 abre o menu. Em Configurações, ajuste áudio e movimento.
 No andar 05, as chamas no piso se apagam na virada da rodada.
+
+No 06, toque numa pilha adjacente para quebrá-la. Noa pode purificá-la
+a até três casas e recuperar até 3 PV. Cada ação custa 1 PA.
 
 Créditos
 Efeitos OGG de Kenney (kenney.nl), CC0 1.0. RPG Audio, Impact Sounds e

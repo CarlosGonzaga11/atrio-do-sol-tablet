@@ -132,6 +132,7 @@ const tempoJogo=(()=>{
   <div id="acoesMenu">
    <strong id="pisoSalvo"></strong><p id="infoSalvo"></p>
    <button class="acao destaque" id="continuarCampanha">Continuar</button>
+   <button class="acao" id="migrar05" hidden>Já venci o 05 · Ir ao Ossuário</button>
    <button class="acao" id="novaCampanha">Nova campanha</button>
    <button class="acao" id="reiniciarPiso">Reiniciar andar</button>
    <button class="acao" id="configurar">Configurações</button>
@@ -313,7 +314,7 @@ const cenaEntrada={
 // Estatísticas: [vida, ataque, alcance, matiz]. Nomes sem arte própria aparecem como dummy com o nome em cima.
 const MONSTRO={
  Batedor:[9,3,1,240],Arqueiro:[9,3,4,225],Brutamontes:[16,5,1,280],Alquimista:[10,2,2,140],
- 'Vigia':[10,3,1,260],'Sentinela':[10,3,3,225],'Alabardeiro':[12,4,2,280],'Capitã':[26,5,1,300],'Carcereiro':[36,6,1,300],
+ 'Vigia':[10,3,1,260],'Sentinela':[10,3,3,225],'Alabardeiro':[12,4,2,280],'Capitã':[26,5,1,300],'Lobo Ósseo':[10,4,1,0],'Carcereiro':[36,6,1,300],
  'Rato da Cripta':[6,2,1,0],'Morcego de Cinza':[7,3,1,0],'Corvo Ósseo':[8,3,2,0],'Aranha Óssea':[15,3,1,0],'Colosso de Ossos':[64,7,1,0]
 }
 const inimigo=(nome,i,j,sala)=>[nome,i,j,...MONSTRO[nome],sala]
@@ -404,7 +405,7 @@ const cenaAndar04={
 }
 
 const cenaAndar05={
- numero:5,titulo:'ANDAR 05',subtitulo:'Prisão do Carcereiro',saidaNome:'ÁTRIO',herois:4,
+ numero:5,titulo:'ANDAR 05',subtitulo:'Prisão do Carcereiro',saidaNome:'OSSUÁRIO',herois:4,
  largura:24,altura:17,
  obrigatorios:[0,1],avisoSaida:'Derrote o Carcereiro',
  objetivo:()=>units.some(a=>a.hp&&a.sala===0)?'Atravesse o corredor das correntes':units.some(a=>a.hp&&a.sala===1)?'Derrote o Carcereiro':'Leia a parede atrás do trono e suba',
@@ -424,7 +425,25 @@ const cenaAndar05={
   inimigo('Carcereiro',19,7,1),inimigo('Alabardeiro',17,9,1),inimigo('Vigia',21,8,1),
   inimigo('Morcego de Cinza',10,14,2),inimigo('Rato da Cripta',12,15,2),inimigo('Rato da Cripta',9,15,2)]
 }
-const andares=[cenaEntrada,cenaAndar02,cenaAndar03,cenaAndar04,cenaAndar05]
+const cenaAndar06={
+ numero:6,titulo:'ANDAR 06',subtitulo:'Galeria dos Nomes',saidaNome:'ESCADA',herois:4,
+ largura:26,altura:16,obrigatorios:[0,2],territorios:{1:3},
+ avisoSaida:'Limpe as duas galerias',
+ objetivo:()=>units.some(u=>u.hp&&u.sala===0)?'Limpe a Galeria das Chaves':units.some(u=>u.hp&&u.sala===2)?'Limpe a Galeria dos Primeiros':'Desça pela escada do Ossuário',
+ passagens:[[5.5,7.5,-1],[10.5,3,1],[10.5,10,1],[16.5,7.5,-1],[23.5,11,1]],
+ tema:{seed:612,arteSeed:913,ambiente:'#101b248a',pedra:['#9b9486','#89877e','#817e72','#747678','#898176'],muro1:'#625e54',muro2:'#514f49',sol:[[10,7],[13,13],[20,5],[23,12]]},
+ salas:[[1,6,4,5],[7,5,9,5],[8,0,6,3],[7,12,8,4],[18,3,8,8],[17,12,4,4],[22,12,4,3]],
+ corredores:[[5,7,2,2],[10,3,2,2],[10,10,2,2],[16,6,2,3],[23,11,2,1]],
+ pilares:[[9,6],[13,6],[9,8],[13,8],[20,5],[23,5],[20,8],[23,8]],
+ entrada:[1,8],bau:[13,0],saida:[25,14],
+ exploracao:{raio:6,ocultas:[{nome:'Nicho vago',pista:[13,12],centro:[15,13.5],lado:-1,areas:[[15,13,2,2],[17,12,4,4]],reliquia:[19,14],item:'elixir_solar'}]},
+ armadilhas:[[5,8,'espinhos'],[12,8,'flecha',[12,5]],[11,4,'presa'],[12,1,'veneno',[8,1]],[10,13,'gas'],[17,6,'lamina','j'],[24,4,'rocha',[18,4]],[22,9,'fogo'],[24,11,'espinhos']],
+ grupo:[...GRUPO4([4,8],[3,7],[3,9],[4,9]),
+  inimigo('Vigia',10,7,0),inimigo('Alabardeiro',12,9,0),inimigo('Sentinela',14,7,0),
+  inimigo('Lobo Ósseo',9,13,1),inimigo('Lobo Ósseo',12,14,1),inimigo('Lobo Ósseo',11,15,1),
+  inimigo('Brutamontes',22,7,2),inimigo('Vigia',19,6,2),inimigo('Sentinela',24,9,2)]
+}
+const andares=[cenaEntrada,cenaAndar02,cenaAndar03,cenaAndar04,cenaAndar05,cenaAndar06]
 let andarAtual=location.hash==='#treino'?0:1,cenaAtual=andares[andarAtual]
 
 
@@ -640,7 +659,8 @@ const temasPercurso=[
  'Cisternas  ·  O / Shift+O para regular a água',
  'Quartel  ·  K para mover a caixa da placa',
  'Celas  ·  F para investigar, C para agachar',
- 'Prisão  ·  J para cortar correntes'
+ 'Prisão  ·  J para cortar correntes',
+ 'Ossuário  ·  Investigue na toca dos lobos'
 ]
 function ocupaPasso(t,u){
  const outro=at(t)
@@ -959,6 +979,26 @@ cenaAndar05.falas={
   ['*','E o Ancião Halden risca mais uma família do livro do Conselho.'],
   ['#','FIM DO ESTRATO I  —  Catacumbas do Sol']
  ]
+}
+
+cenaAndar06.falas={
+ entrada:[['#','ESTRATO II — Ossuário'],['#','ANDAR 06 — Galeria dos Nomes'],
+ ['*','A escada muda de cor no meio do caminho. Acima, pedra. Daqui para baixo, osso.'],
+ ['Ivo','Cinco andares, disse o Halden. Este é o sexto.'],
+ ['Maren','Ele também disse que tinha combustível.'],
+ ['Noa','A gente podia subir. Contar o que viu.'],
+ ['Lira','Subir com o quê, Noa? Um molho de chaves?'],
+ ['*','Cada nicho guarda um crânio. Embaixo de cada crânio, uma placa com um nome.'],
+ ['*','Nível 3. Cada herói ganhou 1 PV máximo e 1 de ataque.']],
+ gatilhos:[
+ {area:[7,5,9,5],falas:[['Maren','Vasko. Orin. São os nomes das chaves.'],['Lira','Primeiro a cela. Depois o nicho.'],['Noa','Pode ser uma homenagem.'],['Ivo','Ninguém faz homenagem com tranca, Noa.'],
+ ['*','A guarda se levanta em duas rodadas. Toque na pilha para quebrá-la de perto ou purificá-la com Noa a até três casas. Custa 1 PA.'],['*','Ocupe os ossos para impedir o retorno. Derrote o último guarda da sala para desfazer todas as pilhas dela.']]},
+ {area:[8,0,6,3],falas:[['*','Placas em branco até o teto. Um cinzel. Pó fresco no chão.'],['Maren','Fio novo no cinzel. Desta semana.'],['Lira','Então alguém ainda está gravando.']]},
+ {area:[7,12,8,4],falas:[['*','Três lobos separam os ossos. Uma alavanca brilha na parede nordeste.'],['Ivo','Eles não estão comendo. Estão… entregando.'],['Lira','Investiguem perto da alavanca.']]},
+ {area:[17,12,4,4],falas:[['*','Um nicho sem crânio. Na placa, CAEDMON. Três cortes e um círculo.'],['Ivo','Tem uma palavra embaixo. VAGO.'],['Lira','Ele veio visitar a própria cova.'],['*','Um frasco embrulhado em pano espera no chão.']]}],
+ limpeza:[{sala:0,falas:[['*','Noa abre a mão. Fagulhas douradas se soltam dos ossos e somem no escuro do teto.'],['Ivo','Bonito. Pra onde elas vão?'],['Noa','Pra cima. …Acho que pra cima.']]},
+ {sala:2,falas:[['Maren','Este elmo é do tempo do meu pai. Aquele, do meu avô.'],['Ivo','Maren, a Queda foi há trinta anos.'],['Maren','Foi.'],['Ivo','E este elmo tem quanto?'],['Maren','Sessenta. Talvez mais.'],['Ivo','Então quem o Átrio mandava pra cá, antes de precisar de uma chama?']]}],
+ saida:[['*','Ao lado da escada, três nichos vazios. Três placas novas.'],['*','LIRA. NOA. IVO.'],['Ivo','E a sua, Maren?'],['Maren','Ninguém sabia que eu vinha.'],['*','Em algum lugar abaixo deles, um cinzel volta a bater.'],['#','FIM DA PRÉVIA — Ossuário']]
 }
 // Cenografia sem colisão. Gerador próprio para preservar a textura original.
 let estadoArte=375
@@ -1302,6 +1342,34 @@ const cenasArte04=[
  [24,8,-12,-6,.85,altar]
 ]
 // Andar 05 — Prisão do Carcereiro: corredor das correntes, salão do chefe e celas laterais.
+// A placa e a máscara de osso são pintadas uma vez no sprite do nicho.
+function nichoDosNomes(v){
+ const nome=['VASKO','ORIN','HARL','CAEDMON','LIRA','NOA','IVO'][v]
+ c.save()
+ c.transform(1,.38,0,1,0,0)
+ tracar('M-29 0 V-75 Q-29 -114 0 -116 Q29 -114 29 -75 V0Z','#514843','#231f27',3)
+ tracar('M-23 -28 V-75 Q-23 -107 0 -108 Q23 -107 23 -75 V-28Z','#1c1922','#bd955c',2)
+ for(const x of [-29,24])rect(x,-77,5,78,'#9b886b')
+ if(v<3){
+  oval(0,-49,17,19,'#d8bd8a')
+  rect(-10,-39,20,10,'#bb996d')
+  for(const x of [-7,7])oval(x,-48,5,6,'#302427')
+  poly([[0,-45],[-3,-39],[3,-39]],'#36272b')
+  for(let x=-8;x<=8;x+=4)rect(x,-35,2,5,'#715545')
+ }
+ rect(-32,-29,64,5,'#c4a371')
+ rect(-27,-22,54,17,'#463027')
+ label(nome,0,-10,v===3?9:11,'#ffe3a1','Georgia','center')
+ c.restore()
+}
+const cenasArte06=[
+ [2,6,28,-9,.87,nichoDosNomes,0],[3,6,28,-9,.87,nichoDosNomes,1],
+ [8,5,28,-9,.87,nichoDosNomes,2],[19,12,28,-9,.87,nichoDosNomes,3],
+ [22,12,28,-9,.8,nichoDosNomes,4],[23,12,28,-9,.8,nichoDosNomes,5],[24,12,28,-9,.8,nichoDosNomes,6],
+ [1,6,0,0,.8,ossos],[7,5,0,0,.8,estatua],[15,5,0,0,.8,estatua],[7,9,0,0,.8,ossos],
+ [8,0,0,0,.8,mesa],[9,0,0,0,.7,jarro],[13,2,0,0,.7,ossos],[7,12,0,0,.9,ossos],[14,15,0,0,.8,ossos],
+ [18,3,0,0,.85,estatua],[25,3,0,0,.85,estatua],[21,3,0,0,.9,altar],[18,10,0,0,.8,ossos],
+ [17,12,0,0,.8,ruina],[22,12,0,0,.8,ossos],[25,12,0,0,.75,ossos]]
 const cenasArte05=[
  [1,6,-14,-4,.8,barril],[1,10,-12,3,.8,ossos],
  [8,5,-12,-6,.85,estatua],[12,5,12,-6,.85,estatua],[8,11,-12,3,.7,ossos],
@@ -1315,7 +1383,7 @@ const materiais=new Map([[caixa,'madeira'],[barril,'madeira'],[mesa,'madeira'],[
 function prepararAdornos(){
  const alvo=c
  const variantes=new Map()
- const lista=({1:cenasArte,2:cenasArte02,3:cenasArte03,4:cenasArte04,5:cenasArte05})[cenaAtual.numero]||[]
+ const lista=({1:cenasArte,2:cenasArte02,3:cenasArte03,4:cenasArte04,5:cenasArte05,6:cenasArte06})[cenaAtual.numero]||[]
  const pintar=([i,j,dx,dy,s,fn,variante,id,nivel],ordem)=>{
   const t=casaEm(i,j,nivel)
   const sprite=document.createElement('canvas')
@@ -1367,7 +1435,7 @@ function prepararAdornos(){
  const manter=(_,k)=>{
   if(k>=lista.length)return true
   const [i,j,,,,tipo]=lista[k]
-  if(tipo===ruina||tipo===ossos)return cenaAtual.numero===4&&j===6
+  if(tipo===ruina||tipo===ossos)return cenaAtual.numero===6||cenaAtual.numero===4&&j===6
   if(tipo===samambaia)return i===1
   return true
  }
@@ -5261,6 +5329,11 @@ function visitarSala(u){
  s.usada=true
  if(s.cura)for(const a of units)if(!a.evil&&a.hp)a.hp=Math.min(a.max,a.hp+s.cura)
  exploracao.raio+=s.luz||0
+ if(s.item){
+  const item=novoItem(s.item)
+  inventario.push(item);fxSom('bau')
+  return informar(s.nome+'  •  '+item.nome)
+ }
  if(s.tesouro){
   const ganhos=sortearLootBau()
   inventario.push(...ganhos)
@@ -12377,7 +12450,7 @@ function abrirBau(){
 function recolherBau(){
  aberto=true;inicioTampa=tempoJogo.agora()
  fxSom('bau');fxSom('moeda',.42)
- const ganhos=sortearLootBau()
+ const ganhos=cenaAtual.numero===6?[novoItem('cota_ferro'),novoItem('pocao_cura')]:sortearLootBau()
  for(const it of ganhos)inventario.push(it)
  if(treino){informar('Baú aberto  •  +'+ganhos.map(g=>g.nome).join(', '));return}
  for(const a of units.slice(0,herois()))if(a.hp){
@@ -13029,6 +13102,7 @@ else if(!pass)await act(hero,path,v)
 if(units.some(ehColosso))await assentarColosso()
 cancel()
 acao?.depois?.()
+atualizarOssos()
 if(treino){
  for(const alvo of units)if(alvo.evil&&!alvo.impactoEstrutura&&(alvo.hp||!cenaAtual.vigilancia?.pistas?.arrasto))alvo.hp=Math.max(0,alvo.max-(alvo.feridasTreino||0))
  busy=false;parar=false;hover=null
@@ -13076,6 +13150,7 @@ if(!aliadosVivos().length){end='Derrota';break}
 }
 if(!end){passarVeneno();turnoElementos();if(units.some(ehColosso))await assentarColosso()}
 if(!aliadosVivos().length)end='Derrota'
+atualizarOssos(true)
 round++;units.forEach(u=>u.ap=2);hero=aliadosVivos()[0]||hero
 }
 focoAcao(hero.t);busy=false}
@@ -13092,6 +13167,47 @@ focoAcao(hero.t);busy=false}
 
 
 
+
+// As pilhas pertencem às unidades deste encontro e não atravessam a escada.
+function atualizarOssos(virada=false){
+ if(cenaAtual.numero!==6||treino)return
+ for(const u of units){
+  if(!u.evil||u.hp||u.sala===1||u.pilha===null)continue
+  if(!units.some(v=>v.evil&&v.sala===u.sala&&v.hp)){u.pilha=null;continue}
+  u.pilha??=2
+  if(!virada)continue
+  u.pilha=Math.max(0,u.pilha-1)
+  if(u.pilha||at(u.t)||solido(u.t))continue
+  delete u.pilha
+  u.hp=Math.ceil(u.max/2);u.ativo=true;u.veneno=0;u.atordoado=0
+  if(emVista(u.t)){fxSom('ossos');informar(u.name+' se reergueu')}
+ }
+}
+function tratarOssos(t){
+ if(cenaAtual.numero!==6||treino||at(t))return false
+ const morto=units.find(u=>!u.hp&&u.t===t&&u.pilha!=null)
+ if(!morto)return false
+ const purificar=hero.name==='Noa'
+ if(dist(hero.t,t)>(purificar?3:1)||!raioLivre(hero.t,t,true))return false
+ play(null,null,false,null,null,null,{executar(){
+  morto.pilha=null
+  if(purificar)hero.hp=Math.min(hero.max,hero.hp+3)
+  fxSom(purificar?'cura':'ossos')
+  informar(purificar?'Noa purificou a pilha':'Ossos quebrados')
+ }})
+ return true
+}
+function mostrarOssos(){
+ if(cenaAtual.numero!==6||treino)return
+ for(const u of units){
+  const t=u.t
+  if(u.pilha==null||!emVista(t)||!noQuadro(t))continue
+  diamond(t,'#291b1acc','#ffe0a1',2,37)
+  const y=t.y-(at(t)?92:15)
+  rect(t.x-36,y-17,72,24,'#12131cef')
+  label('☠  '+(at(t)?'Presa':u.pilha),t.x,y,17,'#ffe4ad','Arial','center')
+ }
+}
 
 // ===== Roteiro: cenas e diálogos por andar (cenaAtual.falas) e dummy para monstros sem arte =====
 // falas = {entrada:[linhas], gatilhos:[{area:[i,j,w,h], falas:[linhas], figurante}], limpeza:[{sala, falas}], saida:[linhas]}
@@ -13887,6 +14003,7 @@ if(placaParaIsca(t))return terminarTrilha(t)
 if(!e.shiftKey&&interagirPeca(t))return
 if(cliqueOficio(t))return
 if(barreira(t)){const p=barreira(t);if(p.engenho)informar(p.nome+'  •  '+p.dica);else if(p===acaoPorta())usarPorta(p);else informar(p.secreta?'Pedras soltas  •  Investigue com F':'Grade de bronze  •  Aproxime-se');return}
+if(tratarOssos(t))return
 let v=at(t)
 if(v&&!v.evil&&v.ap){hero=v;foco(v.t);cancel()}
 else if(v?.evil&&treino&&!e.shiftKey){const rota=paths(hero,Infinity,true).get(t);if(rota?.length)play(rota);else informar('Sem caminho livre')}
@@ -14893,6 +15010,7 @@ pendulos(now)
 if(raio)tempestade(fx,segundos,false)
 else if(fx?.m)especialVFX(fx,segundos,false)
 if(fx?.v&&!fx.m)cenaAtaque(fx,tempoCena(now))
+mostrarOssos()
 brilhoCombate(now)
 c.restore()
 c.restore()
@@ -17358,15 +17476,15 @@ const campanhaLocal=(()=>{
    name:u.name,trilha:u.trilha??null,melhoria:u.melhoria??null,
    equip:Object.fromEntries(SLOTS_EQUIP.map(s=>[s,itemSalvo(u.equip[s])]))
   }))
-  return JSON.stringify({versao:1,andar:cenaAtual.numero,pistaAda:!!units[0].pistaAda,vigor:hero.vigor,grupo,mochila:inventario.map(itemSalvo)})
+  return JSON.stringify({versao:1,estratoII:true,andar:cenaAtual.numero,pistaAda:!!units[0].pistaAda,vigor:hero.vigor,grupo,mochila:inventario.map(itemSalvo)})
  }
  function decodificar(texto){
   const d=JSON.parse(texto)
-  verificar(d.versao===1&&Number.isInteger(d.andar)&&d.andar>=2&&d.andar<=5)
+  verificar(d.versao===1&&Number.isInteger(d.andar)&&d.andar>=2&&d.andar<=andares.length)
   const cena=andares[d.andar-1]
   verificar(cena.numero===d.andar&&[0,3].includes(d.vigor))
   verificar(Array.isArray(d.grupo)&&d.grupo.length===(cena.herois||3)&&Array.isArray(d.mochila))
-  verificar(d.pistaAda===undefined||typeof d.pistaAda==='boolean'&&(!d.pistaAda||d.andar===5))
+  verificar(d.pistaAda===undefined||typeof d.pistaAda==='boolean'&&(!d.pistaAda||d.andar>=5))
   const grupo=d.grupo.map((u,k)=>{
    verificar(u.name===cena.grupo[k][0]&&(u.trilha===null||d.andar>=3&&[0,1].includes(u.trilha)))
    verificar(u.melhoria==null||liberaMelhoria(d.andar,curvaAndar(d.andar).nivel)&&melhorias.some(m=>m.id===u.melhoria))
@@ -17379,7 +17497,7 @@ const campanhaLocal=(()=>{
    }
    return {name:u.name,melhoria:u.melhoria??null,pistaAda:k===0&&!!d.pistaAda,equip,trilha:u.trilha??undefined,vigor:d.vigor,nivel:curvaAndar(d.andar).nivel}
   })
-  return {cena,grupo,mochila:d.mochila.map(lerItem)}
+  return {cena,grupo,legado05:d.andar===5&&d.estratoII===undefined,mochila:d.mochila.map(lerItem)}
  }
  function valido(texto){
   try{return decodificar(texto)}catch{return null}
@@ -17389,7 +17507,7 @@ const campanhaLocal=(()=>{
   carregarAndar(d.cena.numero-1,d.grupo,'retomada')
  }
  function gravar(){
-  if(!ativa||treino||andarAtual<1||andarAtual>4)return
+  if(!ativa||treino||andarAtual<1||andarAtual>=andares.length)return
   entrada=capturar()
   persistir()
  }
@@ -17435,11 +17553,18 @@ const campanhaLocal=(()=>{
   entrada=valido(ultimo)?ultimo:anterior
   ativa=true
  }
+ function migrar05(dados){
+  if(!dados?.legado05)return
+  inventario=dados.mochila;itemSelecionadoIdx=0;inventarioAberto=false
+  carregarAndar(5,dados.grupo,'escada')
+  ativa=true
+  gravar()
+ }
  function nova(){
   ativa=true
   gravar()
  }
- return {consultar,continuar,nova,gravar,gravarMelhoria,isolar(){ativa=false;entrada=null},
+ return {consultar,continuar,migrar05,nova,gravar,gravarMelhoria,isolar(){ativa=false;entrada=null},
   get ativa(){return ativa},
   reiniciar(){
    if(!ativa||treino||!entrada)return false
@@ -17641,6 +17766,7 @@ const menuJogo=(()=>{
  }
  function principal(){
   pagina('acoesMenu',inicio?'':end||'Jogo pausado')
+  id('migrar05').hidden=!inicio||!registro?.dados?.legado05
   nova.hidden=!inicio
   titulo.hidden=reiniciar.hidden=inicio
   continuar.hidden=inicio?!registro.dados&&!registro.existe:!!end
@@ -17726,6 +17852,10 @@ const menuJogo=(()=>{
   if(inicio&&registro.dados)campanhaLocal.continuar(registro.dados)
   fechar()
  }
+ id('migrar05').onclick=()=>pedir(id('migrar05'),'A versão anterior só registrava a entrada do 05. Avance se já venceu o Carcereiro. Você levará os itens e as melhorias salvos e passará a continuar no 06.',()=>{
+  campanhaLocal.migrar05(registro.dados)
+  fechar()
+ })
  nova.onclick=()=>{
   const comecar=()=>{
    if(!registro.indisponivel)campanhaLocal.nova()
