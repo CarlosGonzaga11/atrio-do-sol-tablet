@@ -4346,7 +4346,7 @@ function invalidarCacheVisual(u){
 }
 function area(t){
 if(pick<0||!t)return []
-if(pick>=8)return podeMirarEquipe(t)?[t]:[]
+if(pick>=8)return areaEquipe(t)
 let a=hero.t,di=Math.sign(t.i-a.i),dj=Math.sign(t.j-a.j)
 const alturas=elevacoes.length>0
 return engine.patterns[pick+1].map(([f,s])=>{
@@ -5193,6 +5193,7 @@ function usarPorta(p=acaoPorta()){
     ['Maren','Um recado? Lira, quero ver aquela parede.']
    ])
   }
+  campanhaLocal.explorarXP('resgate.'+p.resgate)
   informar(p.resgate+' livre'+(treino?'':'  •  +1 poção de cura'))
  }
  if(p.coletada&&!p.secreta&&!p.mecanica&&!p.destrancada)return girarChave(p.nome,abrir)
@@ -5378,6 +5379,7 @@ function descobrirSalas(perto){
  const s=exploracao?.salas.find(s=>!s.aberta&&perto.has(s.pista)&&(!s.hidraulica||hero.mergulho))
  if(!s)return ''
  s.aberta=true
+ campanhaLocal.explorarXP('segredo.'+exploracao.salas.indexOf(s))
  for(const t of s.casas)exploracao.fechadas.delete(t)
  atualizarVisao()
  return s.nome+' revelada'
@@ -9232,6 +9234,7 @@ function temPA(n=1){return treino||hero.ap>=n}
 function cobrarPA(n=1){if(!treino)hero.ap=Math.max(0,hero.ap-n);ultimoPainel=''}
 // Mesma passagem de vez de play(): outro herói com PA ou o turno inimigo.
 function encerrarAcao(){
+ campanhaLocal.conferirXP()
  ultimoPainel=''
  if(treino){
   // Heróis não morrem no treino. Nada a passar adiante.
@@ -9446,7 +9449,7 @@ function destrancar(alvo,modo){
 }
 function abrirArca(a,violenta=false){
  if(a.aberta)return
- fxSom(violenta?'quebra':'bau');a.aberta=true;a.inicioTampa=tempoJogo.agora()
+ fxSom(violenta?'quebra':'bau');a.aberta=true;campanhaLocal.explorarXP('arca.'+a.t.i+'.'+a.t.j);a.inicioTampa=tempoJogo.agora()
  olhar(hero,a.t)
  deixarVestigio('bau',a.t,a)
  painelOficio={tipo:'ganhos',titulo:a.nome,nota:violenta?'Parte do conteúdo se perdeu com a força':'A tampa range nas dobradiças',itens:a.conteudo,arca:a,inicio:tempoJogo.agora()}
@@ -9789,7 +9792,7 @@ function oficioElementos(visitados){
    if(!f.integridade){
     f.trancada=false;a.violada=true;f.conservacao='danificada'
     a.conteudo=a.conteudo.filter(it=>it.id!=='frasco_vazio'&&it.id!=='madeira_trabalhada')
-    fxSom('bau');a.aberta=true;a.inicioTampa=tempoJogo.agora();deixarVestigio('bau',a.t,a)
+    fxSom('bau');a.aberta=true;campanhaLocal.explorarXP('arca.'+a.t.i+'.'+a.t.j);a.inicioTampa=tempoJogo.agora();deixarVestigio('bau',a.t,a)
     informar(a.nome+'  •  A tampa cedeu ao fogo')
    }
   }
@@ -11164,15 +11167,21 @@ async function resolverGolpeChefe(u){
 const papeisEquipe={
  Noa:[
   {id:'cura',nome:'Luz restauradora',cor:'#8ceabe',alc:3,efeito:'Cura 6 PV e remove veneno',combo:'Alcance 3 • inclui Noa • 2 usos por andar'},
-  {id:'bencao',nome:'Bênção solar',cor:'#ffdb84',alc:3,efeito:'Próximo ataque de um aliado: +3',combo:'O atacante recupera até 3 PV ao acertar nesta rodada'}
+  {id:'bencao',nome:'Bênção solar',cor:'#ffdb84',alc:3,efeito:'Próximo ataque de um aliado: +3',combo:'O atacante recupera até 3 PV ao acertar nesta rodada'},
+  {"id":"aurora","nome":"Raio da aurora","cor":"#fff29a","alc":4,"bonus":1,"efeito":"Dano +1 e recupera 2 PV","combo":"Noa recupera vida ao atacar","ataque":true,"magia":true,"onda":false},
+  {"id":"selo","nome":"Selo solar","cor":"#ffa755","alc":3,"bonus":-2,"efeito":"Área • dano −2 e marca","combo":"Lira, Noa ou Maren ativam a marca","ataque":true,"magia":true,"onda":true}
  ],
  Ivo:[
   {id:'guia',nome:'Flecha-guia',cor:'#91dafa',ataque:true,efeito:'Tiro −2 • marca o inimigo',combo:'Outro herói ganha +3 e ignora a guarda no próximo acerto'},
-  {id:'ruptura',nome:'Tiro de ruptura',cor:'#ffc079',ataque:true,efeito:'Tiro +4 contra uma brecha',combo:'Lira abre a brecha de perto ou Maren usa Martelada'}
+  {id:'ruptura',nome:'Tiro de ruptura',cor:'#ffc079',ataque:true,efeito:'Tiro +4 contra uma brecha',combo:'Lira abre a brecha de perto ou Maren usa Martelada'},
+  {"id":"cometa","nome":"Flecha cometa","cor":"#a4eaff","alc":5,"bonus":2,"efeito":"Dano +2 a longa distância","combo":"Não exige brecha no alvo","ataque":true,"magia":true,"onda":false},
+  {"id":"chuva","nome":"Chuva astral","cor":"#c598ff","alc":4,"bonus":-1,"efeito":"Área • dano −1","combo":"Atinge também as casas vizinhas","ataque":true,"magia":true,"onda":true}
  ],
  Maren:[
   {id:'muralha',nome:'Muralha de ferro',cor:'#84ded5',alc:0,efeito:'Provoca e reduz o dano em 3',combo:'Protege Maren e aliados adjacentes até o próximo turno'},
-  {id:'martelo',nome:'Martelada',cor:'#ffbb84',ataque:true,alc:1,efeito:'Abre brecha e desfaz a guarda',combo:'Desativa a proteção do alvo e libera o tiro de Ivo'}
+  {id:'martelo',nome:'Martelada',cor:'#ffbb84',ataque:true,alc:1,efeito:'Abre brecha e desfaz a guarda',combo:'Desativa a proteção do alvo e libera o tiro de Ivo'},
+  {"id":"fenda","nome":"Fenda rúnica","cor":"#ff945b","alc":3,"bonus":1,"efeito":"Dano +1 e quebra a guarda","combo":"Abre brecha para o tiro de Ivo","ataque":true,"magia":true,"onda":false},
+  {"id":"bastiao","nome":"Abalo de ferro","cor":"#67efda","alc":2,"bonus":-2,"efeito":"Área • dano −2 e muralha","combo":"Protege aliados junto a Maren","ataque":true,"magia":true,"onda":true}
  ]
 }
 const poderEquipe=(i=pick)=>i>=8?papeisEquipe[hero.name]?.[i-8]:null
@@ -11183,6 +11192,7 @@ function podeMirarEquipe(t,h=poderEquipe()){
  if(!t||!h||!emVista(t))return false
  const v=at(t)
  if(!v?.hp)return false
+ if(h.magia)return v.evil&&dist(hero.t,t)<=h.alc&&raioLivre(hero.t,t,true)
  if(h.ataque)return v.evil&&(!h.alc||dist(hero.t,t)<=h.alc)&&
   (h.id!=='ruptura'||v.brecha===round)&&line(hero,t)
  if(v.evil||dist(hero.t,t)>h.alc||!raioLivre(hero.t,t,true))return false
@@ -11225,7 +11235,7 @@ function defesaFormacao(u,v){
 function bonusEquipe(u,v){
  if(u.evil)return -forcaMuralha(v)
  const id=u.tecnica||(u===hero&&poderEquipe()?.id)
- return bonusTalento(u,v)+(id==='guia'?-2:id==='ruptura'?4:0)+(usaMarca(u,v)?3+(v.potenciaMarca||0):0)+(u.bencao===round?3+(u.potenciaBencao||0):0)
+ return (papeisEquipe[u.name]?.find(h=>h.id===id)?.bonus||0)+bonusTalento(u,v)+(id==='guia'?-2:id==='ruptura'?4:0)+(usaMarca(u,v)?3+(v.potenciaMarca||0):0)+(u.bencao===round?3+(u.potenciaBencao||0):0)
 }
 function combinarAcerto(g,v){
  const u=g.u
@@ -11256,12 +11266,76 @@ function comboAtual(u,h){
  return h.id==='guia'?h.combo.replace('+3','+'+(3+talento(u,0))):h.combo
 }
 function curaEfetiva(u,v){return Math.min(v.max-v.hp,6+talento(u,0))}
+// As magias têm alcance próprio e podem ser lançadas na diagonal.
+function areaEquipe(t,h=poderEquipe()){
+ if(!podeMirarEquipe(t,h))return []
+ if(!h.onda)return [t]
+ return [t,...t.viz.filter(b=>emVista(b)&&raioLivre(t,b,true))]
+}
+let feiticoGrupo=null
+async function conjurarEquipe(u,h,t){
+ const casas=areaEquipe(t,h)
+ const alvos=foes(u).filter(v=>corpoDe(v).some(b=>casas.includes(b)))
+ const g={u,m:{color:h.cor},time:tempoJogo.agora()}
+ const efeito=feiticoGrupo={u,h,t,casas,inicio:g.time,epoch}
+ u.tecnica=h.id
+ u.face=Math.round(facing(u.t,t)*4/Math.PI)
+ try{
+  fxSom('energia')
+  emitirSom('magia',u.t)
+  await sleep(260)
+  efeito.impacto=tempoJogo.agora()
+  fxSom(h.onda?'bloqueio':'escudo')
+  for(const v of alvos){
+   if(!v.hp)continue
+   if(cenaAtual.vigilancia)perceber(v,u)
+   registrarAcerto(g,v,damage(u,v))
+   if(v.hp&&h.id==='selo')v.marcaIvo=round,v.potenciaMarca=0
+   if(v.hp&&h.id==='fenda')v.brecha=v.quebrado=round
+  }
+  if(g.bencaoUsada)u.bencao=0
+  if(h.id==='aurora')u.hp=Math.min(u.max,u.hp+2)
+  if(h.id==='bastiao')u.muralha=round
+  informar(h.nome+'  •  '+alvos.length+(alvos.length===1?' alvo':' alvos'))
+  await sleep(330+(g.pausa||0))
+ }finally{
+  delete u.tecnica
+  if(feiticoGrupo===efeito)feiticoGrupo=null
+ }
+}
+function desenharFeiticoGrupo(now){
+ const f=feiticoGrupo
+ if(!f||f.epoch!==epoch)return
+ const {u,t,h}=f
+ const q=limitar01((now-f.inicio)/260),p=f.impacto?limitar01((now-f.impacto)/330):0
+ c.save()
+ c.strokeStyle=h.cor;c.lineWidth=3
+ if(!f.impacto){
+  const x=u.t.x+(t.x-u.t.x)*q,y=u.t.y-46+(t.y-u.t.y)*q
+  if(!movimentoReduzido.matches){
+   c.beginPath();c.moveTo(u.t.x,u.t.y-46);c.lineTo(x,y);c.stroke()
+   circle(x,y,10,h.cor);circle(x,y,5,'white')
+  }
+ }else{
+  c.globalAlpha=1-p
+  for(const b of f.casas){
+   const r=movimentoReduzido.matches?22:10+30*p
+   c.beginPath();c.ellipse(b.x,b.y-8,r,r*.55,0,0,Math.PI*2);c.stroke()
+   if(!movimentoReduzido.matches)for(let i=0;i<6;i++){
+    const a=i*Math.PI/3
+    circle(b.x+Math.cos(a)*r,b.y-12+Math.sin(a)*r*.55-p*44,3,h.cor)
+   }
+  }
+ }
+ c.restore()
+}
 function executarEquipe(){
  const h=poderEquipe(),u=hero,t=locked
  if(!h||busy||end||!u.hp||!u.ap||!disponivelEquipe(u,h)||!podeMirarEquipe(t,h))return
  const v=at(t)
  return play(null,null,false,null,null,null,{async executar(){
   if(!treino)u['usou_'+h.id]=round
+  if(h.magia)return conjurarEquipe(u,h,t)
   if(h.ataque){
    u.tecnica=h.id
    try{await act(u,null,v)}finally{delete u.tecnica}
@@ -11299,24 +11373,26 @@ function dicaEquipe(u){
  if(u.evil&&escolta(u))return 'Escolta • afaste a guarda ou use Ivo e outro herói'
  if(u.evil&&u.quebrado!==round&&coberturaVigia(u))return 'Vigia adjacente • −2 contra ataques à distância'
  if(!u.evil&&u.name==='Lira')return 'Acerte de perto para abrir uma brecha para Ivo'
- if(!u.evil&&papeisEquipe[u.name])return 'Habilidades 1 e 2 • escolha um alvo e confirme'
+ if(!u.evil&&papeisEquipe[u.name])return 'Habilidades 1 a 4 • escolha um alvo e confirme'
  return ''
 }
 function painelEquipe(){
  const lista=papeisEquipe[hero.name]
  if(!lista)return
  for(const [i,h] of lista.entries()){
-  const x=8+i*636,ativo=pick===8+i,pronto=disponivelEquipe(hero,h)
-  rect(x,805,628,101,ativo?'#354961':'#202d40')
-  rect(x,805,4,101,pronto?h.cor:'#687282')
-  label((i+1)+'   '+h.nome,x+20,833,20,pronto?h.cor:'#adb5c3','Arial')
-  const usos=h.id==='cura'&&!treino?'  •  '+(2-(hero.curas||0))+'/2':''
-  label((treino?'Livre':pronto?'1 PA  •  1× por rodada':h.id==='cura'&&hero.curas>=2?'Esgotada':'Usada')+usos,x+604,832,15,gold,'Arial','right')
-  label(efeitoAtual(hero,h),x+20,861,17,'#fff','Arial')
-  label(comboAtual(hero,h),x+20,889,15,'#c5d5e7','Arial')
+  const x=5+i*318,ativo=pick===8+i,pronto=disponivelEquipe(hero,h)
+  rect(x,804,313,103,ativo?'#354961':'#202d40')
+  rect(x,804,313,4,pronto?h.cor:'#687282')
+  const usos=h.id==='cura'&&!treino?' · '+(2-(hero.curas||0))+'/2':''
+  label((i+1)+'   '+h.nome,x+10,831,19,pronto?h.cor:'#adb5c3','Arial')
+  label(treino?'Livre':pronto?'1 PA · Alcance '+(h.alc??hero.range)+usos:h.id==='cura'&&hero.curas>=2?'Esgotada':'Usada nesta rodada',x+10,853,15,gold,'Arial')
+  for(const [j,texto] of [efeitoAtual(hero,h),comboAtual(hero,h)].entries()){
+   c.font='15px Arial'
+   label(texto,x+10,876+j*20,Math.min(15,15*293/c.measureText(texto).width),j?'#c5d5e7':'white','Arial')
+  }
  }
 }
-// A campanha concede níveis pelo piso alcançado, sem XP por abates ou invocações.
+// Referência da rota rápida e dos saltos de teste. A sessão pode antecipar o nível por XP.
 function curvaAndar(n){
  const andar=Number.isInteger(n)&&n>=1&&n<=30?n:1
  const ganhos=Math.floor(andar/3)
@@ -11488,9 +11564,17 @@ function painelEvolucao(){
  const p=progressoAtual(),u=hero,lista=trilhas[u.name]
  label('CAMPANHA   /   ANDAR '+String(p.andar).padStart(2,'0'),270,213,15,blue,'Arial')
  const ultimo=andares.at(-1).numero,proximo=p.nivel*3
+ const xp=campanhaLocal.painelXP(tempoJogo.agora())
  label('Nível '+u.nivel,1006,213,17,gold,'Arial','right')
+ if(xp){
+  rect(270,230,738,8,'#34445b')
+  rect(270,230,738*xp.fracao,8,gold)
+  const livres=u.nivel-1-Number(u.trilha!=null)
+  label(xp.texto+'   ·   Pontos livres: '+livres+'   ·   Exploração: '+xp.extras+'/10 XP',270,266,16,'white','Arial')
+ }else{
  for(let i=0;i<ultimo;i++)rect(270+i*738/ultimo,230,738/ultimo-4,8,i<p.andar?gold:'#34445b')
  label(proximo>ultimo?'Nível máximo deste capítulo':('Próximo nível no andar '+proximo+'   ·   +1 PV'+(curvaAndar(proximo).ataque>p.ataque?' e +1 ATQ':'')),270,266,16,'white','Arial')
+ }
  label('ESPECIALIZAÇÃO   /   GRAU '+p.grau+' DE 3',270,315,15,blue,'Arial')
  if(!lista){label('Este personagem ainda não possui especializações.',270,369,16,'white','Arial');return}
  for(const [i,[nome,efeito]] of lista.entries()){
@@ -12494,7 +12578,7 @@ function carregarAndar(indice,heroisAnteriores=null,origem='salto'){
  if(typeof ultimoFundo!=='undefined')ultimoFundo=''
  if(typeof ultimoPainel!=='undefined')ultimoPainel=''
  const subiu=heroisAnteriores?.length&&hero.nivel>heroisAnteriores[0].nivel
- informar(subiu?'Nível '+hero.nivel+'  •  I para ver a evolução':cenaAtual.titulo+'  •  '+cenaAtual.subtitulo)
+ informar(subiu?'Nível '+hero.nivel+'  •  +1 ponto por herói':cenaAtual.titulo+'  •  '+cenaAtual.subtitulo)
  if(typeof iniciarFalasAndar==='function')iniciarFalasAndar()
 }
 // Quantidade de heróis do andar (Maren entra no Andar 03). Os inimigos vêm depois deles no grupo.
@@ -12510,6 +12594,7 @@ function abrirBau(){
 function recolherBau(){
  aberto=true;inicioTampa=tempoJogo.agora()
  fxSom('bau');fxSom('moeda',.42)
+ campanhaLocal.explorarXP('bau')
  const ganhos=cenaAtual.numero===6?[novoItem('cota_ferro'),novoItem('pocao_cura')]:sortearLootBau()
  for(const it of ganhos)inventario.push(it)
  if(treino){informar('Baú aberto  •  +'+ganhos.map(g=>g.nome).join(', '));return}
@@ -12605,6 +12690,7 @@ function explorar(u){
   else{
    const grupoAtual=units.slice(0,herois())
    const seguir=()=>{
+    campanhaLocal.concluirXP()
     if(andarAtual+1>=andares.length){end='Vitória';return}
     carregarAndar(andarAtual+1,grupoAtual,'escada')
     campanhaLocal.gravar()
@@ -12981,7 +13067,7 @@ function caminharTreino(u,path){
    const ang=facing(u.t,b)
    u.face=Math.round(ang*4/Math.PI)
    engine.prepareUnit(ang,-1,equipVisual(u))
-   fx={u,b,time,dur:duracaoPasso(u.t,b)*(u.evil?gestoDe(u).passo/430:1)}
+   fx={u,b,time,dur:modoTablet&&u.evil&&!aVista(u)&&!emVista(b)?40:duracaoPasso(u.t,b)*(u.evil?gestoDe(u).passo/430:1)}
    programarPasso(fx)
   }
   iniciar(path[0],tempoJogo.agora())
@@ -13006,7 +13092,18 @@ function caminharTreino(u,path){
 // O relógio só avança depois de um quadro realmente desenhado.
 function faseDoGolpe(g,limite){
  if(g.somAtaque&&limite===240)programarGolpe(g)
- return new Promise(resolve=>{g.limite=limite;g.continuar=resolve;g.origemFase=g.relogio;g.inicioFase=limite===240&&g.aoContato?g.time:tempoJogo.agora()})
+ return new Promise(resolve=>{
+  g.limite=limite;g.origemFase=g.relogio
+  g.inicioFase=limite===240&&g.aoContato?g.time:tempoJogo.agora()
+  // A pintura pode ser suspensa no tablet. O relógio respeita pausa e reinício.
+  const cancelar=modoTablet?tempoJogo.depois(()=>{
+   if(fx!==g||!g.continuar)return
+   g.relogio=limite
+   resolverContato(g,tempoJogo.agora())
+   quadroDoGolpe(tempoJogo.agora())
+  },Math.max(1500,(g.dur||g.arte?.preparo||g.arte?.retorno||0)+600)):null
+  g.continuar=()=>{cancelar?.();resolve()}
+ })
 }
 // Resolver antes da pintura, inclusive se um quadro ultrapassar a marca.
 function resolverContato(g,agora,concluido=false){
@@ -13149,8 +13246,23 @@ else{
 if(fx?.bencaoUsada)u.bencao=0
 fx=null;if(!treino)u.ap--
 if(units.some(ehColosso))await assentarColosso()}
+function pisoLivre(){
+ return !treino&&cenaAtual.numero>=2&&!units.some(u=>u.evil&&u.hp)
+}
+function passarHeroi(){
+ if(busy||end||treino)return
+ const vivos=aliadosVivos(),i=vivos.indexOf(hero)
+ const ordem=vivos.slice(i+1).concat(vivos.slice(0,i))
+ const outro=ordem.find(u=>u.ap>0)
+ if(!outro)return play(null,null,true)
+ hero.ap=0
+ hero=outro
+ cancel();foco(hero.t)
+ informar(hero.name+'  •  '+hero.ap+' PA')
+}
 async function play(path,v,pass=false,desarme=null,pedra=null,estrutura=null,acao=null){
 busy=true;parar=false
+const livre=pisoLivre(),ator=hero
 if(acao){
  const alterou=(cancel(),await acao.executar())
  if(!treino&&alterou!==0)hero.ap--
@@ -13159,6 +13271,7 @@ else if(estrutura){cancel();await acionarEstrutura(estrutura);if(!treino)hero.ap
 else if(pedra){cancel();await arremessar(pedra)}
 else if(desarme){await contatoGrupo(desarme.t,'baixo',()=>neutralizar(desarme));if(!treino)hero.ap--}
 else if(!pass)await act(hero,path,v)
+if(path&&livre&&ator.hp&&ator===hero&&pisoLivre())ator.ap++
 if(units.some(ehColosso))await assentarColosso()
 cancel()
 acao?.depois?.()
@@ -13171,6 +13284,8 @@ if(treino){
  return
 }
 alertar()
+campanhaLocal.conferirXP()
+if(!pass&&!livre&&pisoLivre())for(const aliado of aliadosVivos())aliado.ap=2
 if(end){busy=false;return}
 const proximo=aliadosVivos().find(u=>u.ap>0)
 if(!aliadosVivos().length)end='Derrota'
@@ -13211,6 +13326,7 @@ if(!aliadosVivos().length){end='Derrota';break}
 if(!end){passarVeneno();turnoElementos();if(units.some(ehColosso))await assentarColosso()}
 if(!aliadosVivos().length)end='Derrota'
 atualizarOssos(true)
+campanhaLocal.conferirXP()
 round++;units.forEach(u=>u.ap=2);hero=aliadosVivos()[0]||hero
 }
 focoAcao(hero.t);busy=false}
@@ -14034,8 +14150,8 @@ if(x>=6&&x<218&&y>=392&&y<426){
 if(x<220&&y>=269&&y<305)return alternarTreino()
 if(x>1190&&y<80||end)return menuJogo.pausar()
 if(x<220&&y>=238&&y<269){alternarEfeitos();return}
-if(y>=800){choose(papeisEquipe[hero.name]?(x<640?0:1):Math.floor(x/320)+(y>=856?4:0));return}
-if(y>709&&x>1030){if(pick>=0)return locked?cast():cancel();return treino?alternarTreino():play(null,null,true)}
+if(y>=800){choose(papeisEquipe[hero.name]?Math.floor(x/320):Math.floor(x/320)+(y>=856?4:0));return}
+if(y>709&&x>1030){if(pick>=0)return locked?cast():cancel();return treino?alternarTreino():passarHeroi()}
 if(y>709&&x<8+herois()*(herois()>3?58:70)){let u=units.slice(0,herois())[Math.floor(x/(herois()>3?58:70))];if(u?.hp&&u.ap){hero=u;foco(u.t);cancel()};return}
 if(y<85)return
 if(x<222&&y<242){
@@ -14786,7 +14902,7 @@ if(miraPedra){
 }
 if(pick>=8&&podeMirarEquipe(t))diamond(t,'#49dbc455',poderEquipe().cor,3,63)
 if(pick>=0&&pick<8&&line(hero,t))diamond(t,'#007fa790',blue,2,63)
-if(pick>=8&&!poderEquipe().ataque&&cells.includes(t))diamond(t,'#58da9966','#c6ffe5',4,60)
+if(pick>=8&&cells.includes(t))diamond(t,'#58da9966','#c6ffe5',4,60)
 else if(cells.includes(t))diamond(t,at(t)?.evil||objetoInteiro(t)?'#cf244bca':'#f98222c9',gold,3,63)
 if(pick>=0&&t===aim)diamond(t,'#ffffff15','#fff',4,55)
 if(modoTablet&&pick<0&&!treino&&m.has(t)&&t!==hero.t&&t!==hover){
@@ -15072,6 +15188,7 @@ else if(fx?.m)especialVFX(fx,segundos,false)
 if(fx?.v&&!fx.m)cenaAtaque(fx,tempoCena(now))
 mostrarMarcaCaminho()
 mostrarOssos()
+desenharFeiticoGrupo(now)
 brilhoCombate(now)
 c.restore()
 c.restore()
@@ -15138,7 +15255,8 @@ painelDefesa()
 painelEstruturas()
 painelAlturas()
 painelFisica()
-const estadoPainel=[visaoNivel,hover?.z,!!pega,miraPedra,hero.agachado,at(hover)?.ativo,at(hover)?.face,risco?.nome,perto?.nome,area(aim).some(conhecida),quebradas.size,aim?.x,aim?.y,treino,round,hero.name,hero.ap,hero.hp,pick,locked?.x,locked?.y,hits.length,busy,end,now<ate?aviso:'',hover?.x,hover?.y,skills.length,...units.flatMap(u=>[u.hp,u.ap,u.t.x,u.t.y])].join('/')
+const xpHUD=campanhaLocal.painelXP(now)
+const estadoPainel=[xpHUD?.texto,visaoNivel,hover?.z,!!pega,miraPedra,hero.agachado,at(hover)?.ativo,at(hover)?.face,risco?.nome,perto?.nome,area(aim).some(conhecida),quebradas.size,aim?.x,aim?.y,treino,round,hero.name,hero.ap,hero.hp,pick,locked?.x,locked?.y,hits.length,busy,end,now<ate?aviso:'',hover?.x,hover?.y,skills.length,...units.flatMap(u=>[u.hp,u.ap,u.t.x,u.t.y])].join('/')
 if(cenaAtual.furtividade){
  for(const [y,ativo,nome] of [[550,hero.agachado,hero.agachado?'C  ·  Agachado':'C  ·  Agachar'],[586,miraPedra,miraPedra?'G  ·  Cancelar mira':'G  ·  Jogar pedra']]){
   rect(6,y,212,34,ativo?gold:ink)
@@ -15200,7 +15318,12 @@ let v=at(hover)
 if(!v?.evil)v=hero
 // nome comprido encolhe para não passar por cima do texto ao lado
 const ficha=v.name+'   '+v.hp+'/'+v.max+' PV';c.font='25px Georgia';label(ficha,244,746,Math.min(25,25*272/c.measureText(ficha).width))
-label(v.evil?'ATQ '+v.pow+'  •  Alcance '+v.range:treino?'PA ilimitados':hero.ap+' PA   /   ATQ '+hero.pow+'   /   Alcance '+hero.range,245,774,16,v.evil?red:blue,'Arial')
+if(xpHUD){
+ rect(244,783,260,5,'#394458')
+ rect(244,783,260*xpHUD.fracao,5,gold)
+ label(xpHUD.texto,244,722,15,gold,'Arial')
+}
+label(v.evil?'ATQ '+v.pow+'  •  Alcance '+v.range:treino?'PA ilimitados':pisoLivre()?'Área livre · Vá à saída com um herói':hero.ap+' PA   /   ATQ '+hero.pow+'   /   Alcance '+hero.range,245,774,16,v.evil?red:blue,'Arial')
 if(pick>=8){
  const poder=poderEquipe(),alvo=at(locked||aim)
  label(poder.nome+(alvo?'  ·  '+alvo.name:'')+(alvo&&poder.id==='cura'?'  +'+curaEfetiva(hero,alvo)+' PV':''),532,743,18,poder.cor)
@@ -15230,7 +15353,7 @@ label((treino?'Livre  ·  ':'1 PA  ·  ')+shapes[i]+'  ·  Alc. '+m.range+'  · 
 c.globalAlpha=1}
 if(hero!==units[0]){rect(0,800,1280,112,'#111826ee');label(treino?'Selecione o retrato de '+units[0].name+' para lançar magias.':'Os oito especiais pertencem a '+units[0].name+'. Selecione o primeiro retrato quando '+(units[0].name==='Lira'?'ela':'ele')+' tiver PA.',640,862,20,gold,'Georgia','center')}
 }
-rect(1041,725,215,56,gold);label(busy?'Aguarde…':pick<0?(treino?'Voltar à partida':'Encerrar turno   ›'):locked?'Confirmar':'Cancelar',1148,761,21,ink,'Georgia','center')
+rect(1041,725,215,56,gold);label(busy==='enemy'?'Inimigos…':busy?'Aguarde…':pick<0?(treino?'Voltar à partida':aliadosVivos().some(u=>u!==hero&&u.ap>0)?'Passar vez   ›':'Encerrar rodada'):locked?'Confirmar':'Cancelar',1148,761,21,ink,'Georgia','center')
 if(end){rect(0,706,1280,206,ink);label(end==='Vitória'?cenaAtual.titulo.replace('ANDAR','Andar')+' concluído':end,640,799,48,gold,'Georgia','center');label('Clique para abrir o menu',640,850,21,'white','Arial','center')}
 c=anterior
 }
@@ -17498,6 +17621,7 @@ iniciarHidro()
 // habilidades são reconstruídos pelas mesmas regras usadas na escada.
 const campanhaLocal=(()=>{
  const chave='mare.campanha.v1',reserva=chave+'.anterior'
+ const arquivo=chave+'.original-v1'
  const janela=document.getElementById('retomar'),aviso=document.getElementById('avisoSave')
  let ativa=false,entrada=null,ultimo=null,anterior=null,temporizador
  function avisar(texto,erro=false){
@@ -17532,16 +17656,99 @@ const campanhaLocal=(()=>{
   }
   return it
  }
+ // E3.2: os conjuntos básicos continuam definidos pelo combate. Só os
+ // desbloqueios adicionais entram em habilidades quando o catálogo for lançado.
+ const ids=new Map([['Lira','lira'],['Noa','noa'],['Ivo','ivo'],['Maren','maren']])
+ const nivelXP=xp=>xp<100?1:2+Math.floor((xp-100)/300)
+ // Os pagamentos pertencem à tentativa atual. Só o total da entrada cruza a escada.
+ let sessao=null
+ function iniciarXP(xp){
+  sessao={xp,andar:cenaAtual.numero,fontes:new Set(),extras:0,
+   inimigos:units.filter(u=>u.evil),ganho:0,ate:0}
+ }
+ function pagar(fonte,valor,extra=false){
+  const s=sessao
+  if(!ativa||treino||!s||s.andar!==cenaAtual.numero||s.fontes.has(fonte)||extra&&s.extras>=10)return
+  s.fontes.add(fonte)
+  if(extra)s.extras+=valor
+  const antes=s.xp
+  s.xp=Math.min(2800,s.xp+valor)
+  const agora=tempoJogo.agora()
+  s.ganho=(agora<s.ate?s.ganho:0)+s.xp-antes
+  s.ate=agora+3200
+  const nivel=nivelXP(s.xp)
+  if(nivel>hero.nivel&&fonte!=='saida'){
+   for(const u of units.slice(0,herois())){
+    const a=curvaAndar(u.nivel*3),b=curvaAndar(nivel*3)
+    u.baseMax+=b.pv-a.pv
+    u.basePow+=b.ataque-a.ataque
+    u.nivel=nivel
+    recalcularAtributos(u)
+    if(u.hp)u.hp=Math.min(u.max,u.hp+b.pv-a.pv)
+   }
+   fxSom('cura')
+   informar('Nível '+nivel+'  •  +1 ponto por herói')
+  }
+ }
+ function explorarXP(id){pagar('extra.'+id,5,true)}
+ function conferirXP(){
+  const s=sessao
+  if(!ativa||treino||!s||s.andar!==cenaAtual.numero)return
+  for(const sala of new Set(s.inimigos.map(u=>u.sala))){
+   const grupo=s.inimigos.filter(u=>u.sala===sala)
+   const limpa=grupo.every(u=>!u.hp)
+   if(cenaAtual.obrigatorios.includes(sala)){
+    if(grupo.some(u=>!u.hp))pagar('combate.'+sala,15)
+    if(limpa)pagar('objetivo.'+sala,25)
+   }else if(limpa)explorarXP('sala.'+sala)
+  }
+ }
+ function concluirXP(){
+  conferirXP()
+  pagar('saida',20)
+ }
+ function painelXP(now){
+  if(!ativa||treino||!sessao)return null
+  const {xp,ganho,ate}=sessao,n=nivelXP(xp)
+  const inicio=n===1?0:100+(n-2)*300,fim=n===1?100:inicio+300
+  return {extras:sessao.extras,fracao:(xp-inicio)/(fim-inicio),texto:'Nv. '+n+'   '+xp+'/'+fim+' XP'+(now<ate?'   +'+ganho:'')}
+ }
+ function progressao(d,xp){
+  const pisos=d.andar-2
+  verificar(Number.isInteger(xp)&&xp%5===0&&xp>=100*pisos&&xp<=Math.min(2800,110*pisos))
+  const nivel=nivelXP(xp)
+  const herois=d.grupo.map(u=>{
+   const id=ids.get(u.name)
+   verificar(id)
+   const nos=u.trilha==null?[]:[id+'.'+['a','b'][u.trilha]+'.1']
+   const livres=nivel-1-nos.length
+   verificar(livres>=0)
+   return {id,livres,nos,habilidades:[]}
+  })
+  return {xp,nivel,herois}
+ }
+ // Comparação independente da ordem das propriedades de objetos.
+ function conferir(valor,modelo){
+  if(modelo===null||typeof modelo!=='object')return verificar(valor===modelo)
+  verificar(valor&&typeof valor==='object'&&Array.isArray(valor)===Array.isArray(modelo))
+  verificar(Object.keys(valor).length===Object.keys(modelo).length)
+  for(const k of Object.keys(modelo))conferir(valor[k],modelo[k])
+ }
+ function converter(d,xp=100*(d.andar-2)){
+  return {...d,versao:2,progressao:progressao(d,xp)}
+ }
  function capturar(){
   const grupo=units.slice(0,herois()).map(u=>({
    name:u.name,trilha:u.trilha??null,melhoria:u.melhoria??null,
    equip:Object.fromEntries(SLOTS_EQUIP.map(s=>[s,itemSalvo(u.equip[s])]))
   }))
-  return JSON.stringify({versao:1,estratoII:true,semente:sementeCampanha||undefined,andar:cenaAtual.numero,pistaAda:!!units[0].pistaAda,vigor:hero.vigor,grupo,mochila:inventario.map(itemSalvo)})
+  const d={estratoII:true,semente:sementeCampanha||undefined,andar:cenaAtual.numero,pistaAda:!!units[0].pistaAda,vigor:hero.vigor,grupo,mochila:inventario.map(itemSalvo)}
+  const xp=sessao?.xp??100*(d.andar-2)
+  return JSON.stringify(converter(d,xp))
  }
  function decodificar(texto){
   const d=JSON.parse(texto)
-  verificar(d.versao===1&&Number.isInteger(d.andar)&&d.andar>=2&&d.andar<=andares.length)
+  verificar([1,2].includes(d.versao)&&Number.isInteger(d.andar)&&d.andar>=2&&d.andar<=andares.length)
   verificar(d.semente===undefined||Number.isInteger(d.semente)&&d.semente>0&&d.semente<caminhosCampanha.length)
   const cena=andares[d.andar-1]
   verificar(cena.numero===d.andar&&[0,3].includes(d.vigor))
@@ -17559,7 +17766,10 @@ const campanhaLocal=(()=>{
    }
    return {name:u.name,melhoria:u.melhoria??null,pistaAda:k===0&&!!d.pistaAda,equip,trilha:u.trilha??undefined,vigor:d.vigor,nivel:curvaAndar(d.andar).nivel}
   })
-  return {cena,grupo,semente:d.semente??0,legado05:!d.semente&&d.andar===5&&d.estratoII===undefined,mochila:d.mochila.map(lerItem)}
+  if(d.versao===1)verificar(d.progressao===undefined)
+  const registro=d.versao===1?converter(d):d
+  conferir(registro.progressao,progressao(d,registro.progressao?.xp))
+  return {cena,grupo,registro,semente:d.semente??0,legado05:!d.semente&&d.andar===5&&d.estratoII===undefined,mochila:d.mochila.map(lerItem)}
  }
  function valido(texto){
   try{return decodificar(texto)}catch{return null}
@@ -17568,10 +17778,12 @@ const campanhaLocal=(()=>{
   sementeCampanha=d.semente
   inventario=d.mochila;itemSelecionadoIdx=0;inventarioAberto=false
   carregarAndar(d.cena.numero-1,d.grupo,'retomada')
+  iniciarXP(d.registro.progressao.xp)
  }
  function gravar(){
   if(!ativa||treino||andarAtual<1||andarAtual>=andares.length)return
   entrada=capturar()
+  iniciarXP(JSON.parse(entrada).progressao.xp)
   persistir()
  }
  function gravarMelhoria(u){
@@ -17592,6 +17804,9 @@ const campanhaLocal=(()=>{
     avisar('O registro mudou em outra sessão. Reabra o jogo antes de salvar.',true)
     return
    }
+   // A cópia rotativa pode ser substituída na próxima escada.
+   const origem=valido(ultimo)?ultimo:valido(anterior)?anterior:null
+   if(origem&&JSON.parse(origem).versao===1)localStorage.setItem(arquivo,origem)
    if(ultimo!==entrada&&valido(ultimo)){
     localStorage.setItem(reserva,ultimo)
     anterior=ultimo
@@ -17608,27 +17823,37 @@ const campanhaLocal=(()=>{
    ultimo=localStorage.getItem(chave)
    anterior=localStorage.getItem(reserva)
   }catch{return {indisponivel:true}}
-  const principal=valido(ultimo),dados=principal||valido(anterior)
-  return {existe:ultimo!==null||anterior!==null,dados,recuperada:!principal&&!!dados}
+  const principal=valido(ultimo)
+  let dados=principal||valido(anterior)
+  if(!dados){
+   try{dados=valido(localStorage.getItem(arquivo))}catch{}
+  }
+  return {existe:!!dados||ultimo!==null||anterior!==null,dados,recuperada:!principal&&!!dados}
  }
  function continuar(dados){
   restaurar(dados)
-  entrada=valido(ultimo)?ultimo:anterior
+  entrada=JSON.stringify(dados.registro)
   ativa=true
+  // D4 ainda precisa oferecer a passagem opcional para o 06.
+  if(!dados.legado05&&valido(ultimo)&&JSON.parse(ultimo).versao===1)persistir()
  }
  function migrar05(dados){
   if(!dados?.legado05)return
+  entrada=JSON.stringify(dados.registro)
   sementeCampanha=0
   inventario=dados.mochila;itemSelecionadoIdx=0;inventarioAberto=false
+  sessao=null
   carregarAndar(5,dados.grupo,'escada')
   ativa=true
   gravar()
  }
  function nova(){
+  sessao=null
+  entrada=null
   ativa=true
   gravar()
  }
- return {consultar,continuar,migrar05,nova,gravar,gravarMelhoria,isolar(){sementeCampanha=0;ativa=false;entrada=null},
+ return {explorarXP,conferirXP,concluirXP,painelXP,consultar,continuar,migrar05,nova,gravar,gravarMelhoria,isolar(){sessao=null;sementeCampanha=0;ativa=false;entrada=null},
   get ativa(){return ativa},
   reiniciar(){
    if(!ativa||treino||!entrada)return false
@@ -18096,8 +18321,9 @@ body>#somMare{display:none}
   const alcance=poder?.alc??poder?.range??hero.range
   const alvo=pick>=0?at(locked||aim):null
   texto(nome,hero.name+' · '+hero.hp+'/'+hero.max+' PV')
-  texto(dados,(treino?'PA livres':hero.ap+' PA')+' · Alcance '+alcance)
-  texto(dica,end|| (inventarioAberto?'Mochila · Cancelar para voltar':dialogo?'Confirmar para avançar':busy?'Aguarde…':
+  const xp=campanhaLocal.painelXP(tempoJogo.agora())
+  texto(dados,(treino?'PA livres':pisoLivre()?'Passos livres':hero.ap+' PA')+' · Alcance '+alcance+(xp?' · '+xp.texto:''))
+  texto(dica,end|| (inventarioAberto?'Mochila · Cancelar para voltar':dialogo?'Confirmar para avançar':busy==='enemy'?'Turno dos inimigos':busy?'Aguarde…':
    poder?(poder.nome||poder.name)+(treino?' · Livre':' · 1 PA')+' · '+(locked?'Mira fixa':aim?'Mira':'Sem alvo')+(alvo?' em '+alvo.name:''):
    'Ponto para mover · Espadas para atacar'))
  }
