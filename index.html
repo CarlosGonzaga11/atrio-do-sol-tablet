@@ -14471,6 +14471,7 @@ let cenaGuardada='',validadeCena=0
 const fundoAcao=document.createElement('canvas')
 fundoAcao.width=1280;fundoAcao.height=706
 function frame(now){
+ window.atualizarHUDTablet?.()
  mixJogo(now)
  indiceRecorte=indiceAgua=0
  // Não armazenar poses ou setores vazios enquanto o navegador restaura o desenho.
@@ -14584,7 +14585,10 @@ if(pick>=0&&t===aim)diamond(t,'#ffffff15','#fff',4,55)
 if(modoTablet&&pick<0&&!treino&&m.has(t)&&t!==hero.t&&t!==hover){
  if(!conhecida(t))diamond(t,'#8bd8e8a0','#143440aa',1,9)
 }else if(pick<0&&(!modoTablet||treino||t!==hero.t)&&(treino?t===hero.t:m.has(t)))diamond(t,t==hero.t?'#ffdf7766':'#007fa787',t==hero.t?gold:blue,2,64)
-if(pick<0&&(!treino||hover===t)&&at(t)?.evil&&can(hero,at(t)))diamond(t,'#de334485',red,3,64)
+if(pick<0&&(!treino||hover===t)&&at(t)?.evil&&can(hero,at(t))){
+ diamond(t,'#de334485',red,3,64)
+ label('⚔',t.x+39,t.y+9,25,'#fff5cf','Arial','center')
+}
 if(pick<0&&placaParaIsca(t))diamond(t,'#ff9f3355',gold,4,58)
 if(mirasFixas.has(t)){
  diamond(t,'#9f5cff66','#d6a1ff',4,59)
@@ -14998,8 +15002,8 @@ label(skills[pick].name,556,743,21,skills[pick].color)
 label(busy?'Executando magia':tipoMagia(pick)?'Efeito de '+nomesElementos[tipoMagia(pick)]+' na área  •  Esc cancela':area(aim).some(conhecida)?'Magia na placa  •  Desarma sem disparar':area(aim).some(objetoInteiro)?(treino?'Clique para destruir':locked?'Objeto na área  •  Confirme para quebrar':'Objeto na área  •  Clique para fixar a mira'):treino?'Clique em azul ou pressione Enter  •  Esc cancela':locked?hits.length+(hits.length===1?' alvo':' alvos')+' • Confirme ou use Esc para cancelar':hits.length?'Clique na mira para fixar a área • Esc cancela':'Sem inimigos na área • Esc cancela',556,775,16,'white','Arial')
 label('Azul • mira     Laranja • área     Vermelho • atingidos',640,73,14,gold,'Arial','center')
 }else{
-if(!cela)label(corrente?'Se o golpe falhar, o próximo acerto ganha +2 e ignora a guarda':mirasFixas.size?'MIRA DA SENTINELA  •  Saia da casa violeta para evitar +2 de dano':treino?'Espaço · Interagir     •     Y · Ofício     •     Z · Ferramentas     •     PgUp/PgDn · Andar':'Clique no mapa para olhar  •  Roda para zoom  •  Retrato para voltar',640,72,14,gold,'Arial','center')
-label(dicaInteracao(hover)||(miraPedra?(cenaAtual.estruturas?.emboscadas?'Laranja indica pontes e grades com corrente':'Escolha uma casa dourada'):v.evil&&pelasCostas(hero,v)?'Ataque pelas costas  •  '+Math.min(v.hp,damage(hero,v))+' de dano':risco?risco.nome+'  •  '+risco.info:v.evil?(can(hero,v)?'Clique para atacar  •  '+Math.min(v.hp,damage(hero,v))+' de dano':'Fora de alcance'):treino?'Clique no piso ou segure WASD  •  Esc para parar':'Azul para mover   •   Vermelho para atacar'),529,746,16,'white','Arial')
+if(!cela)label(corrente?'Se o golpe falhar, o próximo acerto ganha +2 e ignora a guarda':mirasFixas.size?'MIRA DA SENTINELA  •  Saia da casa violeta para evitar +2 de dano':treino?'Espaço · Interagir     •     Y · Ofício     •     Z · Ferramentas     •     PgUp/PgDn · Andar':modoTablet?'Toque no mapa para olhar  •  Pinça para zoom  •  Retrato para voltar':'Clique no mapa para olhar  •  Roda para zoom  •  Retrato para voltar',640,72,14,gold,'Arial','center')
+label(dicaInteracao(hover)||(miraPedra?(cenaAtual.estruturas?.emboscadas?'Laranja indica pontes e grades com corrente':'Escolha uma casa dourada'):v.evil&&pelasCostas(hero,v)?'Ataque pelas costas  •  '+Math.min(v.hp,damage(hero,v))+' de dano':risco?risco.nome+'  •  '+risco.info:v.evil?(can(hero,v)?'Clique para atacar  •  '+Math.min(v.hp,damage(hero,v))+' de dano':'Fora de alcance'):treino?'Clique no piso ou segure WASD  •  Esc para parar':modoTablet?'Ponto para mover   •   Espadas para atacar':'Losango para mover   •   Espadas para atacar'),529,746,16,'white','Arial')
 const memoria=v.evil&&!miraPedra&&(resumoMemoria(v)||perfilIsca(v)?.dica)
 label((!miraPedra&&!risco&&dicaEquipe(v))||(!miraPedra&&v.evil&&(!v.papel||v.ativo)&&dicaTatica(v))||memoria||(v.papel&&!miraPedra?funcoesGuarda[v.papel]:miraPedra?'Esc cancela  •  Alcance '+cenaAtual.furtividade.arremesso+(treino?'':'  •  1 PA'):hero.agachado?'Passos silenciosos  •  Evite o campo de visão':risco?'Desarme com E ao lado ou acerte a placa com uma magia':treino?units[0].name+'  •  Magias de 1 a 8, também em casas vazias':(modoTablet?'Até 3 passos com curvas  •  Especiais de ':'Movimento em linha reta  •  Especiais de ')+units[0].name+' abaixo (1 a 8)'),556,775,15,gold,'Arial')
 }
@@ -17764,17 +17768,144 @@ menuJogo.iniciar()
 </script>
 
 <style>
-body{grid-template-rows:minmax(0,1fr) auto;overflow:hidden;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
-canvas{width:min(100vw,calc((100dvh - 58px - env(safe-area-inset-bottom)) * 1.4035));touch-action:none}
-#barra{width:100%;box-sizing:border-box;display:flex;gap:5px;overflow-x:auto;padding:5px 8px calc(5px + env(safe-area-inset-bottom));background:#101925;scrollbar-width:none}
-#barra button{flex:1 0 auto;min-width:46px;height:48px;background:#263649;border:1px solid #96754b;border-radius:7px;color:#ffe4ae;font:bold 15px system-ui;touch-action:manipulation}
-#barra button:active{background:#835c35}
-#carregando{z-index:2}
+body{box-sizing:border-box;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);grid-template: minmax(0,1fr) auto / minmax(0,1fr);overflow:hidden;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;background:#0b131e}
+#campoTablet{width:100%;height:100%;display:grid;place-items:center;container-type:size;position:relative}
+#campoTablet>canvas,#campoTablet>#aula02{grid-area:1/1;width:min(100cqw,140.35cqh);height:auto;position:relative;inset:auto;margin:0;touch-action:none}
+#campoTablet #guia02{font-size:clamp(13px,1.55cqw,18px);width:clamp(194px,22%,300px);max-height:72%;overflow:auto;touch-action:pan-y}
+#campoTablet #guia02 button{min-height:40px;font-size:13px}
+#comandos{box-sizing:border-box;width:100%;background:#111e2e;border-top:1px solid #886b45;font:600 15px/1.3 system-ui;color:#fff2d2;padding:6px;display:grid;gap:6px;align-content:center}
+#estadoTablet{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:4px 18px;text-align:center}
+#estadoTablet strong{color:#ffda92}
+#estadoTablet span{color:#acf2ff}
+#barra{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:5px}
+#comandos button{box-sizing:border-box;min-height:46px;min-width:0;margin:0;padding:4px;background:#24394e;border:1px solid #627e96;border-radius:8px;color:#f5f7ff;font:650 clamp(13px,1.28vw,17px)/1.14 system-ui;touch-action:manipulation;overflow-wrap:anywhere;cursor:pointer}
+#barra button[data-key=Enter]{background:#f3cf91;color:#142031;border-color:#ffe5ba}
+#barra button[data-key=Escape]{border-color:#e99a82;color:#ffd2c4}
+#barra button[data-key=aba],#barra #pausar{color:#ffda92;position:static;width:auto;text-align:center}
+#barra button[data-key=mais],#barra button[data-key=menos]{font-size:22px}
+#comandos button:active{background:#79532c;color:white}
+#comandos button:focus-visible{outline:3px solid white;outline-offset:-4px}
+/* O áudio já fica em Pausa > Configurações. */
+body>#somMare{display:none}
+#campoTablet #tema02{font-size:clamp(15px,1.7cqw,22px)}
+#carregando{z-index:20}
+@media(orientation:portrait) and (min-width:600px){
+ #comandos{padding:14px;gap:16px;font-size:18px}
+ #comandos button{min-height:64px;font-size:16px}
+ #barra{grid-template-columns:repeat(5,minmax(0,1fr));gap:9px}
+}
+@media(max-width:940px){#barra{grid-template-columns:repeat(5,minmax(0,1fr))}}
+@media(max-width:510px){#barra{grid-template-columns:repeat(3,minmax(0,1fr))}#comandos{font-size:13px;max-height:48dvh;overflow:auto}}
+@media(min-aspect-ratio:3/2) and (min-width:760px) and (min-height:480px){
+ body{grid-template: minmax(0,1fr) / minmax(0,1fr) clamp(204px,18vw,270px)}
+ #comandos{height:100%;border:0;border-left:1px solid #886b45;padding:10px;gap:14px;overflow:auto;align-content:safe center}
+ #estadoTablet{display:grid;text-align:left;justify-content:stretch;gap:8px}
+ #estadoTablet strong{font: bold 20px Georgia}
+ #barra{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+ #comandos button{min-height:clamp(46px,8dvh,70px);font-size:clamp(13px,1.05vw,16px)}
+}
+#tecnicasTablet{display:none}
+@media(min-width:600px) and (max-aspect-ratio:5/6) and (min-height:960px){
+ #tecnicasTablet{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+ #tecnicasTablet button{background:#162939;text-align:left;padding:6px 9px;font-size:15px}
+ #tecnicasTablet small{display:block;margin-top:4px;color:#acf2ff;font-size:13px}
+ #tecnicasTablet [aria-pressed=true]{border:2px solid #ffda92;background:#46351e}
+ #tecnicasTablet button:disabled{opacity:.6}
+}
 </style>
+<section id="campoTablet" aria-label="Tabuleiro"></section>
+<section id="comandos" aria-label="Controles do jogo">
+<div id="estadoTablet" role="status"><strong></strong><span></span><div></div></div>
+<div id="tecnicasTablet" role="group" aria-label="Habilidades"></div>
 <nav id="barra" aria-label="Comandos"></nav>
+</section>
 <script>
 ;(()=>{
  const barra=document.getElementById('barra')
+ const campo=document.getElementById('campoTablet')
+ campo.append(el,document.getElementById('aula02'))
+ const pausa=document.getElementById('pausar')
+ document.getElementById('comandos').addEventListener('keydown',e=>{
+  if(!e.isTrusted)return
+  if(e.key==='Enter'||e.key===' ')e.stopPropagation()
+ })
+ const [nome,dados,dica]=document.getElementById('estadoTablet').children
+ function texto(no,valor){if(no.textContent!==valor)no.textContent=valor}
+ const tecnicas=document.getElementById('tecnicasTablet')
+ const retrato=matchMedia('(min-width:600px) and (max-aspect-ratio:5/6) and (min-height:960px)')
+ function comando(botao,key){
+  for(const tipo of ['keydown','keyup'])botao.dispatchEvent(new KeyboardEvent(tipo,{key,bubbles:true,cancelable:true}))
+ }
+ let ultimaLista=''
+ function atualizarTecnicas(){
+  if(!retrato.matches){if(ultimaLista)tecnicas.replaceChildren();ultimaLista='';return}
+  const equipe=papeisEquipe[hero.name]
+  const lista=equipe||(hero===units[0]?skills:[])
+  const bloqueio=!!(busy||dialogo||inventarioAberto||end||painelOficio)
+  const assinatura=[hero.name,hero.range,treino,bloqueio,pick,round,lista.length].join('/')
+  if(ultimaLista===assinatura)return
+  ultimaLista=assinatura
+  if(tecnicas.childElementCount!==lista.length){
+   tecnicas.replaceChildren()
+   lista.forEach((_,i)=>{
+    const b=document.createElement('button')
+    b.append(document.createElement('span'),document.createElement('small'))
+    b.onclick=()=>comando(b,String(i+1))
+    tecnicas.append(b)
+   })
+  }
+  lista.forEach((h,i)=>{
+   const b=tecnicas.children[i],ativa=pick===i+(equipe?8:0)
+   b.disabled=bloqueio||!!(equipe&&!disponivelEquipe(hero,h))
+   b.setAttribute('aria-pressed',String(ativa))
+   texto(b.firstChild,(ativa?'✓ ':'')+(h.nome||h.name))
+   texto(b.lastChild,(treino?'Livre':'1 PA')+' · Alcance '+(h.alc??h.range??hero.range))
+  })
+ }
+ window.atualizarHUDTablet=()=>{
+  if(!hero)return
+  atualizarTecnicas()
+  const poder=pick>=8?poderEquipe():pick>=0?skills[pick]:null
+  const alcance=poder?.alc??poder?.range??hero.range
+  const alvo=pick>=0?at(locked||aim):null
+  texto(nome,hero.name+' · '+hero.hp+'/'+hero.max+' PV')
+  texto(dados,(treino?'PA livres':hero.ap+' PA')+' · Alcance '+alcance)
+  texto(dica,end|| (inventarioAberto?'Mochila · Cancelar para voltar':dialogo?'Confirmar para avançar':busy?'Aguarde…':
+   poder?(poder.nome||poder.name)+(treino?' · Livre':' · 1 PA')+' · '+(locked?'Mira fixa':aim?'Mira':'Sem alvo')+(alvo?' em '+alvo.name:''):
+   'Ponto para mover · Espadas para atacar'))
+ }
+ // O navegador pode emitir um clique ao levantar o último dedo.
+ const dedos=new Map()
+ let distancia=0,pinca=false
+ el.addEventListener('pointerdown',e=>{
+  if(e.pointerType!=='touch'){pinca=false;return}
+  if(!dedos.size)pinca=false
+  dedos.set(e.pointerId,e)
+  if(dedos.size===2){
+   pinca=true
+   distancia=separacao()
+  }
+ })
+ function separacao(){
+  const [a,b]=dedos.values()
+  return Math.hypot(a.clientX-b.clientX,a.clientY-b.clientY)
+ }
+ el.addEventListener('pointermove',e=>{
+  if(!dedos.has(e.pointerId))return
+  dedos.set(e.pointerId,e)
+  if(!pinca)return
+  e.stopImmediatePropagation()
+  if(dedos.size!==2||inventarioAberto||dialogo||busy)return
+  const d=separacao()
+  if(Math.abs(d-distancia)>=24){
+   el.dispatchEvent(new WheelEvent('wheel',{deltaY:distancia-d,cancelable:true}))
+   distancia=d
+  }
+ },true)
+ for(const tipo of ['pointerup','pointercancel'])el.addEventListener(tipo,e=>dedos.delete(e.pointerId))
+ el.addEventListener('click',e=>{
+  if(pinca&&e.pointerType!=='mouse'){e.preventDefault();e.stopImmediatePropagation()}
+ },true)
  const abas=[
  [['Interagir',' '],['Investigar','f'],['Desarmar','e'],['Mochila','i'],['Confirmar','Enter'],['Cancelar','Escape'],['−','menos'],['+','mais']],
  [['Agachar','c'],['Pedra','g'],['Porta','r'],['Pegar','k'],['Empurrar','p'],['Altura','u'],['Nível','n'],['Cancelar','Escape']],
@@ -17785,13 +17916,16 @@ canvas{width:min(100vw,calc((100dvh - 58px - env(safe-area-inset-bottom)) * 1.40
   for(const [nome,key] of [[['Mais ›','Outros ›','‹ Voltar'][i],'aba'],...abas[i]]){
    const botao=document.createElement('button')
    botao.textContent=nome
+   botao.dataset.key=key
+   if(key==='mais'||key==='menos')botao.setAttribute('aria-label',key==='mais'?'Ampliar mapa':'Reduzir mapa')
    botao.onclick=()=>{
     if(key==='aba')return mostrar((i+1)%abas.length)
     if(key==='menos'||key==='mais')return el.dispatchEvent(new WheelEvent('wheel',{deltaY:key==='menos'?1:-1,cancelable:true}))
-    for(const tipo of ['keydown','keyup'])botao.dispatchEvent(new KeyboardEvent(tipo,{key,bubbles:true,cancelable:true}))
+    comando(botao,key)
    }
    barra.append(botao)
   }
+  barra.insertBefore(pausa,barra.querySelector('[data-key=Enter]'))
   barra.scrollLeft=0
  }
  mostrar(0)
