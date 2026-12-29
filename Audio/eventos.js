@@ -61,9 +61,12 @@ function mixJogo(now){
 
 // Os tempos dos ataques comuns são os mesmos de cenaAtaque e desenharArte.
 // Se o navegador pular quadros, emite só o último gesto vencido.
+function solturaSom(g){
+ return g.arte?240*.57:g.correntes?150:CORPO_LARGO[g.u.name]?.estalo||100
+}
 function sincronizarSom(g,ms,emitir=fxSom){
  if(g.somAtaque){
-  const soltar=g.arte?240*.57:g.correntes?150:100
+  const soltar=solturaSom(g)
   if(ms<soltar)return
   g.somAtaque=false
   if(g.correntes)emitir('comporta',.55)
@@ -88,7 +91,7 @@ function programarGolpe(g){
  const disparar=atraso=>(k,vol)=>fxSom(k,vol,'efeitos',g.time+atraso)
  if(g.somAtaque){
   const dur=g.animado?(g.arte||gestoDe(g.u)).preparo:240
-  const instante=g.arte?240*.57:g.correntes?150:100
+  const instante=solturaSom(g)
   sincronizarSom(g,instante,disparar(dur*instante/240))
   if(!g.correntes)programarContato(g,g.v,g.d,dur)
  }else if(g.somEspecial!==undefined){

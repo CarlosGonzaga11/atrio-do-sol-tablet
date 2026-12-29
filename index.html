@@ -53,7 +53,7 @@ const tempoJogo=(()=>{
  return {agora,depois,quadro,pausar,retomar,descartar,get pausado(){return parada!==null}}
 })()
 </script>
-<link rel="stylesheet" href="Audio/painel.css"><script src="Audio/banco.js"></script><script src="Audio/relogio.js"></script><script src="Audio/mixer.js"></script><script src="Audio/eventos.js"></script>
+<link rel="stylesheet" href="Audio/painel.css"><script src="Audio/banco.js"></script><script src="Audio/relogio.js"></script><script src="Audio/mixer.js"></script><script src="Audio/eventos.js?v=d2"></script>
 <style>
 #retomar,#retomar *{box-sizing:border-box}
 #retomar{padding:0;border:none;color:#f1e6d2;background:none;font:16px/1.45 Georgia,serif;max-height:100dvh;max-width:100vw}
@@ -11013,9 +11013,10 @@ async function resolverGolpeChefe(u){
  const dano=v=>Math.max(1,u.pow+2-(v.def||0)+bonusEquipe(u,v))
  const animado=aVista(u)&&!movimentoReduzido.matches
  fx={u,v:alvos[0],time:tempoJogo.agora(),d:dano(alvos[0]),correntes:marca.linha?null:alvos,somAtaque:true,animado,relogio:0}
- if(animado)await faseDoGolpe(fx,240)
- else {programarGolpe(fx);await sleep(240)}
- for(const v of alvos)registrarAcerto(fx,v,dano(v))
+ const golpe=fx
+ await aguardarContato(golpe,240,()=>{
+  for(const v of alvos)registrarAcerto(golpe,v,dano(v))
+ })
  if(animado)await faseDoGolpe(fx,580+(fx.pausa||0))
  else await sleep(340+(fx.pausa||0))
  fx=null
@@ -12643,7 +12644,7 @@ try{const valor=localStorage.getItem('mare.movimento');if(valor!==null)reduzirMo
 const movimentoReduzido={get matches(){return reduzirMovimento??preferenciaMovimento.matches}}
 const limitar01=x=>Math.min(1,Math.max(0,x))
 function registrarAcerto(g,v,d){
- if(!v.hp)return
+ if(!v.hp||g.perdas?.has(v))return
  if(g.somAtaque)sincronizarSom(g,240)
  const costas=pelasCostas(g.u,v)
  d=Math.min(v.hp,d)
@@ -12657,7 +12658,7 @@ function registrarAcerto(g,v,d){
  const final=!treino&&v.evil&&!v.hp&&!foes(g.u).length
  const meio=centroDe(v),origem=centroDe(g.u),dx=meio.x-origem.x,dy=meio.y-origem.y,len=Math.hypot(dx,dy)||1
  const cor=g.m?.color|| (g.u.evil?'#f08360':'#ffc070')
- const evento={v,t:casaPerto(v,g.u.t),x:meio.x,y:meio.y,dx:dx/len,dy:dy/len,cor,d,costas,final,morte:!v.hp,magia:!!g.m,inicio:tempoJogo.agora()}
+ const evento={v,t:casaPerto(v,g.u.t),x:meio.x,y:meio.y,dx:dx/len,dy:dy/len,cor,d,costas,final,morte:!v.hp,magia:!!g.m,inicio:g.quadroContato??tempoJogo.agora()}
  impactosCena.push(evento)
  if(d>0)reagirFerida(v,evento.dx,evento.dy)
  const arco=!g.m&&equipVisual(g.u)?.arma?.visual?.tipo==='arco'
@@ -12720,7 +12721,8 @@ function cenaAtaque(g,ms){
  }
  const a=centroDe(g.u),b=centroDe(g.v),dx=b.x-a.x,dy=b.y-a.y
  const arco=equipVisual(g.u)?.arma?.visual?.tipo==='arco',sopro=CORPO_LARGO[g.u.name]?.sopro,estalo=CORPO_LARGO[g.u.name]?.estalo
- const t=limitar01(estalo?(ms-estalo)/230:(ms-(arco||sopro?100:112))/(arco||sopro?140:135))
+ const partida=estalo||(arco||sopro?100:112)
+ const t=limitar01((ms-partida)/(240-partida))
  if(!t||t===1)return
  c.save()
  if(arco){
@@ -12813,6 +12815,7 @@ function brilhoCombate(now){
 function aplicarVento(golpe,agora){
  for(const w of golpe.targets){
   if(golpe.atingidos.has(w)||agora<golpe.time+1000*contato(golpe,casaDeContato(golpe,w)))continue
+  golpe.quadroContato=agora
   golpe.atingidos.add(w)
   registrarAcerto(golpe,w,damage(golpe.u,w))
  }
@@ -12864,9 +12867,30 @@ function caminharTreino(u,path){
 // O relógio só avança depois de um quadro realmente desenhado.
 function faseDoGolpe(g,limite){
  if(g.somAtaque&&limite===240)programarGolpe(g)
- return new Promise(resolve=>{g.limite=limite;g.continuar=resolve;g.origemFase=g.relogio;g.inicioFase=tempoJogo.agora()})
+ return new Promise(resolve=>{g.limite=limite;g.continuar=resolve;g.origemFase=g.relogio;g.inicioFase=limite===240&&g.aoContato?g.time:tempoJogo.agora()})
 }
-// Tempo real da fase. O contato sempre ganha um quadro antes de resolver o dano.
+// Resolver antes da pintura, inclusive se um quadro ultrapassar a marca.
+function resolverContato(g,agora,concluido=false){
+ if(!g?.aoContato||(!concluido&&tempoCena(agora)<g.marcaContato))return
+ const aplicar=g.aoContato
+ g.aoContato=null
+ g.quadroContato=agora
+ aplicar()
+}
+async function aguardarContato(g,marca,aplicar){
+ g.marcaContato=marca
+ g.aoContato=aplicar
+ if(g.animado)await faseDoGolpe(g,marca)
+ else{
+  if(g.somAtaque&&!programarGolpe(g)){
+   const soltar=solturaSom(g)
+   tempoJogo.depois(()=>{if(fx===g)sincronizarSom(g,soltar)},soltar)
+  }
+  await sleep(Math.max(0,g.time+marca-tempoJogo.agora()))
+ }
+ // Sem renderização, o temporizador ainda conclui a ação uma única vez.
+ if(fx===g&&g.aoContato)resolverContato(g,Math.max(g.time+marca,tempoJogo.agora()),true)
+}
 function atualizarRelogio(now){
  const g=fx
  if(!g?.animado||!g.continuar)return
@@ -12944,12 +12968,12 @@ if(programarGolpe(fx)){
 }else for(const t of m.impacts)tempoJogo.depois(()=>{if(fx===somDaVez)sincronizarSom(fx,Math.max(t*1000-85,tempoJogo.agora()-fx.time))},Math.max(0,t*1000-85))
 if(m.id===2)fx.atingidos=new Set()
 const golpe=fx
-await sleep(hit)
-sincronizarSom(golpe,hit)
-quebrarObjetos(golpe,golpe.time+hit)
-// Garante o dano mesmo se o navegador suspender a renderização.
-if(m.id===2)aplicarVento(golpe,golpe.time+hit)
-else for(let w of targets)registrarAcerto(golpe,w,damage(u,w))
+await aguardarContato(golpe,hit,()=>{
+ sincronizarSom(golpe,hit)
+ quebrarObjetos(golpe,golpe.time+hit)
+ if(m.id===2)aplicarVento(golpe,golpe.quadroContato)
+ else for(const w of targets)registrarAcerto(golpe,w,damage(u,w))
+})
 await sleep(m.duration*1000-hit+(golpe.pausa||0))
 await impactoDerruba(golpe)
 if(m.id===3)abalarElevacao(golpe.cells)
@@ -12969,10 +12993,9 @@ else{
  if(arte&&aVista(u))informar(u.name+'  •  '+arte.titulo)
  // O relógio da pose dispara o som na soltura.
  fx={u,v,time:tempoJogo.agora(),d:damage(u,v)+(arte?bonusArte(u,v,arte):0),somAtaque:true,animado,relogio:0,arte}
- if(animado)await faseDoGolpe(fx,240)
- else {const golpe=fx;if(!programarGolpe(golpe))tempoJogo.depois(()=>{if(fx===golpe)sincronizarSom(golpe,110)},100);await sleep(240)}
  const vidaAntes=v.hp
- registrarAcerto(fx,v,fx.d)
+ const golpe=fx
+ await aguardarContato(golpe,240,()=>registrarAcerto(golpe,v,golpe.d))
  if(arte&&vidaAntes>v.hp){
   if(arte.efeito==='veneno'&&v.hp)contaminar(v)
   if(arte.efeito==='roubo')u.hp=Math.min(u.max,u.hp+Math.min(2,vidaAntes-v.hp))
@@ -14471,7 +14494,6 @@ let cenaGuardada='',validadeCena=0
 const fundoAcao=document.createElement('canvas')
 fundoAcao.width=1280;fundoAcao.height=706
 function frame(now){
- window.atualizarHUDTablet?.()
  mixJogo(now)
  indiceRecorte=indiceAgua=0
  // Não armazenar poses ou setores vazios enquanto o navegador restaura o desenho.
@@ -14481,6 +14503,7 @@ function frame(now){
  }
 atualizarRelogio(now)
 if(fx)sincronizarSom(fx,tempoCena(now))
+resolverContato(fx,now)
 if(modoTablet&&hero&&!busy)prepararMarcha()
  const plano=passoPlano()
  const o=origemPasso
@@ -14517,6 +14540,7 @@ desgastarMarcas(now)
  }else seguirAltura(now)
 if(fx?.m)quebrarObjetos(fx,now)
 if(fx?.atingidos)aplicarVento(fx,now)
+window.atualizarHUDTablet?.()
 atualizarVisao()
 enquadrarCombate(now)
 let m=busy?null:modoTablet&&!treino?caminhosHeroi():paths(hero,3),cells=busy?(fx?.cells||[]):area(aim),hits=busy?[]:victims(aim,cells)
