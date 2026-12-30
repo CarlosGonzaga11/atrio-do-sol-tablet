@@ -318,7 +318,7 @@ const cenaEntrada={
 const MONSTRO={
  Batedor:[9,3,1,240],Arqueiro:[9,3,4,225],Brutamontes:[16,5,1,280],Alquimista:[10,2,2,140],
  'Vigia':[10,3,1,260],'Sentinela':[10,3,3,225],'Alabardeiro':[12,4,2,280],'Capitã':[26,5,1,300],'Lobo Ósseo':[10,4,1,0],'Carcereiro':[36,6,1,300],
- 'Rato da Cripta':[6,2,1,0],'Morcego de Cinza':[7,3,1,0],'Corvo Ósseo':[8,3,2,0],'Aranha Óssea':[15,3,1,0],'Colosso de Ossos':[64,7,1,0]
+ 'Rato da Cripta':[6,2,1,0],'Morcego de Cinza':[7,3,1,0],'Corvo Ósseo':[8,3,2,0],'Aranha Óssea':[15,3,1,0],'Urna Rastejante':[12,3,2,0],Coveiro:[18,5,1,0],'Colosso de Ossos':[64,7,1,0]
 }
 const inimigo=(nome,i,j,sala)=>[nome,i,j,...MONSTRO[nome],sala]
 // Sala central: guarda do Átrio. Despensa (opcional): ratos. Sala inferior: comando da guarda.
@@ -429,7 +429,7 @@ const cenaAndar05={
   inimigo('Morcego de Cinza',10,14,2),inimigo('Rato da Cripta',12,15,2),inimigo('Rato da Cripta',9,15,2)]
 }
 const cenaAndar06={
- numero:6,titulo:'ANDAR 06',subtitulo:'Galeria dos Nomes',saidaNome:'ESCADA',herois:4,
+ numero:6,titulo:'ANDAR 06',subtitulo:'Galeria dos Nomes',saidaNome:'ANDAR 07',herois:4,
  largura:26,altura:16,obrigatorios:[0,2],territorios:{1:3},
  avisoSaida:'Limpe as duas galerias',
  objetivo:()=>units.some(u=>u.hp&&u.sala===0)?'Limpe a Galeria das Chaves':units.some(u=>u.hp&&u.sala===2)?'Limpe a Galeria dos Primeiros':'Desça pela escada do Ossuário',
@@ -446,7 +446,27 @@ const cenaAndar06={
   inimigo('Lobo Ósseo',9,13,1),inimigo('Lobo Ósseo',12,14,1),inimigo('Lobo Ósseo',11,15,1),
   inimigo('Brutamontes',22,7,2),inimigo('Vigia',19,6,2),inimigo('Sentinela',24,9,2)]
 }
-const andares=[cenaEntrada,cenaAndar02,cenaAndar03,cenaAndar04,cenaAndar05,cenaAndar06]
+const cenaAndar07={
+ numero:7,titulo:'ANDAR 07',subtitulo:'Cripta dos Enviados',saidaNome:'ESCADA',herois:5,
+ largura:26,altura:18,obrigatorios:[0,3],territorios:{1:2,2:3},
+ avisoSaida:'Derrote a guarda do salão e a da escada',
+ objetivo:()=>units.some(u=>u.hp&&u.sala===0)?'Limpe o Salão dos Enviados':units.some(u=>u.hp&&u.sala===3)?'Derrote a Guarda dos Enviados':'Desça pela escada da cripta',
+ passagens:[[6.5,8.5,-1],[12.5,3,1],[12.5,13,1],[18.5,8.5,-1],[22.5,12,1]],
+ tema:{seed:704,arteSeed:716,ambiente:'#18182b85',pedra:['#a19787','#928677','#847d76','#797378','#958774'],muro1:'#65584e',muro2:'#544946',sol:[[4,9],[10,8],[14,1],[15,17],[23,8],[22,14]]},
+ salas:[[1,7,5,4],[9,5,9,8],[9,0,9,3],[10,15,7,3],[4,14,4,4],[20,5,6,7],[21,13,5,3]],
+ corredores:[[6,8,3,2],[12,3,2,2],[12,13,2,2],[8,15,2,2],[18,8,2,2],[22,12,2,1]],
+ pilares:[[11,7],[15,7],[11,10],[15,10],[21,6],[24,6],[21,10],[24,10]],
+ entrada:[1,8],bau:[17,0],saida:[25,15],
+ teias:[[10,1],[12,1],[15,1],[16,0],[22,7],[23,9]],
+ exploracao:{raio:6,ocultas:[{nome:'Pátio de memória',pista:[15,17],centro:[8.5,15.5],lado:-1,areas:[[8,15,2,2],[4,14,4,4]],reliquia:[5,16],item:'talisma_rubi'}]},
+ armadilhas:[[7,9,'presa'],[13,6,'lamina','i'],[16,11,'flecha',[9,11]],[13,2,'fogo'],[18,9,'espinhos'],[12,14,'abismo'],[14,16,'gas'],[24,7,'veneno',[20,7]],[23,12,'espinhos']],
+ grupo:[...GRUPO4([4,8],[3,7],[3,9],[4,9]),['Osso',5,8,22,5,1,0],
+  inimigo('Vigia',12,8,0),inimigo('Alabardeiro',13,9,0),inimigo('Sentinela',16,6,0),
+  ...[[11,0],[14,1],[16,2]].map(([i,j])=>['Aranha Óssea',i,j,9,3,2,0,1]),
+  inimigo('Urna Rastejante',11,16,2),inimigo('Urna Rastejante',13,17,2),inimigo('Urna Rastejante',14,15,2),
+  inimigo('Coveiro',24,9,3),inimigo('Alabardeiro',22,8,3),inimigo('Sentinela',23,6,3)]
+}
+const andares=[cenaEntrada,cenaAndar02,cenaAndar03,cenaAndar04,cenaAndar05,cenaAndar06,cenaAndar07]
 let andarAtual=location.hash==='#treino'?0:1,cenaAtual=andares[andarAtual]
 
 
@@ -663,7 +683,8 @@ const temasPercurso=[
  'Quartel  ·  K para mover a caixa da placa',
  'Celas  ·  F para investigar, C para agachar',
  'Prisão  ·  J para cortar correntes',
- 'Ossuário  ·  Investigue na toca dos lobos'
+ 'Ossuário  ·  Investigue na toca dos lobos',
+ 'Cripta · Investigue na sala das urnas'
 ]
 function ocupaPasso(t,u){
  const outro=at(t)
@@ -1058,7 +1079,25 @@ cenaAndar06.falas={
  {area:[17,12,4,4],falas:[['*','Um nicho sem crânio. Na placa, CAEDMON. Três cortes e um círculo.'],['Ivo','Tem uma palavra embaixo. VAGO.'],['Lira','Ele veio visitar a própria cova.'],['*','Um frasco embrulhado em pano espera no chão.']]}],
  limpeza:[{sala:0,falas:[['*','Noa abre a mão. Fagulhas douradas se soltam dos ossos e somem no escuro do teto.'],['Ivo','Bonito. Pra onde elas vão?'],['Noa','Pra cima. …Acho que pra cima.']]},
  {sala:2,falas:[['Maren','Este elmo é do tempo do meu pai. Aquele, do meu avô.'],['Ivo','Maren, a Queda foi há trinta anos.'],['Maren','Foi.'],['Ivo','E este elmo tem quanto?'],['Maren','Sessenta. Talvez mais.'],['Ivo','Então quem o Átrio mandava pra cá, antes de precisar de uma chama?']]}],
- saida:[['*','Ao lado da escada, três nichos vazios. Três placas novas.'],['*','LIRA. NOA. IVO.'],['Ivo','E a sua, Maren?'],['Maren','Ninguém sabia que eu vinha.'],['*','Em algum lugar abaixo deles, um cinzel volta a bater.'],['#','FIM DA PRÉVIA — Ossuário']]
+ saida:[['*','Ao lado da escada, três nichos vazios. Três placas novas.'],['*','LIRA. NOA. IVO.'],['Ivo','E a sua, Maren?'],['Maren','Ninguém sabia que eu vinha.'],['*','Em algum lugar abaixo deles, um cinzel volta a bater.']]
+}
+
+cenaAndar07.falas={
+ entrada:[['#','ANDAR 07 — Cripta dos Enviados'],['*','Raspa. Raspa. Um esqueleto de armadura limpa a poeira de uma placa, lê e passa à próxima.'],
+ ['Ivo','É ele. O do cinzel.'],['*','Lira encosta a espada na nuca dele.'],['Esqueleto','Um momento. Estou na letra M.'],
+ ['Lira','Foi você que gravou os nossos nomes?'],['Esqueleto','Eu só leio. Quem grava é o Arauto. Ele chama o nome, e o dono levanta.'],
+ ['Noa','E você? Por que não ataca?'],['Esqueleto','O meu ele nunca chamou. Estou procurando, para ver se perderam a placa.'],
+ ['Ivo','E qual é o seu nome?'],['Esqueleto','Se eu soubesse, não estava lendo parede.'],['Ivo','Bom… você é só osso. Osso. Pronto, já tem um.'],
+ ['Osso','…Osso. É curto. Cabe numa placa.'],['Lira','Você vai na frente. Onde eu possa ver.'],
+ ['*','Osso entrou no grupo. Ele recupera 2 PV ao golpear e revida ataques adjacentes. A luz de Noa não o cura. Use Inventário › Formação para trocar posições.']],
+ gatilhos:[
+ {area:[9,5,9,8],falas:[['*','Uma voz sobe pelas grades do chão.'],['Arauto','Adão Vasko. Berta Orin. Caio Orin.'],['Osso','Viu? Nunca é o meu.']]},
+ {area:[9,0,9,3],falas:[['*','Casulos pendem do teto. Um deles ainda tem botas.'],['Ivo','Aranha de osso. Quem pensou nisso?'],['Osso','Os lobos trazem. As aranhas amarram. As serpentes enterram. O Arauto chama.'],['*','Toque numa teia ao alcance para cortá-la por 1 PA. Osso atravessa as teias.']]},
+ {area:[10,15,7,3],falas:[['Lira','Essas urnas são do segundo andar.'],['Osso','São. Vieram atrás dos ossos.'],['*','Investigue as urnas e procure a alavanca no canto sul da cripta.']]},
+ {area:[4,14,4,4],falas:[['*','Riscos na parede, um acima do outro.'],['Lira','São as minhas alturas. Do pátio de treino. Ele marcava todo ano.'],['Ivo','Ele refez isso aqui embaixo? De cabeça?'],['*','Acima do último risco há mais um, recente.'],['Lira','…Esse é da cisterna. Ele mediu.']]},
+ {area:[20,5,6,7],falas:[['Osso','O Coveiro. Não gosta que mexam nos mortos dele.'],['Ivo','E se eu ficar em pé em cima da pilha?'],['Osso','Ela não levanta, e ele não leva. Mas é falta de educação.']]}],
+ limpeza:[{sala:0,falas:[['Lira','Quem mandou você descer?'],['Osso','Um homem com um sol no peito. Ele disse “desça”. Eu desci. Depois falta um pedaço.'],['Lira','Um sol no peito. O Átrio, de novo.'],['*','Noa aproxima o fragmento dele. Nada. Nem quente, nem frio.']]}],
+ saida:[['*','A voz lá embaixo para no meio de um nome. O cinzel também.'],['Osso','Ele ouviu a gente.'],['#','ÁTRIO DO SOL — Câmara da Chama'],['Nina','Ressa? Ela está comendo bem, não está?'],['Ressa','Está, meu bem. Dorme.'],['#','FIM DA PRÉVIA — Cripta dos Enviados']]
 }
 // Cenografia sem colisão. Gerador próprio para preservar a textura original.
 let estadoArte=375
@@ -4707,7 +4746,7 @@ function investigar(){
  for(const a of perigos.values())if(a.ativo&&perto.has(a.t)){
   a.revelada=true;n++
  }
- const pistas=[investigarCaminho(perto),investigarOficio(perto),descobrirSalas(perto),descobrirPortas(perto)].filter(Boolean)
+ const pistas=[revelarUrnas(perto),investigarCaminho(perto),investigarOficio(perto),descobrirSalas(perto),descobrirPortas(perto)].filter(Boolean)
  guia02.investigou(n>0||pistas.length>0)
  informar(pistas.join(" / ")||(n?'Armadilhas próximas  •  '+n:'Nenhum sinal em duas casas'))
 }
@@ -11167,6 +11206,12 @@ async function resolverGolpeChefe(u){
 }
 // Os índices 0–7 seguem reservados aos oito golpes da Lira.
 const papeisEquipe={
+ Osso:[
+  {id:'cinzel',nome:'Corte do cinzel',ataque:true,alc:1,bonus:2,cor:'#ffcd86',efeito:'Dano +2 e recupera 2 PV',combo:'Ataque um inimigo adjacente'},
+  {id:'guardaOsso',nome:'Guarda de ossos',alc:0,cor:'#a8dfee',efeito:'Reduz o dano recebido em 2',combo:'Selecione Osso para proteger a si mesmo'},
+  {id:'revide',nome:'Juramento',alc:0,cor:'#ffd98c',efeito:'Contragolpe +2 nesta rodada',combo:'Selecione Osso antes de atrair um inimigo'},
+  {id:'fratura',nome:'Fratura',ataque:true,alc:1,cor:'#c8ece1',efeito:'Quebra guarda e abre brecha',combo:'Ivo pode usar Tiro de ruptura'}
+ ],
  Noa:[
   {id:'cura',nome:'Luz restauradora',cor:'#8ceabe',alc:3,efeito:'Cura 6 PV e remove veneno',combo:'Alcance 3 • inclui Noa • 2 usos por andar'},
   {id:'bencao',nome:'Bênção solar',cor:'#ffdb84',alc:3,efeito:'Próximo ataque de um aliado: +3',combo:'O atacante recupera até 3 PV ao acertar nesta rodada'},
@@ -11187,6 +11232,7 @@ const papeisEquipe={
  ]
 }
 const magiasNivel={
+ Osso:{id:'interpor',nome:'Interpor escudo',alc:1,cor:'#b6f3ed',efeito:'Recebe o próximo golpe do aliado adjacente com 2 de redução.'},
  Lira:{id:'avanco',nome:'Guarda de avanço',alc:1,cor:'#ffd588',efeito:'Aliado adjacente absorve 4 de dano no próximo golpe.'},
  Noa:{id:'veu',nome:'Véu de luz',alc:3,cor:'#9cebd0',efeito:'Absorve até 6 de dano do próximo golpe em um aliado.'},
  Ivo:{id:'contencao',nome:'Flecha de contenção',alc:5,cor:'#99ddff',ataque:true,magia:true,efeito:'Imobiliza nesta rodada. O alvo ainda pode atacar.'},
@@ -11205,8 +11251,8 @@ function podeMirarEquipe(t,h=poderEquipe()){
  if(h.ataque)return v.evil&&(!h.alc||dist(hero.t,t)<=h.alc)&&
   (h.id!=='ruptura'||v.brecha===round)&&line(hero,t)
  if(v.evil||dist(hero.t,t)>h.alc||!raioLivre(hero.t,t,true))return false
- if(h.nivel)return (h.id!=='avanco'||v!==hero)&&v[h.id]!==round
- if(h.id==='cura')return v.hp<v.max||v.veneno>0
+ if(h.nivel)return (!['avanco','interpor'].includes(h.id)||v!==hero)&&v[h.id]!==round
+ if(h.id==='cura')return v.name!=='Osso'&&(v.hp<v.max||v.veneno>0)
  if(h.id==='bencao')return v!==hero&&v.ap>0&&v.bencao!==round
  return v===hero
 }
@@ -11264,16 +11310,18 @@ function combinarAcerto(g,v){
  }
  if(usaMarca(u,v)){guia02.combinou(u,v);v.marcaIvo=0;v.quebrado=round}
  if(u.bencao===round&&!g.bencaoUsada){
-  u.hp=Math.min(u.max,u.hp+3)
+  if(u.name!=='Osso')u.hp=Math.min(u.max,u.hp+3)
   g.bencaoUsada=true
  }
  if(!v.hp)return
  if(u.tecnica==='guia'){v.marcaIvo=round;v.potenciaMarca=talento(u,0)}
+ if(u.tecnica==='fratura')v.quebrado=v.brecha=round
  if(u.tecnica==='martelo')v.quebrado=round
  if(u.tecnica==='martelo'||u.name==='Lira'&&distCorpo(u,v)===1)v.brecha=round
  if(u.tecnica==='ruptura')v.brecha=0
 }
 function comboAtual(u,h){
+ if(h.id==='interpor')return 'Protege um aliado adjacente • reduz o golpe em '+(2+talento(u,0))
  return h.id==='guia'?h.combo.replace('+3','+'+(3+talento(u,0))):h.combo
 }
 function curaEfetiva(u,v){return Math.min(v.max-v.hp,6+talento(u,0))}
@@ -11379,6 +11427,9 @@ function estadoEquipe(u){
   else if(coberturaVigia(u))lista.push('Tiros −2')
  }else{
   for(const [id,n] of [['avanco',4],['veu',6],['reforco',5]])if(u[id]===round)lista.push('Escudo '+n)
+  if(u.interpor===round)lista.push('Interpor')
+  if(u.guardaOsso===round)lista.push('Guarda −'+(2+talento(u,0)))
+  if(u.revide===round)lista.push('Revide +2')
   if(u.bencao===round)lista.push('Bênção +'+(3+(u.potenciaBencao||0)))
   if(muralhaDe(u))lista.push('Guarda −'+forcaMuralha(u))
  }
@@ -11390,6 +11441,8 @@ function dicaEquipe(u){
  if(u.evil&&u.brecha===round)return 'Brecha aberta • use o tiro de Ivo (2)'
  if(u.evil&&escolta(u))return 'Escolta • afaste a guarda ou use Ivo e outro herói'
  if(u.evil&&u.quebrado!==round&&coberturaVigia(u))return 'Vigia adjacente • −2 contra ataques à distância'
+ if(u.enredado>=round)return 'Preso na teia • use uma técnica sem andar'
+ if(!u.evil&&u.name==='Osso')return 'Acerto +2 PV • revide '+(3+talento(u,1)+(u.revide===round?2:0))+' • imune à cura de Noa'
  if(!u.evil&&u.name==='Lira')return 'Acerte de perto para abrir uma brecha para Ivo'
  if(!u.evil&&papeisEquipe[u.name])return 'Habilidades 1 a 4 • escolha um alvo e confirme'
  return ''
@@ -11420,6 +11473,7 @@ function curvaAndar(n){
 }
 const progressoAtual=()=>curvaAndar(cenaAtual.numero)
 const trilhas={
+ Osso:[['Sentinela','de redução na guarda e ao interpor'],['Retaliação','de dano ao devolver golpes adjacentes']],
  Lira:[['Vanguarda','de dano em ataques básicos adjacentes'],['Ruptura solar','de dano nos especiais contra alvos marcados por Ivo']],
  Noa:[['Restaurador','PV na Luz restauradora'],['Portador da chama','de dano na Bênção solar']],
  Ivo:[['Batedor','de dano para o aliado que consumir a marca'],['Atirador','de dano no Tiro de ruptura']],
@@ -11625,7 +11679,7 @@ function arvoreHeroi(u){
   label('+'+a+(b!==a?'  →  +'+b:''),987,y+39,21,'#84ecc9','Arial','right')
  }
  label((u.nivel>=3?'9 · ':'Nível 3 · ')+magia.nome+'   /   1 PA · Alcance '+magia.alc+' · 1× por rodada',270,501,17,u.nivel>=3?'#84ecc9':blue,'Arial')
- label(magia.efeito,270,527,16,'white','Arial')
+ label(magia.id==='interpor'?comboAtual(u,magia):magia.efeito,270,527,16,'white','Arial')
  label(p?p.limpar?'Devolver todos os pontos deste herói?':'Aplicar 1 ponto? Saldo após confirmar: '+(saldo-1):
   u.nivel<2?'Suba ao nível 2 para investir.':saldo?'Escolha um ramo para comparar os bônus.':'Todos os pontos aplicados.',270,563,17,gold,'Arial')
  for(const [i,nome,ativo] of [[0,'R · Redistribuir',podeRedistribuir()&&u.trilha!=null],[1,'Esc · Cancelar',p],[2,'Enter · Confirmar',p]]){
@@ -11673,6 +11727,7 @@ function forcaMuralha(v){
 }
 function efeitoAtual(u,h){
  switch(h.id){
+  case 'guardaOsso':return 'Reduz o dano recebido em '+(2+talento(u,0))
   case 'cura':return 'Cura '+(6+talento(u,0))+' PV e remove veneno'
   case 'bencao':return 'Próximo ataque de um aliado: +'+(3+talento(u,1))
   case 'ruptura':return 'Tiro +'+(4+talento(u,1))+' contra uma brecha'
@@ -12753,7 +12808,7 @@ function desenharGrupo(){
   label('Receber golpe: perde 4 PV e devolve 3 ao agressor adjacente.',270,399,18,'white','Arial')
   label('Atacar: causa 5 e recupera 2 PV. A cura de Noa não funciona nele.',270,433,18,'white','Arial')
   label(!d.pv?'Osso caiu. Toque numa ação para repetir.':!d.acao?'Experimente as três ações abaixo.':d.acao==='noa'?'A luz atravessa os ossos. PV inalterados.':'Dano causado: '+d.dano+'   ·   Vida atual: '+d.pv,270,495,19,gold,'Arial')
-  label('Simulação com 16 PV iniciais. O andar 07 ainda não está disponível.',270,551,16,blue,'Arial')
+  label('Simulação com 16 PV iniciais. A campanha fica intacta.',270,551,16,blue,'Arial')
   botao(1,'Receber golpe');botao(2,'Atacar');botao(3,'Cura de Noa')
   return
  }
@@ -12775,6 +12830,100 @@ function desenharGrupo(){
  botao(1,'Prévia de Osso')
  botao(2,voltar?'Convocar':'Reserva',livre&&p.escolha&&(voltar||p.ordem.length>3))
  botao(3,'Confirmar',livre)
+}
+// Regras do Ossuário. Efeitos do piso são reconstruídos ao recomeçar.
+let teiasCripta=new Set()
+function prepararCripta(){
+ teiasCripta=new Set((cenaAtual.teias||[]).map(p=>tile(...p)))
+ for(const u of units)if(u.name==='Urna Rastejante')u.fechada=true
+}
+function revelarUrnas(perto){
+ let n=0
+ for(const u of units)if(u.fechada&&perto.has(u.t)){u.sinalizada=true;n++}
+ return n?'Urnas vivas: '+n:''
+}
+function abrirUrna(u){
+ if(!u.fechada)return
+ u.fechada=false;u.ativo=true
+ avistar(u,hero)
+}
+function pisarTeia(u){
+ if(treino||!teiasCripta.has(u.t)||u.name==='Aranha Óssea')return false
+ teiasCripta.delete(u.t)
+ if(u.name==='Osso')return false
+ u.enredado=round+1
+ informar(u.name+' preso na teia • pode atacar sem andar')
+ return true
+}
+function cortarTeia(t){
+ if(treino||!teiasCripta.has(t)||at(t)||!line(hero,t))return false
+ play(null,null,false,null,null,null,{executar(){
+  teiasCripta.delete(t);fxSom('quebra');informar('Teia cortada')
+ }})
+ return true
+}
+function pintarTeias(){
+ for(const t of teiasCripta)if(emVista(t)){
+  c.save();c.translate(t.x,t.y);c.scale(1,.52)
+  c.strokeStyle='#e3f0ffcc';c.lineWidth=1.6;c.beginPath()
+  for(let k=0;k<8;k++){
+   c.moveTo(0,0);c.lineTo(33,0)
+   for(const r of [11,20,28]){c.moveTo(r,0);c.quadraticCurveTo(.68*r,.25*r,.707*r,.707*r)}
+   c.rotate(Math.PI/4)
+  }
+  c.stroke();c.restore()
+ }
+}
+function moverNaCripta(u,v){
+ if(!v.hp||!u.hp||!['Coveiro','Urna Rastejante'].includes(u.name))return
+ const sentido=u.name==='Coveiro'?1:-1
+ const t=tile(v.t.i+sentido*Math.sign(v.t.i-u.t.i),v.t.j+sentido*Math.sign(v.t.j-u.t.j))
+ if(!t||!v.t.viz.includes(t)||at(t)||solido(t)||t===bau||!podePassar(v.t,t,v))return
+ const antes=v.t
+ v.origemRonda=antes;v.inicioRonda=tempoJogo.agora();v.t=t
+ disparar(v,antes);pisarTeia(v)
+}
+function acaoCripta(u){
+ if(cenaAtual.numero!==7)return false
+ if(u.name==='Aranha Óssea'&&round%2===1){
+  const alvo=aliadosVivos().filter(v=>dist(v.t,u.t)<=3).sort((a,b)=>dist(a.t,u.t)-dist(b.t,u.t))[0]
+  const t=alvo?.t.viz.find(b=>dist(b,u.t)<=2&&b!==bau&&!at(b)&&!solido(b)&&!teiasCripta.has(b))
+  if(t){teiasCripta.add(t);informar('A aranha estendeu uma teia');return true}
+ }
+ const p=units.find(a=>a.pilha!=null&&!a.hp&&!at(a.t)&&dist(a.t,u.t)===1)
+ if(!p)return false
+ if(u.name==='Urna Rastejante'&&!u.guardado){
+  u.guardado=p;p.pilha=null;u.hp=Math.min(u.max,u.hp+4)
+  informar('A urna recolheu os ossos');return true
+ }
+ if(u.name!=='Coveiro')return false
+ const distancia=t=>Math.min(...aliadosVivos().map(v=>dist(t,v.t)))
+ const inicio=p.t
+ for(let i=0;i<2;i++){
+  const t=p.t.viz.filter(b=>!solido(b)&&b!==bau&&!at(b)&&!units.some(a=>a.pilha!=null&&a.t===b)&&distancia(b)>distancia(p.t))
+   .sort((a,b)=>distancia(b)-distancia(a))[0]
+  if(!t)break
+  p.t=t
+ }
+ if(inicio===p.t)return false
+ informar('O Coveiro afastou a pilha');return true
+}
+function quedaCripta(u){
+ if(u.guardado){u.guardado.t=u.t;u.guardado.pilha=2;delete u.guardado}
+ if(u.name==='Coveiro'&&!u.sacoRasgado){
+  u.sacoRasgado=true;u.pilha=null
+  const [max,pow,range,hue]=MONSTRO.Vigia
+  units.push({name:'Vigia',t:u.t,evil:true,hp:0,max,baseMax:max,pow,basePow:pow,range,hue,
+   def:0,face:1,ap:2,ativo:true,sala:u.sala,pilha:2})
+ }
+}
+function reagirOsso(g,v,d){
+ if(!d||g.retorno)return
+ if(g.u.name==='Osso'&&v.evil&&g.u.hp)g.u.hp=Math.min(g.u.max,g.u.hp+2)
+ if(v.name!=='Osso'||!g.u.evil||!v.hp||!g.u.hp||distCorpo(v,g.u)!==1)return
+ const contra=3+talento(v,1)+(v.revide===round?2:0)
+ registrarAcerto({u:v,time:tempoJogo.agora(),retorno:true},g.u,contra)
+ informar('Osso • contragolpe de '+contra)
 }
 let destrutiveis=new Set(adornos.filter(a=>a.material&&a.material!=='pedra').map(a=>a.t))
 let estatuas=new Set(adornos.filter(a=>a.tipo===estatua).map(a=>a.t))
@@ -12840,7 +12989,7 @@ function recolherBau(){
  aberto=true;inicioTampa=tempoJogo.agora()
  fxSom('bau');fxSom('moeda',.42)
  campanhaLocal.explorarXP('bau')
- const ganhos=cenaAtual.numero===6?[novoItem('cota_ferro'),novoItem('pocao_cura')]:sortearLootBau()
+ const ganhos=cenaAtual.numero===7?[novoItem('arco_reforcado'),novoItem('pocao_cura')]:cenaAtual.numero===6?[novoItem('cota_ferro'),novoItem('pocao_cura')]:sortearLootBau()
  for(const it of ganhos)inventario.push(it)
  if(treino){informar('Baú aberto  •  +'+ganhos.map(g=>g.nome).join(', '));return}
  for(const a of grupoCompleto())if(a.hp){
@@ -12967,6 +13116,7 @@ function alertar(){
  }
  for(const u of units.slice(herois())){
   if(u.ativo)continue
+  if(u.fechada){if(aliadosVivos().some(a=>distCorpo(a,u)<=2))abrirUrna(u);continue}
   const equipe=units.filter(a=>a.sala===u.sala)
   if(equipe.some(a=>a.hp<a.max||foes(a).some(b=>noTerritorio(a,b.t)&&distCorpo(a,b)<=4&&distancias(casaPerto(a,b.t),4).has(b.t)))){
    for(const a of equipe){
@@ -12981,9 +13131,9 @@ function alertar(){
  }
 }
 // Aparência do corpo de cada herói (personagem.html, APARENCIAS). Quem não está aqui usa a Lira.
-const APARENCIA_POR_NOME={Noa:'clerigo',Ivo:'arqueira',Maren:'maren',Vael:'vael'}
+const APARENCIA_POR_NOME={Osso:'esqueleto',Noa:'clerigo',Ivo:'arqueira',Maren:'maren',Vael:'vael'}
 // Arma com que cada herói começa (só na primeira montagem do grupo, não ao trocar de andar).
-const ARMA_INICIAL_POR_NOME={Lira:'espada_ferro',Noa:'cajado_simples',Ivo:'arco_madeira',Maren:'martelo_maren',Vael:'presas_vael'}
+const ARMA_INICIAL_POR_NOME={Osso:'espada_reta',Lira:'espada_ferro',Noa:'cajado_simples',Ivo:'arco_madeira',Maren:'martelo_maren',Vael:'presas_vael'}
 // O Vael ainda não está no grupo da história: mare.html?heroi=Vael o põe no lugar da Lira, só para testes.
 const HEROI_DE_TESTE=new URLSearchParams(location.search).get('heroi')
 let impactosCena=[],vestigios=[]
@@ -13026,6 +13176,7 @@ if(!treino){
  postosGrupo=units.slice(0,H).map(u=>u.t)
  if(ordem&&elencoCampanha.validar(nomesDoMapa(cenaAtual),ordem))posicionarGrupo(ordem)
 }
+if(!treino)prepararCripta()
 quebradas=new Map();iniciarFisica();inicioTampa=0;prepararPortas();trocarLuzes(new Set());prepararExploracao();prepararPerigos();iniciarEngenhos();aberto=false;ate=0;hero=units[0];iniciarOficio();foco(hero.t)
  // A barra inferior ocupa mais espaço do que o cabeçalho. Na abertura,
  // deixa espaço para a aproximação dos inimigos sem cortar os aliados.
@@ -13039,6 +13190,7 @@ function caminhosHeroi(){
  return paths(hero,3,true,true)
 }
 function paths(u,n,livre=false,evitarPlacas=false){
+if(!treino&&u.enredado>=round)return new Map([[u.t,[]]])
 if(ehGrande(u))return caminhosBloco(u,n)
 const m=new Map([[u.t,[]]]),custo=new Map([[u.t,0]]),fila=[u.t]
 // Uma escada de mão pode tornar a primeira rota encontrada mais cara.
@@ -13120,6 +13272,17 @@ const movimentoReduzido={get matches(){return reduzirMovimento??preferenciaMovim
 const limitar01=x=>Math.min(1,Math.max(0,x))
 function registrarAcerto(g,v,d){
  if(!v.hp||g.perdas?.has(v))return
+ if(v.fechada){abrirUrna(v);if(g.u.name!=='Maren')d=Math.min(1,d)}
+ if(g.u.evil&&v.interpor===round&&d>0){
+  const osso=aliadosVivos().find(a=>a.name==='Osso'&&a!==v&&distCorpo(a,v)===1)
+  if(osso&&!g.perdas?.has(osso)){
+   delete v.interpor
+   ;(g.perdas??=new Map()).set(v,0)
+   registrarAcerto(g,osso,Math.max(0,d-2-talento(osso,0)))
+   return
+  }
+ }
+ if(v.name==='Osso'&&v.guardaOsso===round)d=Math.max(0,d-2-talento(v,0))
  if(g.somAtaque)sincronizarSom(g,240)
  const costas=pelasCostas(g.u,v)
  if(g.u.evil&&!v.evil&&d>0){
@@ -13131,6 +13294,8 @@ function registrarAcerto(g,v,d){
  d=Math.min(v.hp,d)
  ;(g.perdas??=new Map()).set(v,d)
  v.hp-=d
+ if(!v.hp&&cenaAtual.numero===7&&!treino)quedaCripta(v)
+ reagirOsso(g,v,d)
  if(d>0){combinarAcerto(g,v);interromperSino(v);feriuColosso(v,centroDe(g.u))}
  if(!aVista(v))return
  const cancelarContato=g.contatosSom?.get(v)
@@ -13439,7 +13604,7 @@ u.face=Math.round(angle*4/Math.PI);if(path){
  }
  if(u.hp)explorar(u)
  if(!u.evil&&cenaAtual.vigilancia)alertar()
- if(preso||!u.hp||end||parar)break
+ if(pisarTeia(u)||preso||!u.hp||end||parar)break
 }}
  if(abrir&&u.hp&&dist(u.t,bau)===1){fx=null;await abrirBau()}
 }
@@ -13461,6 +13626,7 @@ if(programarGolpe(fx)){
 if(m.id===2)fx.atingidos=new Set()
 const golpe=fx
 await aguardarContato(golpe,hit,()=>{
+ if(!treino)for(const t of golpe.cells)teiasCripta.delete(t)
  sincronizarSom(golpe,hit)
  quebrarObjetos(golpe,golpe.time+hit)
  if(m.id===2)aplicarVento(golpe,golpe.quadroContato)
@@ -13488,6 +13654,7 @@ else{
  const vidaAntes=v.hp
  const golpe=fx
  await aguardarContato(golpe,240,()=>registrarAcerto(golpe,v,golpe.d))
+ if(vidaAntes>v.hp&&cenaAtual.numero===7)moverNaCripta(u,v)
  if(arte&&vidaAntes>v.hp){
   if(arte.efeito==='veneno'&&v.hp)contaminar(v)
   if(arte.efeito==='roubo')u.hp=Math.min(u.max,u.hp+Math.min(2,vidaAntes-v.hp))
@@ -13570,10 +13737,11 @@ if(u.preparo){
  continue
 }
 if(u.atordoado){u.atordoado--;continue}
+if(acaoCripta(u))continue
 if(perigoAgua(u,u.t)>=2&&fugirDaAgua(u))continue
 focoGuarda(u)
 if(ehGrande(u)&&u.contido!==round)await avancarBloco(u)
-const caminho=ehGrande(u)||u.contido===round?[]:aproximarParaAtaque(u,aliadosVivos())
+const caminho=ehGrande(u)||u.contido===round||u.enredado>=round?[]:aproximarParaAtaque(u,aliadosVivos())
 if(caminho.length)await act(u,caminho)
 const alvo=u.hp&&!u.atordoado&&alvoEmLinha(u,aliadosVivos())
 if(alvo)await act(u,null,alvo)
@@ -13603,9 +13771,10 @@ focoAcao(hero.t);busy=false}
 
 // As pilhas pertencem às unidades deste encontro e não atravessam a escada.
 function atualizarOssos(virada=false){
- if(cenaAtual.numero!==6||treino)return
+ if(![6,7].includes(cenaAtual.numero)||treino)return
  for(const u of units){
-  if(!u.evil||u.hp||u.sala===1||u.pilha===null)continue
+  if(!u.hp&&cenaAtual.numero===7&&(u.guardado||u.name==='Coveiro'&&!u.sacoRasgado))quedaCripta(u)
+  if(!u.evil||u.hp||u.sala===1||u.name==='Urna Rastejante'||u.pilha===null)continue
   if(!units.some(v=>v.evil&&v.sala===u.sala&&v.hp)){u.pilha=null;continue}
   u.pilha??=2
   if(!virada)continue
@@ -13617,7 +13786,7 @@ function atualizarOssos(virada=false){
  }
 }
 function tratarOssos(t){
- if(cenaAtual.numero!==6||treino||at(t))return false
+ if(![6,7].includes(cenaAtual.numero)||treino||at(t))return false
  const morto=units.find(u=>!u.hp&&u.t===t&&u.pilha!=null)
  if(!morto)return false
  const purificar=hero.name==='Noa'
@@ -13631,7 +13800,7 @@ function tratarOssos(t){
  return true
 }
 function mostrarOssos(){
- if(cenaAtual.numero!==6||treino)return
+ if(![6,7].includes(cenaAtual.numero)||treino)return
  for(const u of units){
   const t=u.t
   if(u.pilha==null||!emVista(t)||!noQuadro(t))continue
@@ -13814,6 +13983,15 @@ function abrirEspaco(){
  cam.x+=(a<e?a-e:Math.max(0,b-d))/z
 }
 function desenharRetrato(quem,now){
+ if(quem==='Osso'||quem==='Esqueleto'){
+  const u=grupoCompleto().find(a=>a.name==='Osso')
+  const img=u&&quadroDe(u,1)
+  if(img){
+   c.save();c.beginPath();c.rect(110,256,292,292);c.clip()
+   c.drawImage(img,45,12,230,202,70,250,365,320);c.restore()
+  }
+  return
+ }
  const pronto=retratos.get(quem)
  if(!pronto){retratoVisto.quem=null;return}
  // Entra de leve quando muda quem fala; na fala seguinte da mesma pessoa, fica parado.
@@ -14466,7 +14644,7 @@ if(placaParaIsca(t))return terminarTrilha(t)
 if(!e.shiftKey&&interagirPeca(t))return
 if(cliqueOficio(t))return
 if(barreira(t)){const p=barreira(t);if(p.engenho)informar(p.nome+'  •  '+p.dica);else if(p===acaoPorta())usarPorta(p);else informar(p.secreta?'Pedras soltas  •  Investigue com F':'Grade de bronze  •  Aproxime-se');return}
-if(tratarOssos(t))return
+if(cortarTeia(t)||tratarOssos(t))return
 let v=at(t)
 if(v&&!v.evil&&v.ap){hero=v;foco(v.t);cancel()}
 else if(v?.evil&&treino&&!e.shiftKey){const rota=paths(hero,Infinity,true).get(t);if(rota?.length)play(rota);else informar('Sem caminho livre')}
@@ -15226,6 +15404,7 @@ desenharPortas(now)
 desenharOficio(now)
 desenharEngenhos(now)
 desenharExploracao(now)
+pintarTeias()
 desenharSino(now)
 desenharEstruturas(now)
 
@@ -15275,6 +15454,14 @@ const ordem=units.filter(u=>(u.hp||(ehColosso(u)?caindoColosso(u,now):!u.impacto
 function pintarAtores(lista,objetosAte){
  for(const u of lista){
   objetosAte(centroDe(u).py)
+  if(u.fechada){
+   const t=u.t
+   c.save();c.translate(t.x,t.y)
+   c.fillStyle='#784531';c.beginPath();c.ellipse(0,-19,16,20,0,0,Math.PI*2);c.fill()
+   rect(-12,-41,24,6,'#d1976c');rect(-16,-24,32,5,'#678398')
+   if(u.sinalizada)label('Urna viva',0,-54,15,gold,'Arial','center')
+   c.restore();continue
+  }
 if(plano&&u===hero)continue
 if(modoTablet&&leve&&u===hero&&!busy&&(!origemPasso||origemPasso.cx!==cam.x||origemPasso.cy!==cam.y||origemPasso.cz!==cam.z||now-ultimaCopia>1400)&&!treino&&!dialogo&&!end&&!inventarioAberto&&!painelOficio&&!pega&&!miraPedra&&!miraEstrutura&&pick<0&&!u.queda)lembrarOrigem()
 if(fx?.u!==u&&(Math.abs(u.t.x-cam.x)*cam.z>(ehGrande(u)?860:770)||Math.abs(u.t.y-cam.y)*cam.z>(ehGrande(u)?680:485)))continue
