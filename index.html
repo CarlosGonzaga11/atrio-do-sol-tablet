@@ -7,7 +7,7 @@ body{margin:0;background:#141d2a;display:grid;place-items:center;height:100dvh}c
 @media(prefers-reduced-motion:no-preference){#carregando:before{animation:giro 2s linear infinite}}
 @keyframes giro{to{transform:rotate(405deg)}}
 </style><div id="carregando" role="status">ÁTRIO DO SOL<small>Preparando o labirinto…</small></div><canvas width=1280 height=912></canvas><iframe hidden id="rig"></iframe>
-<script>Object.assign(window,{"pisosTablet":{"7":"/atrio-do-sol-tablet/recursos/pedra-07.webp","8":"/atrio-do-sol-tablet/recursos/pedra-08.webp"},"folhasTablet":{"lira#arma:espada_ferro|maoSecundaria:-|capacete:-|armadura:-|luvas:-|botas:-|amuleto:-":["/atrio-do-sol-tablet/recursos/p0.png","/atrio-do-sol-tablet/recursos/p1.png","/atrio-do-sol-tablet/recursos/p2.png","/atrio-do-sol-tablet/recursos/p3.png"],"clerigo#arma:cajado_simples|maoSecundaria:-|capacete:-|armadura:-|luvas:-|botas:-|amuleto:-":["/atrio-do-sol-tablet/recursos/p4.png","/atrio-do-sol-tablet/recursos/p5.png","/atrio-do-sol-tablet/recursos/p6.png","/atrio-do-sol-tablet/recursos/p7.png"],"arqueira#arma:arco_madeira|maoSecundaria:-|capacete:-|armadura:-|luvas:-|botas:-|amuleto:-":["/atrio-do-sol-tablet/recursos/p8.png","/atrio-do-sol-tablet/recursos/p9.png","/atrio-do-sol-tablet/recursos/p10.png","/atrio-do-sol-tablet/recursos/p11.png"],"maren#arma:martelo_maren|maoSecundaria:-|capacete:-|armadura:-|luvas:-|botas:-|amuleto:-":["/atrio-do-sol-tablet/recursos/p12.png","/atrio-do-sol-tablet/recursos/p13.png","/atrio-do-sol-tablet/recursos/p14.png","/atrio-do-sol-tablet/recursos/p15.png"],"esqueleto#arma:espada_reta|maoSecundaria:-|capacete:-|armadura:-|luvas:-|botas:-|amuleto:-":["/atrio-do-sol-tablet/recursos/passo-osso-0.webp","/atrio-do-sol-tablet/recursos/passo-osso-1.webp","/atrio-do-sol-tablet/recursos/passo-osso-2.webp","/atrio-do-sol-tablet/recursos/passo-osso-3.webp"]},"marchasTablet":{"andar_Alabardeiro_-1":"/atrio-do-sol-tablet/recursos/m/andar_Alabardeiro_-1.webp","andar_Alabardeiro_-3":"/atrio-do-sol-tablet/recursos/m/andar_Alabardeiro_-3.webp","andar_Alabardeiro_1":"/atrio-do-sol-tablet/recursos/m/andar_Alabardeiro_1.webp","andar_Alabardeiro_3":"/atrio-do-sol-tablet/recursos/m/andar_Alabardeiro_3.webp","andar_Alquimista_-1":"/atrio-do-sol-tablet/recursos/m/andar_Alquimista_-1.webp","andar_Alquimista_-3":"/atrio-do-sol-tablet/recursos/m/andar_Alquimista_-3.webp","andar_Alquimista_1":"/atrio-do-sol-tablet/recursos/m/andar_Alquimista_1.webp","andar_Alquimista_3":"/atrio-do-sol-tablet/recursos/m/andar_Alquimista_3.webp","andar_Arqueiro_-1":"/atrio-do-sol-tablet/recursos/m/andar_Arqueiro_-1.webp","andar_Arqueiro_-3":"/atrio-do-sol-tablet/recursos/m/andar_Arqueiro_-3.webp","andar_Arqueiro_1":"/atrio-do-sol-tablet/recursos/m/andar_Arqueiro_1.webp","andar_Arqueiro_3":"/atrio-do-sol-tablet/recursos/m/andar_Arqueiro_3.webp","andar_Batedor_-1":"/atrio-do-sol-tablet/recursos/m/andar_Batedor_-1.webp","andar_Batedor_-3":"/atrio-do-sol-tablet/recursos/m/andar_Batedor_-3.webp","andar_Batedor_1":"/atrio-do-sol-tablet/recursos/m/andar_Batedor_1.webp","andar_Batedor_3":"/atrio-do-sol-tablet/recursos/m/andar_Batedor_3.webp","andar_Brutamontes_-1":"/atrio-do-sol-tablet/recursos/m/andar_Brutamontes_-1.webp","andar_Brutamontes_-3":"/atrio-do-sol-tablet/recursos/m/andar_Brutamontes_-3.webp","andar_Brutamontes_1":"/atrio-do-sol-tablet/recursos/m/andar_Brutamontes_1.webp","andar_Brutamontes_3":"/atrio-do-sol-tablet/recursos/m/andar_Brutamontes_3.webp","andar_Capitã_-1":"/atrio-do-sol-tablet/recursos/m/andar_Capit%C3%A3_-1.webp","andar_Capitã_-3":"/atrio-do-sol-tablet/recursos/m/andar_Capit%C3%A3_-3.webp","andar_Capitã_1":"/atrio-do-sol-tablet/recursos/m/andar_Capit%C3%A3_1.webp","andar_Capitã_3":"/atrio-do-sol-tablet/recursos/m/andar_Capit%C3%A3_3.webp","andar_Carcereiro_-1":"/atrio-do-sol-tablet/recursos/m/andar_Carcereiro_-1.webp","andar_Carcereiro_-3":"/atrio-do-sol-tablet/recursos/m/andar_Carcereiro_-3.webp","andar_Carcereiro_1":"/atrio-do-sol-tablet/recursos/m/andar_Carcereiro_1.webp","andar_Carcereiro_3":"/atrio-do-sol-tablet/recursos/m/andar_Carcereiro_3.webp","andar_Corvo Ósseo_-1":"/atrio-do-sol-tablet/recursos/m/andar_Corvo%20%C3%93sseo_-1.webp","andar_Corvo Ósseo_-3":"/atrio-do-sol-tablet/recursos/m/andar_Corvo%20%C3%93sseo_-3.webp","andar_Corvo Ósseo_1":"/atrio-do-sol-tablet/recursos/m/andar_Corvo%20%C3%93sseo_1.webp","andar_Corvo Ósseo_3":"/atrio-do-sol-tablet/recursos/m/andar_Corvo%20%C3%93sseo_3.webp","andar_Morcego de Cinza_-1":"/atrio-do-sol-tablet/recursos/m/andar_Morcego%20de%20Cinza_-1.webp","andar_Morcego de Cinza_-3":"/atrio-do-sol-tablet/recursos/m/andar_Morcego%20de%20Cinza_-3.webp","andar_Morcego de Cinza_1":"/atrio-do-sol-tablet/recursos/m/andar_Morcego%20de%20Cinza_1.webp","andar_Morcego de Cinza_3":"/atrio-do-sol-tablet/recursos/m/andar_Morcego%20de%20Cinza_3.webp","andar_Rato da Cripta_-1":"/atrio-do-sol-tablet/recursos/m/andar_Rato%20da%20Cripta_-1.webp","andar_Rato da Cripta_-3":"/atrio-do-sol-tablet/recursos/m/andar_Rato%20da%20Cripta_-3.webp","andar_Rato da Cripta_1":"/atrio-do-sol-tablet/recursos/m/andar_Rato%20da%20Cripta_1.webp","andar_Rato da Cripta_3":"/atrio-do-sol-tablet/recursos/m/andar_Rato%20da%20Cripta_3.webp","andar_Sentinela_-1":"/atrio-do-sol-tablet/recursos/m/andar_Sentinela_-1.webp","andar_Sentinela_-3":"/atrio-do-sol-tablet/recursos/m/andar_Sentinela_-3.webp","andar_Sentinela_1":"/atrio-do-sol-tablet/recursos/m/andar_Sentinela_1.webp","andar_Sentinela_3":"/atrio-do-sol-tablet/recursos/m/andar_Sentinela_3.webp","andar_Vigia_-1":"/atrio-do-sol-tablet/recursos/m/andar_Vigia_-1.webp","andar_Vigia_-3":"/atrio-do-sol-tablet/recursos/m/andar_Vigia_-3.webp","andar_Vigia_1":"/atrio-do-sol-tablet/recursos/m/andar_Vigia_1.webp","andar_Vigia_3":"/atrio-do-sol-tablet/recursos/m/andar_Vigia_3.webp","especial_Alabardeiro_-1":"/atrio-do-sol-tablet/recursos/m/especial_Alabardeiro_-1.webp","especial_Alabardeiro_-3":"/atrio-do-sol-tablet/recursos/m/especial_Alabardeiro_-3.webp","especial_Alabardeiro_1":"/atrio-do-sol-tablet/recursos/m/especial_Alabardeiro_1.webp","especial_Alabardeiro_3":"/atrio-do-sol-tablet/recursos/m/especial_Alabardeiro_3.webp","especial_Alquimista_-1":"/atrio-do-sol-tablet/recursos/m/especial_Alquimista_-1.webp","especial_Alquimista_-3":"/atrio-do-sol-tablet/recursos/m/especial_Alquimista_-3.webp","especial_Alquimista_1":"/atrio-do-sol-tablet/recursos/m/especial_Alquimista_1.webp","especial_Alquimista_3":"/atrio-do-sol-tablet/recursos/m/especial_Alquimista_3.webp","especial_Arqueiro_-1":"/atrio-do-sol-tablet/recursos/m/especial_Arqueiro_-1.webp","especial_Arqueiro_-3":"/atrio-do-sol-tablet/recursos/m/especial_Arqueiro_-3.webp","especial_Arqueiro_1":"/atrio-do-sol-tablet/recursos/m/especial_Arqueiro_1.webp","especial_Arqueiro_3":"/atrio-do-sol-tablet/recursos/m/especial_Arqueiro_3.webp","especial_Batedor_-1":"/atrio-do-sol-tablet/recursos/m/especial_Batedor_-1.webp","especial_Batedor_-3":"/atrio-do-sol-tablet/recursos/m/especial_Batedor_-3.webp","especial_Batedor_1":"/atrio-do-sol-tablet/recursos/m/especial_Batedor_1.webp","especial_Batedor_3":"/atrio-do-sol-tablet/recursos/m/especial_Batedor_3.webp","especial_Brutamontes_-1":"/atrio-do-sol-tablet/recursos/m/especial_Brutamontes_-1.webp","especial_Brutamontes_-3":"/atrio-do-sol-tablet/recursos/m/especial_Brutamontes_-3.webp","especial_Brutamontes_1":"/atrio-do-sol-tablet/recursos/m/especial_Brutamontes_1.webp","especial_Brutamontes_3":"/atrio-do-sol-tablet/recursos/m/especial_Brutamontes_3.webp","especial_Capitã_-1":"/atrio-do-sol-tablet/recursos/m/especial_Capit%C3%A3_-1.webp","especial_Capitã_-3":"/atrio-do-sol-tablet/recursos/m/especial_Capit%C3%A3_-3.webp","especial_Capitã_1":"/atrio-do-sol-tablet/recursos/m/especial_Capit%C3%A3_1.webp","especial_Capitã_3":"/atrio-do-sol-tablet/recursos/m/especial_Capit%C3%A3_3.webp","especial_Carcereiro_-1":"/atrio-do-sol-tablet/recursos/m/especial_Carcereiro_-1.webp","especial_Carcereiro_-3":"/atrio-do-sol-tablet/recursos/m/especial_Carcereiro_-3.webp","especial_Carcereiro_1":"/atrio-do-sol-tablet/recursos/m/especial_Carcereiro_1.webp","especial_Carcereiro_3":"/atrio-do-sol-tablet/recursos/m/especial_Carcereiro_3.webp","especial_Corvo Ósseo_-1":"/atrio-do-sol-tablet/recursos/m/especial_Corvo%20%C3%93sseo_-1.webp","especial_Corvo Ósseo_-3":"/atrio-do-sol-tablet/recursos/m/especial_Corvo%20%C3%93sseo_-3.webp","especial_Corvo Ósseo_1":"/atrio-do-sol-tablet/recursos/m/especial_Corvo%20%C3%93sseo_1.webp","especial_Corvo Ósseo_3":"/atrio-do-sol-tablet/recursos/m/especial_Corvo%20%C3%93sseo_3.webp","especial_Morcego de Cinza_-1":"/atrio-do-sol-tablet/recursos/m/especial_Morcego%20de%20Cinza_-1.webp","especial_Morcego de Cinza_-3":"/atrio-do-sol-tablet/recursos/m/especial_Morcego%20de%20Cinza_-3.webp","especial_Morcego de Cinza_1":"/atrio-do-sol-tablet/recursos/m/especial_Morcego%20de%20Cinza_1.webp","especial_Morcego de Cinza_3":"/atrio-do-sol-tablet/recursos/m/especial_Morcego%20de%20Cinza_3.webp","especial_Rato da Cripta_-1":"/atrio-do-sol-tablet/recursos/m/especial_Rato%20da%20Cripta_-1.webp","especial_Rato da Cripta_-3":"/atrio-do-sol-tablet/recursos/m/especial_Rato%20da%20Cripta_-3.webp","especial_Rato da Cripta_1":"/atrio-do-sol-tablet/recursos/m/especial_Rato%20da%20Cripta_1.webp","especial_Rato da Cripta_3":"/atrio-do-sol-tablet/recursos/m/especial_Rato%20da%20Cripta_3.webp","especial_Sentinela_-1":"/atrio-do-sol-tablet/recursos/m/especial_Sentinela_-1.webp","especial_Sentinela_-3":"/atrio-do-sol-tablet/recursos/m/especial_Sentinela_-3.webp","especial_Sentinela_1":"/atrio-do-sol-tablet/recursos/m/especial_Sentinela_1.webp","especial_Sentinela_3":"/atrio-do-sol-tablet/recursos/m/especial_Sentinela_3.webp","especial_Vigia_-1":"/atrio-do-sol-tablet/recursos/m/especial_Vigia_-1.webp","especial_Vigia_-3":"/atrio-do-sol-tablet/recursos/m/especial_Vigia_-3.webp","especial_Vigia_1":"/atrio-do-sol-tablet/recursos/m/especial_Vigia_1.webp","especial_Vigia_3":"/atrio-do-sol-tablet/recursos/m/especial_Vigia_3.webp","golpe_Alabardeiro_-1":"/atrio-do-sol-tablet/recursos/m/golpe_Alabardeiro_-1.webp","golpe_Alabardeiro_-3":"/atrio-do-sol-tablet/recursos/m/golpe_Alabardeiro_-3.webp","golpe_Alabardeiro_1":"/atrio-do-sol-tablet/recursos/m/golpe_Alabardeiro_1.webp","golpe_Alabardeiro_3":"/atrio-do-sol-tablet/recursos/m/golpe_Alabardeiro_3.webp","golpe_Alquimista_-1":"/atrio-do-sol-tablet/recursos/m/golpe_Alquimista_-1.webp","golpe_Alquimista_-3":"/atrio-do-sol-tablet/recursos/m/golpe_Alquimista_-3.webp","golpe_Alquimista_1":"/atrio-do-sol-tablet/recursos/m/golpe_Alquimista_1.webp","golpe_Alquimista_3":"/atrio-do-sol-tablet/recursos/m/golpe_Alquimista_3.webp","golpe_Arqueiro_-1":"/atrio-do-sol-tablet/recursos/m/golpe_Arqueiro_-1.webp","golpe_Arqueiro_-3":"/atrio-do-sol-tablet/recursos/m/golpe_Arqueiro_-3.webp","golpe_Arqueiro_1":"/atrio-do-sol-tablet/recursos/m/golpe_Arqueiro_1.webp","golpe_Arqueiro_3":"/atrio-do-sol-tablet/recursos/m/golpe_Arqueiro_3.webp","golpe_Batedor_-1":"/atrio-do-sol-tablet/recursos/m/golpe_Batedor_-1.webp","golpe_Batedor_-3":"/atrio-do-sol-tablet/recursos/m/golpe_Batedor_-3.webp","golpe_Batedor_1":"/atrio-do-sol-tablet/recursos/m/golpe_Batedor_1.webp","golpe_Batedor_3":"/atrio-do-sol-tablet/recursos/m/golpe_Batedor_3.webp","golpe_Brutamontes_-1":"/atrio-do-sol-tablet/recursos/m/golpe_Brutamontes_-1.webp","golpe_Brutamontes_-3":"/atrio-do-sol-tablet/recursos/m/golpe_Brutamontes_-3.webp","golpe_Brutamontes_1":"/atrio-do-sol-tablet/recursos/m/golpe_Brutamontes_1.webp","golpe_Brutamontes_3":"/atrio-do-sol-tablet/recursos/m/golpe_Brutamontes_3.webp","golpe_Capitã_-1":"/atrio-do-sol-tablet/recursos/m/golpe_Capit%C3%A3_-1.webp","golpe_Capitã_-3":"/atrio-do-sol-tablet/recursos/m/golpe_Capit%C3%A3_-3.webp","golpe_Capitã_1":"/atrio-do-sol-tablet/recursos/m/golpe_Capit%C3%A3_1.webp","golpe_Capitã_3":"/atrio-do-sol-tablet/recursos/m/golpe_Capit%C3%A3_3.webp","golpe_Carcereiro_-1":"/atrio-do-sol-tablet/recursos/m/golpe_Carcereiro_-1.webp","golpe_Carcereiro_-3":"/atrio-do-sol-tablet/recursos/m/golpe_Carcereiro_-3.webp","golpe_Carcereiro_1":"/atrio-do-sol-tablet/recursos/m/golpe_Carcereiro_1.webp","golpe_Carcereiro_3":"/atrio-do-sol-tablet/recursos/m/golpe_Carcereiro_3.webp","golpe_Corvo Ósseo_-1":"/atrio-do-sol-tablet/recursos/m/golpe_Corvo%20%C3%93sseo_-1.webp","golpe_Corvo Ósseo_-3":"/atrio-do-sol-tablet/recursos/m/golpe_Corvo%20%C3%93sseo_-3.webp","golpe_Corvo Ósseo_1":"/atrio-do-sol-tablet/recursos/m/golpe_Corvo%20%C3%93sseo_1.webp","golpe_Corvo Ósseo_3":"/atrio-do-sol-tablet/recursos/m/golpe_Corvo%20%C3%93sseo_3.webp","golpe_Morcego de Cinza_-1":"/atrio-do-sol-tablet/recursos/m/golpe_Morcego%20de%20Cinza_-1.webp","golpe_Morcego de Cinza_-3":"/atrio-do-sol-tablet/recursos/m/golpe_Morcego%20de%20Cinza_-3.webp","golpe_Morcego de Cinza_1":"/atrio-do-sol-tablet/recursos/m/golpe_Morcego%20de%20Cinza_1.webp","golpe_Morcego de Cinza_3":"/atrio-do-sol-tablet/recursos/m/golpe_Morcego%20de%20Cinza_3.webp","golpe_Rato da Cripta_-1":"/atrio-do-sol-tablet/recursos/m/golpe_Rato%20da%20Cripta_-1.webp","golpe_Rato da Cripta_-3":"/atrio-do-sol-tablet/recursos/m/golpe_Rato%20da%20Cripta_-3.webp","golpe_Rato da Cripta_1":"/atrio-do-sol-tablet/recursos/m/golpe_Rato%20da%20Cripta_1.webp","golpe_Rato da Cripta_3":"/atrio-do-sol-tablet/recursos/m/golpe_Rato%20da%20Cripta_3.webp","golpe_Sentinela_-1":"/atrio-do-sol-tablet/recursos/m/golpe_Sentinela_-1.webp","golpe_Sentinela_-3":"/atrio-do-sol-tablet/recursos/m/golpe_Sentinela_-3.webp","golpe_Sentinela_1":"/atrio-do-sol-tablet/recursos/m/golpe_Sentinela_1.webp","golpe_Sentinela_3":"/atrio-do-sol-tablet/recursos/m/golpe_Sentinela_3.webp","golpe_Vigia_-1":"/atrio-do-sol-tablet/recursos/m/golpe_Vigia_-1.webp","golpe_Vigia_-3":"/atrio-do-sol-tablet/recursos/m/golpe_Vigia_-3.webp","golpe_Vigia_1":"/atrio-do-sol-tablet/recursos/m/golpe_Vigia_1.webp","golpe_Vigia_3":"/atrio-do-sol-tablet/recursos/m/golpe_Vigia_3.webp","vigia_Alabardeiro_-1":"/atrio-do-sol-tablet/recursos/m/vigia_Alabardeiro_-1.webp","vigia_Alabardeiro_-3":"/atrio-do-sol-tablet/recursos/m/vigia_Alabardeiro_-3.webp","vigia_Alabardeiro_1":"/atrio-do-sol-tablet/recursos/m/vigia_Alabardeiro_1.webp","vigia_Alabardeiro_3":"/atrio-do-sol-tablet/recursos/m/vigia_Alabardeiro_3.webp","vigia_Alquimista_-1":"/atrio-do-sol-tablet/recursos/m/vigia_Alquimista_-1.webp","vigia_Alquimista_-3":"/atrio-do-sol-tablet/recursos/m/vigia_Alquimista_-3.webp","vigia_Alquimista_1":"/atrio-do-sol-tablet/recursos/m/vigia_Alquimista_1.webp","vigia_Alquimista_3":"/atrio-do-sol-tablet/recursos/m/vigia_Alquimista_3.webp","vigia_Arqueiro_-1":"/atrio-do-sol-tablet/recursos/m/vigia_Arqueiro_-1.webp","vigia_Arqueiro_-3":"/atrio-do-sol-tablet/recursos/m/vigia_Arqueiro_-3.webp","vigia_Arqueiro_1":"/atrio-do-sol-tablet/recursos/m/vigia_Arqueiro_1.webp","vigia_Arqueiro_3":"/atrio-do-sol-tablet/recursos/m/vigia_Arqueiro_3.webp","vigia_Batedor_-1":"/atrio-do-sol-tablet/recursos/m/vigia_Batedor_-1.webp","vigia_Batedor_-3":"/atrio-do-sol-tablet/recursos/m/vigia_Batedor_-3.webp","vigia_Batedor_1":"/atrio-do-sol-tablet/recursos/m/vigia_Batedor_1.webp","vigia_Batedor_3":"/atrio-do-sol-tablet/recursos/m/vigia_Batedor_3.webp","vigia_Brutamontes_-1":"/atrio-do-sol-tablet/recursos/m/vigia_Brutamontes_-1.webp","vigia_Brutamontes_-3":"/atrio-do-sol-tablet/recursos/m/vigia_Brutamontes_-3.webp","vigia_Brutamontes_1":"/atrio-do-sol-tablet/recursos/m/vigia_Brutamontes_1.webp","vigia_Brutamontes_3":"/atrio-do-sol-tablet/recursos/m/vigia_Brutamontes_3.webp","vigia_Capitã_-1":"/atrio-do-sol-tablet/recursos/m/vigia_Capit%C3%A3_-1.webp","vigia_Capitã_-3":"/atrio-do-sol-tablet/recursos/m/vigia_Capit%C3%A3_-3.webp","vigia_Capitã_1":"/atrio-do-sol-tablet/recursos/m/vigia_Capit%C3%A3_1.webp","vigia_Capitã_3":"/atrio-do-sol-tablet/recursos/m/vigia_Capit%C3%A3_3.webp","vigia_Carcereiro_-1":"/atrio-do-sol-tablet/recursos/m/vigia_Carcereiro_-1.webp","vigia_Carcereiro_-3":"/atrio-do-sol-tablet/recursos/m/vigia_Carcereiro_-3.webp","vigia_Carcereiro_1":"/atrio-do-sol-tablet/recursos/m/vigia_Carcereiro_1.webp","vigia_Carcereiro_3":"/atrio-do-sol-tablet/recursos/m/vigia_Carcereiro_3.webp","vigia_Corvo Ósseo_-1":"/atrio-do-sol-tablet/recursos/m/vigia_Corvo%20%C3%93sseo_-1.webp","vigia_Corvo Ósseo_-3":"/atrio-do-sol-tablet/recursos/m/vigia_Corvo%20%C3%93sseo_-3.webp","vigia_Corvo Ósseo_1":"/atrio-do-sol-tablet/recursos/m/vigia_Corvo%20%C3%93sseo_1.webp","vigia_Corvo Ósseo_3":"/atrio-do-sol-tablet/recursos/m/vigia_Corvo%20%C3%93sseo_3.webp","vigia_Morcego de Cinza_-1":"/atrio-do-sol-tablet/recursos/m/vigia_Morcego%20de%20Cinza_-1.webp","vigia_Morcego de Cinza_-3":"/atrio-do-sol-tablet/recursos/m/vigia_Morcego%20de%20Cinza_-3.webp","vigia_Morcego de Cinza_1":"/atrio-do-sol-tablet/recursos/m/vigia_Morcego%20de%20Cinza_1.webp","vigia_Morcego de Cinza_3":"/atrio-do-sol-tablet/recursos/m/vigia_Morcego%20de%20Cinza_3.webp","vigia_Rato da Cripta_-1":"/atrio-do-sol-tablet/recursos/m/vigia_Rato%20da%20Cripta_-1.webp","vigia_Rato da Cripta_-3":"/atrio-do-sol-tablet/recursos/m/vigia_Rato%20da%20Cripta_-3.webp","vigia_Rato da Cripta_1":"/atrio-do-sol-tablet/recursos/m/vigia_Rato%20da%20Cripta_1.webp","vigia_Rato da Cripta_3":"/atrio-do-sol-tablet/recursos/m/vigia_Rato%20da%20Cripta_3.webp","vigia_Sentinela_-1":"/atrio-do-sol-tablet/recursos/m/vigia_Sentinela_-1.webp","vigia_Sentinela_-3":"/atrio-do-sol-tablet/recursos/m/vigia_Sentinela_-3.webp","vigia_Sentinela_1":"/atrio-do-sol-tablet/recursos/m/vigia_Sentinela_1.webp","vigia_Sentinela_3":"/atrio-do-sol-tablet/recursos/m/vigia_Sentinela_3.webp","vigia_Vigia_-1":"/atrio-do-sol-tablet/recursos/m/vigia_Vigia_-1.webp","vigia_Vigia_-3":"/atrio-do-sol-tablet/recursos/m/vigia_Vigia_-3.webp","vigia_Vigia_1":"/atrio-do-sol-tablet/recursos/m/vigia_Vigia_1.webp","vigia_Vigia_3":"/atrio-do-sol-tablet/recursos/m/vigia_Vigia_3.webp"},"repousosTablet":{"lira#arma:espada_ferro|maoSecundaria:-|capacete:-|armadura:-|luvas:-|botas:-|amuleto:-":["/atrio-do-sol-tablet/recursos/r0_-3.webp","/atrio-do-sol-tablet/recursos/r0_-1.webp","/atrio-do-sol-tablet/recursos/r0_1.webp","/atrio-do-sol-tablet/recursos/r0_3.webp"],"clerigo#arma:cajado_simples|maoSecundaria:-|capacete:-|armadura:-|luvas:-|botas:-|amuleto:-":["/atrio-do-sol-tablet/recursos/r1_-3.webp","/atrio-do-sol-tablet/recursos/r1_-1.webp","/atrio-do-sol-tablet/recursos/r1_1.webp","/atrio-do-sol-tablet/recursos/r1_3.webp"],"arqueira#arma:arco_madeira|maoSecundaria:-|capacete:-|armadura:-|luvas:-|botas:-|amuleto:-":["/atrio-do-sol-tablet/recursos/r2_-3.webp","/atrio-do-sol-tablet/recursos/r2_-1.webp","/atrio-do-sol-tablet/recursos/r2_1.webp","/atrio-do-sol-tablet/recursos/r2_3.webp"],"maren#arma:martelo_maren|maoSecundaria:-|capacete:-|armadura:-|luvas:-|botas:-|amuleto:-":["/atrio-do-sol-tablet/recursos/r3_-3.webp","/atrio-do-sol-tablet/recursos/r3_-1.webp","/atrio-do-sol-tablet/recursos/r3_1.webp","/atrio-do-sol-tablet/recursos/r3_3.webp"]}})</script><script>// Relógio da simulação. A interface e os controles do navegador continuam ativos.
+<script>Object.assign(window,{"pisosTablet":{"7":"/atrio-do-sol-tablet/recursos/pedra-07.webp","8":"/atrio-do-sol-tablet/recursos/pedra-08.webp","9":"/atrio-do-sol-tablet/recursos/pedra-09.webp"},"folhasTablet":{"lira#arma:espada_ferro|maoSecundaria:-|capacete:-|armadura:-|luvas:-|botas:-|amuleto:-":["/atrio-do-sol-tablet/recursos/p0.png","/atrio-do-sol-tablet/recursos/p1.png","/atrio-do-sol-tablet/recursos/p2.png","/atrio-do-sol-tablet/recursos/p3.png"],"clerigo#arma:cajado_simples|maoSecundaria:-|capacete:-|armadura:-|luvas:-|botas:-|amuleto:-":["/atrio-do-sol-tablet/recursos/p4.png","/atrio-do-sol-tablet/recursos/p5.png","/atrio-do-sol-tablet/recursos/p6.png","/atrio-do-sol-tablet/recursos/p7.png"],"arqueira#arma:arco_madeira|maoSecundaria:-|capacete:-|armadura:-|luvas:-|botas:-|amuleto:-":["/atrio-do-sol-tablet/recursos/p8.png","/atrio-do-sol-tablet/recursos/p9.png","/atrio-do-sol-tablet/recursos/p10.png","/atrio-do-sol-tablet/recursos/p11.png"],"maren#arma:martelo_maren|maoSecundaria:-|capacete:-|armadura:-|luvas:-|botas:-|amuleto:-":["/atrio-do-sol-tablet/recursos/p12.png","/atrio-do-sol-tablet/recursos/p13.png","/atrio-do-sol-tablet/recursos/p14.png","/atrio-do-sol-tablet/recursos/p15.png"],"esqueleto#arma:espada_reta|maoSecundaria:-|capacete:-|armadura:-|luvas:-|botas:-|amuleto:-":["/atrio-do-sol-tablet/recursos/passo-osso-0.webp","/atrio-do-sol-tablet/recursos/passo-osso-1.webp","/atrio-do-sol-tablet/recursos/passo-osso-2.webp","/atrio-do-sol-tablet/recursos/passo-osso-3.webp"]},"marchasTablet":{"andar_Alabardeiro_-1":"/atrio-do-sol-tablet/recursos/m/andar_Alabardeiro_-1.webp","andar_Alabardeiro_-3":"/atrio-do-sol-tablet/recursos/m/andar_Alabardeiro_-3.webp","andar_Alabardeiro_1":"/atrio-do-sol-tablet/recursos/m/andar_Alabardeiro_1.webp","andar_Alabardeiro_3":"/atrio-do-sol-tablet/recursos/m/andar_Alabardeiro_3.webp","andar_Alquimista_-1":"/atrio-do-sol-tablet/recursos/m/andar_Alquimista_-1.webp","andar_Alquimista_-3":"/atrio-do-sol-tablet/recursos/m/andar_Alquimista_-3.webp","andar_Alquimista_1":"/atrio-do-sol-tablet/recursos/m/andar_Alquimista_1.webp","andar_Alquimista_3":"/atrio-do-sol-tablet/recursos/m/andar_Alquimista_3.webp","andar_Arqueiro_-1":"/atrio-do-sol-tablet/recursos/m/andar_Arqueiro_-1.webp","andar_Arqueiro_-3":"/atrio-do-sol-tablet/recursos/m/andar_Arqueiro_-3.webp","andar_Arqueiro_1":"/atrio-do-sol-tablet/recursos/m/andar_Arqueiro_1.webp","andar_Arqueiro_3":"/atrio-do-sol-tablet/recursos/m/andar_Arqueiro_3.webp","andar_Batedor_-1":"/atrio-do-sol-tablet/recursos/m/andar_Batedor_-1.webp","andar_Batedor_-3":"/atrio-do-sol-tablet/recursos/m/andar_Batedor_-3.webp","andar_Batedor_1":"/atrio-do-sol-tablet/recursos/m/andar_Batedor_1.webp","andar_Batedor_3":"/atrio-do-sol-tablet/recursos/m/andar_Batedor_3.webp","andar_Brutamontes_-1":"/atrio-do-sol-tablet/recursos/m/andar_Brutamontes_-1.webp","andar_Brutamontes_-3":"/atrio-do-sol-tablet/recursos/m/andar_Brutamontes_-3.webp","andar_Brutamontes_1":"/atrio-do-sol-tablet/recursos/m/andar_Brutamontes_1.webp","andar_Brutamontes_3":"/atrio-do-sol-tablet/recursos/m/andar_Brutamontes_3.webp","andar_Capitã_-1":"/atrio-do-sol-tablet/recursos/m/andar_Capit%C3%A3_-1.webp","andar_Capitã_-3":"/atrio-do-sol-tablet/recursos/m/andar_Capit%C3%A3_-3.webp","andar_Capitã_1":"/atrio-do-sol-tablet/recursos/m/andar_Capit%C3%A3_1.webp","andar_Capitã_3":"/atrio-do-sol-tablet/recursos/m/andar_Capit%C3%A3_3.webp","andar_Carcereiro_-1":"/atrio-do-sol-tablet/recursos/m/andar_Carcereiro_-1.webp","andar_Carcereiro_-3":"/atrio-do-sol-tablet/recursos/m/andar_Carcereiro_-3.webp","andar_Carcereiro_1":"/atrio-do-sol-tablet/recursos/m/andar_Carcereiro_1.webp","andar_Carcereiro_3":"/atrio-do-sol-tablet/recursos/m/andar_Carcereiro_3.webp","andar_Corvo Ósseo_-1":"/atrio-do-sol-tablet/recursos/m/andar_Corvo%20%C3%93sseo_-1.webp","andar_Corvo Ósseo_-3":"/atrio-do-sol-tablet/recursos/m/andar_Corvo%20%C3%93sseo_-3.webp","andar_Corvo Ósseo_1":"/atrio-do-sol-tablet/recursos/m/andar_Corvo%20%C3%93sseo_1.webp","andar_Corvo Ósseo_3":"/atrio-do-sol-tablet/recursos/m/andar_Corvo%20%C3%93sseo_3.webp","andar_Morcego de Cinza_-1":"/atrio-do-sol-tablet/recursos/m/andar_Morcego%20de%20Cinza_-1.webp","andar_Morcego de Cinza_-3":"/atrio-do-sol-tablet/recursos/m/andar_Morcego%20de%20Cinza_-3.webp","andar_Morcego de Cinza_1":"/atrio-do-sol-tablet/recursos/m/andar_Morcego%20de%20Cinza_1.webp","andar_Morcego de Cinza_3":"/atrio-do-sol-tablet/recursos/m/andar_Morcego%20de%20Cinza_3.webp","andar_Rato da Cripta_-1":"/atrio-do-sol-tablet/recursos/m/andar_Rato%20da%20Cripta_-1.webp","andar_Rato da Cripta_-3":"/atrio-do-sol-tablet/recursos/m/andar_Rato%20da%20Cripta_-3.webp","andar_Rato da Cripta_1":"/atrio-do-sol-tablet/recursos/m/andar_Rato%20da%20Cripta_1.webp","andar_Rato da Cripta_3":"/atrio-do-sol-tablet/recursos/m/andar_Rato%20da%20Cripta_3.webp","andar_Sentinela_-1":"/atrio-do-sol-tablet/recursos/m/andar_Sentinela_-1.webp","andar_Sentinela_-3":"/atrio-do-sol-tablet/recursos/m/andar_Sentinela_-3.webp","andar_Sentinela_1":"/atrio-do-sol-tablet/recursos/m/andar_Sentinela_1.webp","andar_Sentinela_3":"/atrio-do-sol-tablet/recursos/m/andar_Sentinela_3.webp","andar_Vigia_-1":"/atrio-do-sol-tablet/recursos/m/andar_Vigia_-1.webp","andar_Vigia_-3":"/atrio-do-sol-tablet/recursos/m/andar_Vigia_-3.webp","andar_Vigia_1":"/atrio-do-sol-tablet/recursos/m/andar_Vigia_1.webp","andar_Vigia_3":"/atrio-do-sol-tablet/recursos/m/andar_Vigia_3.webp","especial_Alabardeiro_-1":"/atrio-do-sol-tablet/recursos/m/especial_Alabardeiro_-1.webp","especial_Alabardeiro_-3":"/atrio-do-sol-tablet/recursos/m/especial_Alabardeiro_-3.webp","especial_Alabardeiro_1":"/atrio-do-sol-tablet/recursos/m/especial_Alabardeiro_1.webp","especial_Alabardeiro_3":"/atrio-do-sol-tablet/recursos/m/especial_Alabardeiro_3.webp","especial_Alquimista_-1":"/atrio-do-sol-tablet/recursos/m/especial_Alquimista_-1.webp","especial_Alquimista_-3":"/atrio-do-sol-tablet/recursos/m/especial_Alquimista_-3.webp","especial_Alquimista_1":"/atrio-do-sol-tablet/recursos/m/especial_Alquimista_1.webp","especial_Alquimista_3":"/atrio-do-sol-tablet/recursos/m/especial_Alquimista_3.webp","especial_Arqueiro_-1":"/atrio-do-sol-tablet/recursos/m/especial_Arqueiro_-1.webp","especial_Arqueiro_-3":"/atrio-do-sol-tablet/recursos/m/especial_Arqueiro_-3.webp","especial_Arqueiro_1":"/atrio-do-sol-tablet/recursos/m/especial_Arqueiro_1.webp","especial_Arqueiro_3":"/atrio-do-sol-tablet/recursos/m/especial_Arqueiro_3.webp","especial_Batedor_-1":"/atrio-do-sol-tablet/recursos/m/especial_Batedor_-1.webp","especial_Batedor_-3":"/atrio-do-sol-tablet/recursos/m/especial_Batedor_-3.webp","especial_Batedor_1":"/atrio-do-sol-tablet/recursos/m/especial_Batedor_1.webp","especial_Batedor_3":"/atrio-do-sol-tablet/recursos/m/especial_Batedor_3.webp","especial_Brutamontes_-1":"/atrio-do-sol-tablet/recursos/m/especial_Brutamontes_-1.webp","especial_Brutamontes_-3":"/atrio-do-sol-tablet/recursos/m/especial_Brutamontes_-3.webp","especial_Brutamontes_1":"/atrio-do-sol-tablet/recursos/m/especial_Brutamontes_1.webp","especial_Brutamontes_3":"/atrio-do-sol-tablet/recursos/m/especial_Brutamontes_3.webp","especial_Capitã_-1":"/atrio-do-sol-tablet/recursos/m/especial_Capit%C3%A3_-1.webp","especial_Capitã_-3":"/atrio-do-sol-tablet/recursos/m/especial_Capit%C3%A3_-3.webp","especial_Capitã_1":"/atrio-do-sol-tablet/recursos/m/especial_Capit%C3%A3_1.webp","especial_Capitã_3":"/atrio-do-sol-tablet/recursos/m/especial_Capit%C3%A3_3.webp","especial_Carcereiro_-1":"/atrio-do-sol-tablet/recursos/m/especial_Carcereiro_-1.webp","especial_Carcereiro_-3":"/atrio-do-sol-tablet/recursos/m/especial_Carcereiro_-3.webp","especial_Carcereiro_1":"/atrio-do-sol-tablet/recursos/m/especial_Carcereiro_1.webp","especial_Carcereiro_3":"/atrio-do-sol-tablet/recursos/m/especial_Carcereiro_3.webp","especial_Corvo Ósseo_-1":"/atrio-do-sol-tablet/recursos/m/especial_Corvo%20%C3%93sseo_-1.webp","especial_Corvo Ósseo_-3":"/atrio-do-sol-tablet/recursos/m/especial_Corvo%20%C3%93sseo_-3.webp","especial_Corvo Ósseo_1":"/atrio-do-sol-tablet/recursos/m/especial_Corvo%20%C3%93sseo_1.webp","especial_Corvo Ósseo_3":"/atrio-do-sol-tablet/recursos/m/especial_Corvo%20%C3%93sseo_3.webp","especial_Morcego de Cinza_-1":"/atrio-do-sol-tablet/recursos/m/especial_Morcego%20de%20Cinza_-1.webp","especial_Morcego de Cinza_-3":"/atrio-do-sol-tablet/recursos/m/especial_Morcego%20de%20Cinza_-3.webp","especial_Morcego de Cinza_1":"/atrio-do-sol-tablet/recursos/m/especial_Morcego%20de%20Cinza_1.webp","especial_Morcego de Cinza_3":"/atrio-do-sol-tablet/recursos/m/especial_Morcego%20de%20Cinza_3.webp","especial_Rato da Cripta_-1":"/atrio-do-sol-tablet/recursos/m/especial_Rato%20da%20Cripta_-1.webp","especial_Rato da Cripta_-3":"/atrio-do-sol-tablet/recursos/m/especial_Rato%20da%20Cripta_-3.webp","especial_Rato da Cripta_1":"/atrio-do-sol-tablet/recursos/m/especial_Rato%20da%20Cripta_1.webp","especial_Rato da Cripta_3":"/atrio-do-sol-tablet/recursos/m/especial_Rato%20da%20Cripta_3.webp","especial_Sentinela_-1":"/atrio-do-sol-tablet/recursos/m/especial_Sentinela_-1.webp","especial_Sentinela_-3":"/atrio-do-sol-tablet/recursos/m/especial_Sentinela_-3.webp","especial_Sentinela_1":"/atrio-do-sol-tablet/recursos/m/especial_Sentinela_1.webp","especial_Sentinela_3":"/atrio-do-sol-tablet/recursos/m/especial_Sentinela_3.webp","especial_Vigia_-1":"/atrio-do-sol-tablet/recursos/m/especial_Vigia_-1.webp","especial_Vigia_-3":"/atrio-do-sol-tablet/recursos/m/especial_Vigia_-3.webp","especial_Vigia_1":"/atrio-do-sol-tablet/recursos/m/especial_Vigia_1.webp","especial_Vigia_3":"/atrio-do-sol-tablet/recursos/m/especial_Vigia_3.webp","golpe_Alabardeiro_-1":"/atrio-do-sol-tablet/recursos/m/golpe_Alabardeiro_-1.webp","golpe_Alabardeiro_-3":"/atrio-do-sol-tablet/recursos/m/golpe_Alabardeiro_-3.webp","golpe_Alabardeiro_1":"/atrio-do-sol-tablet/recursos/m/golpe_Alabardeiro_1.webp","golpe_Alabardeiro_3":"/atrio-do-sol-tablet/recursos/m/golpe_Alabardeiro_3.webp","golpe_Alquimista_-1":"/atrio-do-sol-tablet/recursos/m/golpe_Alquimista_-1.webp","golpe_Alquimista_-3":"/atrio-do-sol-tablet/recursos/m/golpe_Alquimista_-3.webp","golpe_Alquimista_1":"/atrio-do-sol-tablet/recursos/m/golpe_Alquimista_1.webp","golpe_Alquimista_3":"/atrio-do-sol-tablet/recursos/m/golpe_Alquimista_3.webp","golpe_Arqueiro_-1":"/atrio-do-sol-tablet/recursos/m/golpe_Arqueiro_-1.webp","golpe_Arqueiro_-3":"/atrio-do-sol-tablet/recursos/m/golpe_Arqueiro_-3.webp","golpe_Arqueiro_1":"/atrio-do-sol-tablet/recursos/m/golpe_Arqueiro_1.webp","golpe_Arqueiro_3":"/atrio-do-sol-tablet/recursos/m/golpe_Arqueiro_3.webp","golpe_Batedor_-1":"/atrio-do-sol-tablet/recursos/m/golpe_Batedor_-1.webp","golpe_Batedor_-3":"/atrio-do-sol-tablet/recursos/m/golpe_Batedor_-3.webp","golpe_Batedor_1":"/atrio-do-sol-tablet/recursos/m/golpe_Batedor_1.webp","golpe_Batedor_3":"/atrio-do-sol-tablet/recursos/m/golpe_Batedor_3.webp","golpe_Brutamontes_-1":"/atrio-do-sol-tablet/recursos/m/golpe_Brutamontes_-1.webp","golpe_Brutamontes_-3":"/atrio-do-sol-tablet/recursos/m/golpe_Brutamontes_-3.webp","golpe_Brutamontes_1":"/atrio-do-sol-tablet/recursos/m/golpe_Brutamontes_1.webp","golpe_Brutamontes_3":"/atrio-do-sol-tablet/recursos/m/golpe_Brutamontes_3.webp","golpe_Capitã_-1":"/atrio-do-sol-tablet/recursos/m/golpe_Capit%C3%A3_-1.webp","golpe_Capitã_-3":"/atrio-do-sol-tablet/recursos/m/golpe_Capit%C3%A3_-3.webp","golpe_Capitã_1":"/atrio-do-sol-tablet/recursos/m/golpe_Capit%C3%A3_1.webp","golpe_Capitã_3":"/atrio-do-sol-tablet/recursos/m/golpe_Capit%C3%A3_3.webp","golpe_Carcereiro_-1":"/atrio-do-sol-tablet/recursos/m/golpe_Carcereiro_-1.webp","golpe_Carcereiro_-3":"/atrio-do-sol-tablet/recursos/m/golpe_Carcereiro_-3.webp","golpe_Carcereiro_1":"/atrio-do-sol-tablet/recursos/m/golpe_Carcereiro_1.webp","golpe_Carcereiro_3":"/atrio-do-sol-tablet/recursos/m/golpe_Carcereiro_3.webp","golpe_Corvo Ósseo_-1":"/atrio-do-sol-tablet/recursos/m/golpe_Corvo%20%C3%93sseo_-1.webp","golpe_Corvo Ósseo_-3":"/atrio-do-sol-tablet/recursos/m/golpe_Corvo%20%C3%93sseo_-3.webp","golpe_Corvo Ósseo_1":"/atrio-do-sol-tablet/recursos/m/golpe_Corvo%20%C3%93sseo_1.webp","golpe_Corvo Ósseo_3":"/atrio-do-sol-tablet/recursos/m/golpe_Corvo%20%C3%93sseo_3.webp","golpe_Morcego de Cinza_-1":"/atrio-do-sol-tablet/recursos/m/golpe_Morcego%20de%20Cinza_-1.webp","golpe_Morcego de Cinza_-3":"/atrio-do-sol-tablet/recursos/m/golpe_Morcego%20de%20Cinza_-3.webp","golpe_Morcego de Cinza_1":"/atrio-do-sol-tablet/recursos/m/golpe_Morcego%20de%20Cinza_1.webp","golpe_Morcego de Cinza_3":"/atrio-do-sol-tablet/recursos/m/golpe_Morcego%20de%20Cinza_3.webp","golpe_Rato da Cripta_-1":"/atrio-do-sol-tablet/recursos/m/golpe_Rato%20da%20Cripta_-1.webp","golpe_Rato da Cripta_-3":"/atrio-do-sol-tablet/recursos/m/golpe_Rato%20da%20Cripta_-3.webp","golpe_Rato da Cripta_1":"/atrio-do-sol-tablet/recursos/m/golpe_Rato%20da%20Cripta_1.webp","golpe_Rato da Cripta_3":"/atrio-do-sol-tablet/recursos/m/golpe_Rato%20da%20Cripta_3.webp","golpe_Sentinela_-1":"/atrio-do-sol-tablet/recursos/m/golpe_Sentinela_-1.webp","golpe_Sentinela_-3":"/atrio-do-sol-tablet/recursos/m/golpe_Sentinela_-3.webp","golpe_Sentinela_1":"/atrio-do-sol-tablet/recursos/m/golpe_Sentinela_1.webp","golpe_Sentinela_3":"/atrio-do-sol-tablet/recursos/m/golpe_Sentinela_3.webp","golpe_Vigia_-1":"/atrio-do-sol-tablet/recursos/m/golpe_Vigia_-1.webp","golpe_Vigia_-3":"/atrio-do-sol-tablet/recursos/m/golpe_Vigia_-3.webp","golpe_Vigia_1":"/atrio-do-sol-tablet/recursos/m/golpe_Vigia_1.webp","golpe_Vigia_3":"/atrio-do-sol-tablet/recursos/m/golpe_Vigia_3.webp","vigia_Alabardeiro_-1":"/atrio-do-sol-tablet/recursos/m/vigia_Alabardeiro_-1.webp","vigia_Alabardeiro_-3":"/atrio-do-sol-tablet/recursos/m/vigia_Alabardeiro_-3.webp","vigia_Alabardeiro_1":"/atrio-do-sol-tablet/recursos/m/vigia_Alabardeiro_1.webp","vigia_Alabardeiro_3":"/atrio-do-sol-tablet/recursos/m/vigia_Alabardeiro_3.webp","vigia_Alquimista_-1":"/atrio-do-sol-tablet/recursos/m/vigia_Alquimista_-1.webp","vigia_Alquimista_-3":"/atrio-do-sol-tablet/recursos/m/vigia_Alquimista_-3.webp","vigia_Alquimista_1":"/atrio-do-sol-tablet/recursos/m/vigia_Alquimista_1.webp","vigia_Alquimista_3":"/atrio-do-sol-tablet/recursos/m/vigia_Alquimista_3.webp","vigia_Arqueiro_-1":"/atrio-do-sol-tablet/recursos/m/vigia_Arqueiro_-1.webp","vigia_Arqueiro_-3":"/atrio-do-sol-tablet/recursos/m/vigia_Arqueiro_-3.webp","vigia_Arqueiro_1":"/atrio-do-sol-tablet/recursos/m/vigia_Arqueiro_1.webp","vigia_Arqueiro_3":"/atrio-do-sol-tablet/recursos/m/vigia_Arqueiro_3.webp","vigia_Batedor_-1":"/atrio-do-sol-tablet/recursos/m/vigia_Batedor_-1.webp","vigia_Batedor_-3":"/atrio-do-sol-tablet/recursos/m/vigia_Batedor_-3.webp","vigia_Batedor_1":"/atrio-do-sol-tablet/recursos/m/vigia_Batedor_1.webp","vigia_Batedor_3":"/atrio-do-sol-tablet/recursos/m/vigia_Batedor_3.webp","vigia_Brutamontes_-1":"/atrio-do-sol-tablet/recursos/m/vigia_Brutamontes_-1.webp","vigia_Brutamontes_-3":"/atrio-do-sol-tablet/recursos/m/vigia_Brutamontes_-3.webp","vigia_Brutamontes_1":"/atrio-do-sol-tablet/recursos/m/vigia_Brutamontes_1.webp","vigia_Brutamontes_3":"/atrio-do-sol-tablet/recursos/m/vigia_Brutamontes_3.webp","vigia_Capitã_-1":"/atrio-do-sol-tablet/recursos/m/vigia_Capit%C3%A3_-1.webp","vigia_Capitã_-3":"/atrio-do-sol-tablet/recursos/m/vigia_Capit%C3%A3_-3.webp","vigia_Capitã_1":"/atrio-do-sol-tablet/recursos/m/vigia_Capit%C3%A3_1.webp","vigia_Capitã_3":"/atrio-do-sol-tablet/recursos/m/vigia_Capit%C3%A3_3.webp","vigia_Carcereiro_-1":"/atrio-do-sol-tablet/recursos/m/vigia_Carcereiro_-1.webp","vigia_Carcereiro_-3":"/atrio-do-sol-tablet/recursos/m/vigia_Carcereiro_-3.webp","vigia_Carcereiro_1":"/atrio-do-sol-tablet/recursos/m/vigia_Carcereiro_1.webp","vigia_Carcereiro_3":"/atrio-do-sol-tablet/recursos/m/vigia_Carcereiro_3.webp","vigia_Corvo Ósseo_-1":"/atrio-do-sol-tablet/recursos/m/vigia_Corvo%20%C3%93sseo_-1.webp","vigia_Corvo Ósseo_-3":"/atrio-do-sol-tablet/recursos/m/vigia_Corvo%20%C3%93sseo_-3.webp","vigia_Corvo Ósseo_1":"/atrio-do-sol-tablet/recursos/m/vigia_Corvo%20%C3%93sseo_1.webp","vigia_Corvo Ósseo_3":"/atrio-do-sol-tablet/recursos/m/vigia_Corvo%20%C3%93sseo_3.webp","vigia_Morcego de Cinza_-1":"/atrio-do-sol-tablet/recursos/m/vigia_Morcego%20de%20Cinza_-1.webp","vigia_Morcego de Cinza_-3":"/atrio-do-sol-tablet/recursos/m/vigia_Morcego%20de%20Cinza_-3.webp","vigia_Morcego de Cinza_1":"/atrio-do-sol-tablet/recursos/m/vigia_Morcego%20de%20Cinza_1.webp","vigia_Morcego de Cinza_3":"/atrio-do-sol-tablet/recursos/m/vigia_Morcego%20de%20Cinza_3.webp","vigia_Rato da Cripta_-1":"/atrio-do-sol-tablet/recursos/m/vigia_Rato%20da%20Cripta_-1.webp","vigia_Rato da Cripta_-3":"/atrio-do-sol-tablet/recursos/m/vigia_Rato%20da%20Cripta_-3.webp","vigia_Rato da Cripta_1":"/atrio-do-sol-tablet/recursos/m/vigia_Rato%20da%20Cripta_1.webp","vigia_Rato da Cripta_3":"/atrio-do-sol-tablet/recursos/m/vigia_Rato%20da%20Cripta_3.webp","vigia_Sentinela_-1":"/atrio-do-sol-tablet/recursos/m/vigia_Sentinela_-1.webp","vigia_Sentinela_-3":"/atrio-do-sol-tablet/recursos/m/vigia_Sentinela_-3.webp","vigia_Sentinela_1":"/atrio-do-sol-tablet/recursos/m/vigia_Sentinela_1.webp","vigia_Sentinela_3":"/atrio-do-sol-tablet/recursos/m/vigia_Sentinela_3.webp","vigia_Vigia_-1":"/atrio-do-sol-tablet/recursos/m/vigia_Vigia_-1.webp","vigia_Vigia_-3":"/atrio-do-sol-tablet/recursos/m/vigia_Vigia_-3.webp","vigia_Vigia_1":"/atrio-do-sol-tablet/recursos/m/vigia_Vigia_1.webp","vigia_Vigia_3":"/atrio-do-sol-tablet/recursos/m/vigia_Vigia_3.webp"},"repousosTablet":{"lira#arma:espada_ferro|maoSecundaria:-|capacete:-|armadura:-|luvas:-|botas:-|amuleto:-":["/atrio-do-sol-tablet/recursos/r0_-3.webp","/atrio-do-sol-tablet/recursos/r0_-1.webp","/atrio-do-sol-tablet/recursos/r0_1.webp","/atrio-do-sol-tablet/recursos/r0_3.webp"],"clerigo#arma:cajado_simples|maoSecundaria:-|capacete:-|armadura:-|luvas:-|botas:-|amuleto:-":["/atrio-do-sol-tablet/recursos/r1_-3.webp","/atrio-do-sol-tablet/recursos/r1_-1.webp","/atrio-do-sol-tablet/recursos/r1_1.webp","/atrio-do-sol-tablet/recursos/r1_3.webp"],"arqueira#arma:arco_madeira|maoSecundaria:-|capacete:-|armadura:-|luvas:-|botas:-|amuleto:-":["/atrio-do-sol-tablet/recursos/r2_-3.webp","/atrio-do-sol-tablet/recursos/r2_-1.webp","/atrio-do-sol-tablet/recursos/r2_1.webp","/atrio-do-sol-tablet/recursos/r2_3.webp"],"maren#arma:martelo_maren|maoSecundaria:-|capacete:-|armadura:-|luvas:-|botas:-|amuleto:-":["/atrio-do-sol-tablet/recursos/r3_-3.webp","/atrio-do-sol-tablet/recursos/r3_-1.webp","/atrio-do-sol-tablet/recursos/r3_1.webp","/atrio-do-sol-tablet/recursos/r3_3.webp"]}})</script><script>// Relógio da simulação. A interface e os controles do navegador continuam ativos.
 const tempoJogo=(()=>{
  let parada=null,desconto=0,geracao=0
  const timers=new Set(),pendentes=[]
@@ -316,6 +316,7 @@ const cenaEntrada={
 }
 // Estatísticas: [vida, ataque, alcance, matiz]. Nomes sem arte própria aparecem como dummy com o nome em cima.
 const MONSTRO={
+ 'Serpente Óssea':[12,5,1,0],Recruta:[14,4,1,255],
  'Arauto Ósseo':[12,3,3,0],Carpideira:[10,3,2,0],'Sacerdote Cinzento':[30,4,3,0],
  Batedor:[9,3,1,240],Arqueiro:[9,3,4,225],Brutamontes:[16,5,1,280],Alquimista:[10,2,2,140],
  'Vigia':[10,3,1,260],'Sentinela':[10,3,3,225],'Alabardeiro':[12,4,2,280],'Capitã':[26,5,1,300],'Lobo Ósseo':[10,4,1,0],'Carcereiro':[36,6,1,300],
@@ -487,7 +488,26 @@ const cenaAndar08={
   inimigo('Carpideira',13,1,1),inimigo('Corvo Ósseo',11,1,1),inimigo('Corvo Ósseo',15,0,1),
   inimigo('Sacerdote Cinzento',24,8,2),inimigo('Vigia',22,6,2),inimigo('Sentinela',22,10,2)]
 }
-const andares=[cenaEntrada,cenaAndar02,cenaAndar03,cenaAndar04,cenaAndar05,cenaAndar06,cenaAndar07,cenaAndar08]
+const cenaAndar09={
+ numero:9,titulo:'ANDAR 09',subtitulo:'Poço das Brasas',saidaNome:'ESCADA',herois:5,
+ largura:28,altura:18,obrigatorios:[0,2],territorios:{1:3},
+ avisoSaida:'Limpe o Arco norte e a Plataforma da coluna',
+ objetivo:()=>units.some(u=>u.hp&&u.sala===0)?'Arco norte • investigue o piso e elimine a guarda':units.some(u=>u.hp&&u.sala===2)?'Silencie o Arauto e limpe a Plataforma':'Siga Maren até a escada',
+ tema:{seed:909,arteSeed:915,ambiente:'#3a141481',pedra:['#9e7059','#936554','#a1846d','#826157','#705550'],muro1:'#663e39',muro2:'#432e34',sol:[[4,9],[8,8],[12,6],[15,11],[16,8],[13,0],[13,17],[22,9],[26,8]]},
+ salas:[[1,7,4,5],[6,7,4,4],[6,3,14,4],[6,11,14,4],[16,7,8,4],[10,0,8,2],[10,16,6,2],[26,7,2,4]],
+ corredores:[[5,8,1,2],[13,2,2,1],[12,15,2,1],[20,6,4,1],[20,11,4,1],[24,8,2,2]],
+ passagens:[[5,8.5,-1],[13.5,2,1],[12.5,15,1],[24.5,8.5,-1]],
+ pilares:[[9,5],[14,5],[9,13],[14,13],[21,7],[21,10]],
+ entrada:[1,9],bau:[14,17],saida:[27,10],
+ exploracao:{raio:6,ocultas:[]},
+ pilhas:[[21,6,2],[20,11,2],[22,11,2]],
+ armadilhas:[[15,3,'rocha',[6,3]],[11,4,'fogo'],[9,8,'abismo'],[12,12,'fogo'],[18,13,'presa'],[16,1,'espinhos'],[22,10,'veneno',[22,6]],[17,8,'lamina','j'],[25,9,'gas']],
+ grupo:[...GRUPO4([4,9],[3,8],[3,10],[4,10]),['Osso',4,8,22,5,1,0],
+  inimigo('Carpideira',13,6,0),inimigo('Serpente Óssea',11,5,0),inimigo('Sentinela',15,4,0),
+  inimigo('Coveiro',13,14,1),inimigo('Serpente Óssea',10,12,1),inimigo('Serpente Óssea',16,12,1),
+  inimigo('Arauto Ósseo',23,8,2),inimigo('Recruta',20,9,2),inimigo('Vigia',19,7,2)]
+}
+const andares=[cenaEntrada,cenaAndar02,cenaAndar03,cenaAndar04,cenaAndar05,cenaAndar06,cenaAndar07,cenaAndar08,cenaAndar09]
 let andarAtual=location.hash==='#treino'?0:1,cenaAtual=andares[andarAtual]
 
 
@@ -1167,8 +1187,54 @@ cenaAndar08.falas={"entrada":[["#","ANDAR 08 — Capela das Cinzas"],
  ["*","Maren fecha os olhos. Quase sorri."],
  ["*","A última linha escrita: \"Lira. Noa. Ivo. Maren.\" Depois dos nomes, espaço."],
  ["Ivo","Eu não quero saber o meu."],
- ["*","Lira arranca o livro da corrente e leva."],
- ["#","FIM DA PRÉVIA — Capela das Cinzas"]]}
+ ["*","Lira arranca o livro da corrente e leva."]]}
+
+cenaAndar09.falas={"entrada":[["#","ANDAR 09 — Poço das Brasas"],
+ ["*","Calor. Um poço largo como uma praça sobe até perder de vista. Dentro dele, às centenas, sobem fagulhas douradas."],
+ ["Ivo","Parecem… como é que você chama aquilo, Maren? De noite, no céu."],
+ ["Maren","Estrelas."],
+ ["Ivo","É assim?"],
+ ["Maren","…Era assim."],
+ ["Osso","O Sol fica lá em cima. Bem na ponta deste poço."],
+ ["Lira","A gente está embaixo da Câmara da Chama."],
+ ["*","O fragmento queima os dedos de Noa. Ele fecha a mão e não conta a ninguém."],
+ ["*","Toque em Investigar (F) para revelar serpentes enterradas a até duas casas. Se passar ao lado sem investigar, elas atacam."]],"gatilhos":[{"area":[6,7,4,4],"falas":[["*","O chão respira."],
+ ["Osso","Pisem leve. As serpentes enterram o que sobra."],
+ ["Ivo","Sobra de quê?"],
+ ["*","Osso não responde. Mais adiante, alguém chora baixinho."]]},{"area":[10,0,8,2],"falas":[["*","Espadas, escudos, lanças. Separados por tamanho, como numa loja."],
+ ["Maren","Uma em cada três é minha. Eu fiz isto pra trazer gente de volta."],
+ ["Ivo","A do Tobias está aqui?"],
+ ["Maren","Não. Então ainda está com ele."]]},{"area":[16,6,8,6],"falas":[["*","No meio da plataforma, outro Arauto lê para um monte de ossos."],
+ ["Osso","Sempre tem outro lendo."],
+ ["Arauto","Tobias Harl."],
+ ["*","Entre os ossos, uma mão se fecha no cabo de uma espada nova demais para este lugar."],
+ ["Maren","Essa curva no aço. Fui eu que fiz."],
+ ["Maren","Fiz pra mão esquerda. Ele era canhoto."],
+ ["*","O esqueleto se levanta. A espada está na mão esquerda."],
+ ["Lira","Maren, fica atrás da gente."],
+ ["Maren","Não."]]}],"limpeza":[{"sala":2,"falas":[["*","Os outros não levantam mais. Ele ainda tenta. Junta os ossos. Cai. Tenta de novo."],
+ ["Maren","Chega, filho. Chega."],
+ ["Noa","Eu posso fazer ele descansar. Se você quiser."],
+ ["Maren","…Faz."],
+ ["*","Noa abre a mão sobre os ossos. Fagulhas douradas se soltam deles e entram na coluna que sobe pelo poço."],
+ ["*","Todos acompanham com os olhos. Lá no alto, muito longe, a chama do Átrio cresce."],
+ ["Osso","É por isso que eles levantam. Enquanto sobra alguma coisa, o Sol puxa."],
+ ["*","O chão na frente de Maren está vazio. Ficou só a espada."],
+ ["Maren","Noa. Pra onde foi o meu filho?"],
+ ["*","Noa não responde. Ele não parece surpreso. Parece cansado."],
+ ["#","ÁTRIO DO SOL — Câmara da Chama"],
+ ["Nina","Ressa! Olha! Ela cresceu!"],
+ ["*","Nina respira fundo, sem tossir, e ri. Ressa não olha para a chama."]]}],"saida":[["Lira","Cada pilha que você purificou, desde o sexto andar."],
+ ["Noa","Eu dei descanso a eles."],
+ ["Lira","Você deu eles pra ela."],
+ ["Noa","Eu não sabia."],
+ ["*","No peito dele, o fragmento esfria."],
+ ["Lira","Nunca existiu combustível."],
+ ["Ivo","Existe. Somos nós."],
+ ["*","Na parede, três cortes e um círculo. Embaixo:"],
+ ["*","\"AGORA VOCÊS SABEM. NÃO SUBAM. — C.\""],
+ ["*","Maren já está descendo. Sozinha, com a espada na mão."],
+ ["#","FIM DA PRÉVIA — Poço das Brasas"]]}
 // Cenografia sem colisão. Gerador próprio para preservar a textura original.
 let estadoArte=375
 function sorte(){return (estadoArte=estadoArte*16807%2147483647)/2147483647}
@@ -4531,7 +4597,7 @@ function corpoDe(u){
 function ocupaCasa(u,t){return u.t===t||!!t&&ehGrande(u)&&corpoDe(u).includes(t)}
 function casaPerto(u,t){return ehGrande(u)?corpoDe(u).reduce((m,b)=>dist(b,t)<dist(m,t)?b:m):u.t}
 function distCorpo(u,v){return ehGrande(u)||ehGrande(v)?Math.min(...corpoDe(u).map(a=>dist(a,casaPerto(v,a)))):dist(u.t,v.t)}
-function aVista(u){return ehGrande(u)?corpoDe(u).some(t=>emVista(t)):emVista(u.t)}
+function aVista(u){if(u.enterrada)return false;return ehGrande(u)?corpoDe(u).some(t=>emVista(t)):emVista(u.t)}
 // Meio do corpo no chão, em pontos do mapa. Para os comuns é a própria casa.
 function centroDe(u){return ehGrande(u)?{x:u.t.x,y:u.t.y+34,py:u.t.py+34,z:u.t.z}:u.t}
 
@@ -4816,7 +4882,7 @@ function investigar(){
  for(const a of perigos.values())if(a.ativo&&perto.has(a.t)){
   a.revelada=true;n++
  }
- const pistas=[revelarUrnas(perto),investigarCaminho(perto),investigarOficio(perto),descobrirSalas(perto),descobrirPortas(perto)].filter(Boolean)
+ const pistas=[investigarBrasas(perto),revelarUrnas(perto),investigarCaminho(perto),investigarOficio(perto),descobrirSalas(perto),descobrirPortas(perto)].filter(Boolean)
  guia02.investigou(n>0||pistas.length>0)
  informar(pistas.join(" / ")||(n?'Armadilhas próximas  •  '+n:'Nenhum sinal em duas casas'))
 }
@@ -11324,7 +11390,7 @@ function disponivelEquipe(u,h){
 function podeMirarEquipe(t,h=poderEquipe()){
  if(!t||!h||!emVista(t))return false
  const v=at(t)
- if(!v?.hp)return false
+ if(!v?.hp||v.enterrada)return false
  if(h.magia)return v.evil&&dist(hero.t,t)<=h.alc&&raioLivre(hero.t,t,true)
  if(h.ataque)return v.evil&&(!h.alc||dist(hero.t,t)<=h.alc)&&
   (h.id!=='ruptura'||v.brecha===round)&&line(hero,t)
@@ -12912,11 +12978,15 @@ function desenharGrupo(){
  botao(2,voltar?'Convocar':'Reserva',livre&&p.escolha&&(voltar||p.ordem.length>3))
  botao(3,'Confirmar',livre)
 }
+// O Recruta usa o modelo esquelético com uma lâmina curva.
+APARENCIA_MONSTRO.Recruta='esqueleto'
+ARMA_MONSTRO.Recruta='espada_katana'
 // Regras do Ossuário. Efeitos do piso são reconstruídos ao recomeçar.
 let teiasCripta=new Set()
 let pedraPronta=null
 let pilhasAntigas=[]
 function prepararCripta(){
+ for(const u of units)if(u.name==='Serpente Óssea')u.enterrada=true
  pilhasAntigas=(cenaAtual.pilhas||[]).map(([i,j,sala])=>({t:tile(i,j),sala,pilha:'Eco'}))
  const imagem=window.pisosTablet?.[cenaAtual.numero]
  if(!imagem)pedraPronta=null
@@ -12975,7 +13045,8 @@ function moverNaCripta(u,v){
  disparar(v,antes);pisarTeia(v)
 }
 function acaoCripta(u){
- if(cenaAtual.numero===8&&!treino){
+ if(cenaAtual.numero===9&&u.name==='Serpente Óssea')return true
+ if([8,9].includes(cenaAtual.numero)&&!treino){
   const padre=u.name==='Sacerdote Cinzento'
   if(!padre&&u.name!=='Arauto Ósseo')return false
   const alvos=pilhasAntigas.filter(p=>p.pilha&&p.sala===u.sala&&!at(p.t)&&dist(u.t,p.t)<=(padre?4:5))
@@ -12987,7 +13058,7 @@ function acaoCripta(u){
   const ferido=padre&&units.find(v=>v!==u&&v.sala===u.sala&&v.hp&&v.hp<v.max&&dist(u.t,v.t)<=3)
   if(ferido){ferido.hp=Math.min(ferido.max,ferido.hp+6);fxSom('cura');informar('Mão aberta • '+ferido.name+' recebeu cura');return true}
  }
- if(cenaAtual.numero!==7)return false
+ if(cenaAtual.numero!==7&&!(cenaAtual.numero===9&&u.name==='Coveiro'))return false
  if(u.name==='Aranha Óssea'&&round%2===1){
   const alvo=aliadosVivos().filter(v=>dist(v.t,u.t)<=3).sort((a,b)=>dist(a.t,u.t)-dist(b.t,u.t))[0]
   const t=alvo?.t.viz.find(b=>dist(b,u.t)<=2&&b!==bau&&!at(b)&&!solido(b)&&!teiasCripta.has(b))
@@ -13059,6 +13130,58 @@ function atualizarLamento(t){
  }
  for(const u of units)if(u.evil&&u.sala===cantora.sala)u.pow=u.basePow+(cantora.lamento||0)
 }
+
+function investigarBrasas(perto){
+ let n=0
+ for(const u of units)if(u.hp&&u.enterrada&&perto.has(u.t)){
+  u.enterrada=false;u.ativo=true;u.reveladaEm=round;n++
+ }
+ return n?'Serpentes reveladas: '+n:''
+}
+async function emboscadaBrasas(v){
+ const u=units.find(a=>a.hp&&a.enterrada&&dist(a.t,v.t)===1)
+ if(!u)return false
+ u.enterrada=false;u.ativo=true;u.reveladaEm=round
+ atualizarVisao()
+ informar('Emboscada • Serpente Óssea')
+ await act(u,null,v)
+ return true
+}
+function turnoBrasas(){
+ for(const u of units)if(u.hp&&u.name==='Serpente Óssea'&&!u.enterrada&&round>u.reveladaEm){
+  u.enterrada=true
+ }
+}
+function alvosDoRecruta(u){
+ const vivos=aliadosVivos()
+ if(u.name!=='Recruta')return vivos
+ if(vivos.some(v=>v.name==='Maren'&&dist(v.t,u.t)===1))return []
+ return vivos.filter(v=>v.name!=='Maren')
+}
+function ossosBrasas(virada){
+ const arauto=units.find(u=>u.name==='Arauto Ósseo'&&u.hp)
+ if(!arauto)for(const p of pilhasAntigas)p.pilha=null
+ const filho=units.find(u=>u.name==='Recruta')
+ if(!filho||filho.hp)return
+ if(!arauto){filho.pilha=null;return}
+ filho.pilha=1
+ if(virada&&!at(filho.t)&&!solido(filho.t)){
+  filho.hp=Math.ceil(filho.max/2);filho.ativo=true;filho.veneno=0;filho.atordoado=0
+  delete filho.pilha
+  if(aVista(filho)){fxSom('ossos');informar('O Arauto chamou o Recruta')}
+ }
+}
+function fagulhasPoco(now){
+ const a=tile(9,9),b=tile(16,9)
+ if(!emVista(a)&&!emVista(b)&&!emVista(tile(12,6))&&!emVista(tile(12,11)))return
+ const x=(a.x+b.x)/2,y=(a.y+b.y)/2
+ halo(x,y,126,'#ff65184d')
+ for(let k=0;k<(leve?20:44);k++){
+  const t=((movimentoReduzido.matches?0:now/2600)+k*.618)%1
+  const dx=Math.sin(k*9.2)*88+Math.sin(t*5+k)*8
+  circle(x+dx,y+Math.cos(k*3)*32+32-t*122,1+1.6*(1-t),k%3?'#ffb63f':'#fff4b7')
+ }
+}
 let destrutiveis=new Set(adornos.filter(a=>a.material&&a.material!=='pedra').map(a=>a.t))
 let estatuas=new Set(adornos.filter(a=>a.tipo===estatua).map(a=>a.t))
 let bau=tile(...cenaAtual.bau)
@@ -13123,7 +13246,7 @@ function recolherBau(){
  aberto=true;inicioTampa=tempoJogo.agora()
  fxSom('bau');fxSom('moeda',.42)
  campanhaLocal.explorarXP('bau')
- const ganhos=cenaAtual.numero===8?[novoItem('amuleto_safira'),novoItem('elixir_solar')]:cenaAtual.numero===7?[novoItem('arco_reforcado'),novoItem('pocao_cura')]:cenaAtual.numero===6?[novoItem('cota_ferro'),novoItem('pocao_cura')]:sortearLootBau()
+ const ganhos=cenaAtual.numero===9?[novoItem('manoplas_aco'),novoItem('pocao_cura')]:cenaAtual.numero===8?[novoItem('amuleto_safira'),novoItem('elixir_solar')]:cenaAtual.numero===7?[novoItem('arco_reforcado'),novoItem('pocao_cura')]:cenaAtual.numero===6?[novoItem('cota_ferro'),novoItem('pocao_cura')]:sortearLootBau()
  for(const it of ganhos)inventario.push(it)
  if(treino){informar('Baú aberto  •  +'+ganhos.map(g=>g.nome).join(', '));return}
  for(const a of grupoCompleto())if(a.hp){
@@ -13224,7 +13347,9 @@ function explorar(u){
     campanhaLocal.gravar()
    }
    parar=true // a caminhada acaba na escada: o andar não pode trocar no meio de um passo
-   if(typeof falaSaida==='function')falaSaida(seguir);else seguir()
+   if(cenaAtual.numero===9)falaUnica('g2',cenaAtual.falas.gatilhos[2].falas,()=>
+    falaUnica('l0',cenaAtual.falas.limpeza[0].falas,()=>falaSaida(seguir)))
+   else if(typeof falaSaida==='function')falaSaida(seguir);else seguir()
   }
  }
 }
@@ -13254,7 +13379,7 @@ function alertar(){
   const equipe=units.filter(a=>a.sala===u.sala)
   if(equipe.some(a=>a.hp<a.max||foes(a).some(b=>noTerritorio(a,b.t)&&distCorpo(a,b)<=4&&distancias(casaPerto(a,b.t),4).has(b.t)))){
    for(const a of equipe){
-    if(!a.ativo&&a.hp&&a.evil){
+    if(!a.ativo&&a.hp&&a.evil&&!a.enterrada){
      const alvo=foes(a).sort((v,w)=>distCorpo(a,v)-distCorpo(a,w))[0]
      avistar(a,alvo)
      if(alvo)olhar(a,alvo.t)
@@ -13339,7 +13464,7 @@ for(const a of fila){
  }
 }
 return m}
-let foes=u=>units.filter(v=>v.hp&&v.evil!=u.evil),can=(u,v)=>ehGrande(u)||ehGrande(v)?!!miraCorpo(u,v):line(u,v.t)
+let foes=u=>units.filter(v=>v.hp&&!v.enterrada&&v.evil!=u.evil),can=(u,v)=>!v.enterrada&&(ehGrande(u)||ehGrande(v)?!!miraCorpo(u,v):line(u,v.t))
 const aliadosVivos=()=>units.filter(a=>!a.evil&&a.hp>0)
 function alvoEmLinha(u,alvos,origem=u.t){
  if(ehGrande(u))return alvoDoBloco(u,alvos)
@@ -13405,7 +13530,7 @@ try{const valor=localStorage.getItem('mare.movimento');if(valor!==null)reduzirMo
 const movimentoReduzido={get matches(){return reduzirMovimento??preferenciaMovimento.matches}}
 const limitar01=x=>Math.min(1,Math.max(0,x))
 function registrarAcerto(g,v,d){
- if(!v.hp||g.perdas?.has(v))return
+ if(v.enterrada||!v.hp||g.perdas?.has(v))return
  if(v.fechada){abrirUrna(v);if(g.u.name!=='Maren')d=Math.min(1,d)}
  if(g.u.evil&&v.interpor===round&&d>0){
   const osso=aliadosVivos().find(a=>a.name==='Osso'&&a!==v&&distCorpo(a,v)===1)
@@ -13428,7 +13553,7 @@ function registrarAcerto(g,v,d){
  d=Math.min(v.hp,d)
  ;(g.perdas??=new Map()).set(v,d)
  v.hp-=d
- if(!v.hp&&v.evil&&cenaAtual.numero===8&&!treino)atualizarLamento(v.t)
+ if(!v.hp&&v.evil&&[8,9].includes(cenaAtual.numero)&&!treino)atualizarLamento(v.t)
  if(!v.hp&&cenaAtual.numero===7&&!treino)quedaCripta(v)
  reagirOsso(g,v,d)
  if(d>0){combinarAcerto(g,v);interromperSino(v);feriuColosso(v,centroDe(g.u))}
@@ -13737,6 +13862,10 @@ u.face=Math.round(angle*4/Math.PI);if(path){
   avancarProjetil(mecanismo,mecanismo.instante+mecanismo.duracao)
  }
  }
+ if(u.hp&&!u.evil&&!treino&&cenaAtual.numero===9&&await emboscadaBrasas(u)){
+  if(u.hp)explorar(u)
+  break
+ }
  if(u.hp)explorar(u)
  if(!u.evil&&cenaAtual.vigilancia)alertar()
  if(pisarTeia(u)||preso||!u.hp||end||parar)break
@@ -13789,7 +13918,7 @@ else{
  const vidaAntes=v.hp
  const golpe=fx
  await aguardarContato(golpe,240,()=>registrarAcerto(golpe,v,golpe.d))
- if(vidaAntes>v.hp&&cenaAtual.numero===7)moverNaCripta(u,v)
+ if(vidaAntes>v.hp&&[7,9].includes(cenaAtual.numero))moverNaCripta(u,v)
  if(arte&&vidaAntes>v.hp){
   if(arte.efeito==='veneno'&&v.hp)contaminar(v)
   if(arte.efeito==='roubo')u.hp=Math.min(u.max,u.hp+Math.min(2,vidaAntes-v.hp))
@@ -13873,13 +14002,13 @@ if(u.preparo){
  continue
 }
 if(u.atordoado){u.atordoado--;continue}
-if(acaoCripta(u))continue
+if(acaoCripta(u)||u.name==='Recruta'&&!alvosDoRecruta(u).length)continue
 if(perigoAgua(u,u.t)>=2&&fugirDaAgua(u))continue
 focoGuarda(u)
 if(ehGrande(u)&&u.contido!==round)await avancarBloco(u)
-const caminho=ehGrande(u)||u.contido===round||u.enredado>=round?[]:aproximarParaAtaque(u,aliadosVivos())
+const caminho=ehGrande(u)||u.contido===round||u.enredado>=round?[]:aproximarParaAtaque(u,alvosDoRecruta(u))
 if(caminho.length)await act(u,caminho)
-const alvo=u.hp&&!u.atordoado&&alvoEmLinha(u,aliadosVivos())
+const alvo=u.hp&&!u.atordoado&&alvoEmLinha(u,alvosDoRecruta(u))
 if(alvo)await act(u,null,alvo)
 if(alvo&&u.hp&&aliadosVivos().length)anunciarChefe(u,alvo)
 if(!aliadosVivos().length){end='Derrota';break}
@@ -13887,6 +14016,7 @@ if(!aliadosVivos().length){end='Derrota';break}
 if(!end){passarVeneno();turnoElementos();if(units.some(ehColosso))await assentarColosso()}
 if(!aliadosVivos().length)end='Derrota'
 atualizarOssos(true)
+if(cenaAtual.numero===9)turnoBrasas()
 campanhaLocal.conferirXP()
 round++;units.forEach(u=>u.ap=2);hero=aliadosVivos()[0]||hero
 }
@@ -13907,6 +14037,7 @@ focoAcao(hero.t);busy=false}
 
 // As pilhas pertencem às unidades deste encontro e não atravessam a escada.
 function atualizarOssos(virada=false){
+ if(cenaAtual.numero===9&&!treino)return ossosBrasas(virada)
  if(cenaAtual.numero===8&&!treino){
   for(const u of units)if(!u.hp&&['Sacerdote Cinzento','Arauto Ósseo'].includes(u.name)){
    for(const p of pilhasAntigas)if(p.sala===u.sala)p.pilha=null
@@ -13914,7 +14045,7 @@ function atualizarOssos(virada=false){
   }
   return
  }
- if(![6,7,8].includes(cenaAtual.numero)||treino)return
+ if(![6,7,8,9].includes(cenaAtual.numero)||treino)return
  for(const u of units){
   if(!u.hp&&cenaAtual.numero===7&&(u.guardado||u.name==='Coveiro'&&!u.sacoRasgado))quedaCripta(u)
   if(!u.evil||u.hp||u.sala===1||u.name==='Urna Rastejante'||u.pilha===null)continue
@@ -13929,14 +14060,14 @@ function atualizarOssos(virada=false){
  }
 }
 function tratarOssos(t){
- if(![6,7,8].includes(cenaAtual.numero)||treino||at(t))return false
+ if(![6,7,8,9].includes(cenaAtual.numero)||treino||at(t))return false
  const morto=units.concat(pilhasAntigas).find(u=>!u.hp&&u.t===t&&u.pilha!=null)
- if(!morto)return false
+ if(!morto||morto.name==='Recruta')return false
  const purificar=hero.name==='Noa'
  if(dist(hero.t,t)>(purificar?3:1)||!raioLivre(hero.t,t,true))return false
  play(null,null,false,null,null,null,{executar(){
   morto.pilha=null
-  if(cenaAtual.numero===8)atualizarLamento(t)
+  if([8,9].includes(cenaAtual.numero))atualizarLamento(t)
   if(purificar)hero.hp=Math.min(hero.max,hero.hp+3)
   fxSom(purificar?'cura':'ossos')
   informar(purificar?'Noa purificou a pilha':'Ossos quebrados')
@@ -13944,7 +14075,7 @@ function tratarOssos(t){
  return true
 }
 function mostrarOssos(){
- if(![6,7,8].includes(cenaAtual.numero)||treino)return
+ if(![6,7,8,9].includes(cenaAtual.numero)||treino)return
  for(const u of units.concat(pilhasAntigas)){
   const t=u.t
   if(u.pilha==null||!emVista(t)||!noQuadro(t))continue
@@ -14001,6 +14132,8 @@ function falaSaida(aoFim){
 }
 function verificarLimpezas(){
  if(dialogo||busy||end||treino||!cenaAtual.falas?.limpeza)return
+ if(cenaAtual.numero===9&&units.some(u=>u.sala===2&&(u.ativo||!u.hp))&&
+    falaUnica('g2',cenaAtual.falas.gatilhos[2].falas))return
  for(const [k,l] of cenaAtual.falas.limpeza.entries()){
   if(falasVistas.has(andarAtual+':l'+k))continue
   if(!units.some(a=>a.evil&&a.hp&&a.sala===l.sala)){falaUnica('l'+k,l.falas);return}
@@ -14797,6 +14930,7 @@ if(cliqueOficio(t))return
 if(barreira(t)){const p=barreira(t);if(p.engenho)informar(p.nome+'  •  '+p.dica);else if(p===acaoPorta())usarPorta(p);else informar(p.secreta?'Pedras soltas  •  Investigue com F':'Grade de bronze  •  Aproxime-se');return}
 if(cortarTeia(t)||tratarOssos(t))return
 let v=at(t)
+if(v?.enterrada)return informar('Piso instável • use Investigar')
 if(v&&!v.evil&&v.ap){hero=v;foco(v.t);cancel()}
 else if(v?.evil&&treino&&!e.shiftKey){const rota=paths(hero,Infinity,true).get(t);if(rota?.length)play(rota);else informar('Sem caminho livre')}
 else if(v?.evil&&can(hero,v))play(null,v)
@@ -15546,7 +15680,7 @@ if(miraPedra){
 if(pick>=8&&podeMirarEquipe(t))diamond(t,'#49dbc455',poderEquipe().cor,3,63)
 if(pick>=0&&pick<8&&line(hero,t))diamond(t,'#007fa790',blue,2,63)
 if(pick>=8&&cells.includes(t))diamond(t,'#58da9966','#c6ffe5',4,60)
-else if(cells.includes(t))diamond(t,at(t)?.evil||objetoInteiro(t)?'#cf244bca':'#f98222c9',gold,3,63)
+else if(cells.includes(t))diamond(t,at(t)?.evil&&!at(t).enterrada||objetoInteiro(t)?'#cf244bca':'#f98222c9',gold,3,63)
 if(pick>=0&&t===aim)diamond(t,'#ffffff15','#fff',4,55)
 if(modoTablet&&pick<0&&!treino&&m.has(t)&&t!==hero.t&&t!==hover){
  if(!conhecida(t))diamond(t,'#8bd8e8a0','#143440aa',1,9)
@@ -15840,6 +15974,7 @@ else if(fx?.m)especialVFX(fx,segundos,false)
 if(fx?.v&&!fx.m)cenaAtaque(fx,tempoCena(now))
 mostrarMarcaCaminho()
 mostrarOssos()
+if(cenaAtual.numero===9)fagulhasPoco(now)
 desenharFeiticoGrupo(now)
 brilhoCombate(now)
 c.restore()
@@ -15972,7 +16107,7 @@ label(treino?'Sem turnos':end|| (busy=='enemy'?'Turno inimigo':'Seu turno'),1014
 rect(0,706,1280,94,ink);rect(0,706,1280,1,gold)
 units.slice(0,herois()).forEach((u,i)=>{const P=passoRetratoGrupo(),L=P-8;let x=i*P+8;rect(x,723,L,L,u==hero?'#bf8c50':'#394458');const rosto=quadroDe(u,1);c.filter=rosto?'none':'hue-rotate('+u.hue+'deg)';c.globalAlpha=u.hp&&u.ap?1:0.35;if(rosto)c.drawImage(rosto,RETRATO_FACE[0]+(u.equip?.aparencia==='maren'?5:0),RETRATO_FACE[1]+({clerigo:12,arqueira:7,vael:12,maren:14}[u.equip?.aparencia]??15),RETRATO_FACE[2],RETRATO_FACE[2],x,723,L,L);c.globalAlpha=1;c.filter='none'})
 let v=at(hover)
-if(!v?.evil)v=hero
+if(!v?.evil||v.enterrada)v=hero
 // nome comprido encolhe para não passar por cima do texto ao lado
 const ficha=v.name+'   '+v.hp+'/'+v.max+' PV';c.font='25px Georgia';label(ficha,244,746,Math.min(25,25*272/c.measureText(ficha).width))
 if(xpHUD){
@@ -18372,7 +18507,7 @@ const campanhaLocal=(()=>{
   if(!ativa||treino||!s||s.andar!==cenaAtual.numero)return
   for(const sala of new Set(s.inimigos.map(u=>u.sala))){
    const grupo=s.inimigos.filter(u=>u.sala===sala)
-   const limpa=cenaAtual.numero===8?!units.some(u=>u.evil&&u.sala===sala&&u.hp):grupo.every(u=>!u.hp)
+   const limpa=[8,9].includes(cenaAtual.numero)?!units.some(u=>u.evil&&u.sala===sala&&u.hp):grupo.every(u=>!u.hp)
    if(cenaAtual.obrigatorios.includes(sala)){
     if(grupo.some(u=>!u.hp))pagar('combate.'+sala,15)
     if(limpa)pagar('objetivo.'+sala,25)
