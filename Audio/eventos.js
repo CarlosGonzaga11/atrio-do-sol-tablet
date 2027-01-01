@@ -106,6 +106,8 @@ function programarGolpe(g){
 // ligadas à resolução do dano, inclusive quando uma habilidade atinge uma área.
 function programarContato(g,alvo,dano,ms){
  if(!alvo||!dano||alvo.hp<=dano||!aVista(alvo))return
+ // A proteção pode zerar o dano ou mudar o alvo no quadro de contato.
+ if(!alvo.evil&&[alvo.interpor,alvo.guardaOsso,alvo.veu,alvo.avanco,alvo.reforco].includes(round))return
  const tipo=familiaSom(alvo)
  const k=!alvo.evil?'dor':pelasCostas(g.u,alvo)?'critico':['ossos','slime'].includes(tipo)?tipo:'golpe'
  const cancelar=fxSom(k,alvo.evil?.56:.66,'efeitos',g.time+ms)
